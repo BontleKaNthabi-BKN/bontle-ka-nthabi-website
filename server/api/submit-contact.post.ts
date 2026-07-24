@@ -2,7 +2,7 @@
 
 import { readMultipartFormData } from 'h3';
 import { logger } from '../utils/logger';
-import { sendFormNotification, sendConfirmationEmail } from '../utils/email-service';
+import { sendFormNotification, sendConfirmationEmail, hasEmailCredentials } from '../utils/email-service';
 import { validateContact } from '../utils/form-validator';
 import { verifyRecaptcha } from '../utils/recaptcha';
 import type { SubmitResponse } from '~/app/types/form-types';
@@ -163,9 +163,17 @@ export default defineEventHandler(async (event) => {
 
     // Prepare email configuration
     const emailConfig = {
-      apiKey: config.mailersendApiKey,
-      fromEmail: config.mailersendFromEmail,
-      fromName: config.mailersendFromName
+      provider: config.emailProvider as 'mailersend' | 'mailgun' | 'sendgrid' | 'ses',
+      fromEmail: config.emailFromEmail,
+      fromName: config.emailFromName,
+      mailersend: { apiKey: config.mailersendApiKey },
+      mailgun: { apiKey: config.mailgunApiKey, domain: config.mailgunDomain },
+      sendgrid: { apiKey: config.sendgridApiKey },
+      ses: {
+        accessKeyId: config.awsSesAccessKeyId,
+        secretAccessKey: config.awsSesSecretAccessKey,
+        region: config.awsSesRegion
+      }
     };
 
     // Store form data in Google Drive (only if credentials are provided)
@@ -174,7 +182,7 @@ export default defineEventHandler(async (event) => {
 
     // Send notification email with attachment if present
     let emailResult = { success: false, emailSent: false };
-    if (emailConfig.apiKey) {
+    if (hasEmailCredentials(emailConfig)) {
       try {
         // Include file attachment and submission details in email
         const attachments = fileBuffer ? [{ buffer: fileBuffer, name: fileName || 'attachment' }] : undefined;
@@ -211,7 +219,7 @@ export default defineEventHandler(async (event) => {
 
     // Send confirmation email to the user
     let confirmationSent = false;
-    if (emailConfig.apiKey) {
+    if (hasEmailCredentials(emailConfig)) {
       try {
         confirmationSent = await sendConfirmationEmail(
           emailConfig,
