@@ -8,13 +8,9 @@ export interface GoogleDriveConfig {
 }
 
 export interface EmailConfig {
-  host: string;
-  port: number;
-  secure: boolean;
-  auth: {
-    user: string;
-    pass: string;
-  };
+  apiKey: string;
+  fromEmail: string;
+  fromName: string;
 }
 
 export interface FormSubmissionResult {

@@ -12,11 +12,9 @@ export default defineNuxtConfig({
   runtimeConfig: {
     // Private config that only the server can access
     recaptchaSecretKey: process.env.NUXT_RECAPTCHA_SECRET_KEY || '',
-    smtpHost: process.env.SMTP_HOST || 'smtp.gmail.com',
-    smtpPort: process.env.SMTP_PORT || 587,
-    smtpUser: process.env.SMTP_USER || '',
-    smtpPass: process.env.SMTP_PASS || '',
-    smtpSecure: process.env.SMTP_SECURE || 'false',
+    mailersendApiKey: process.env.MAILERSEND_API_KEY || '',
+    mailersendFromEmail: process.env.MAILERSEND_FROM_EMAIL || 'noreply@bknbeautyacademy.co.za',
+    mailersendFromName: process.env.MAILERSEND_FROM_NAME || 'Beauty Academy',
     googleDriveClientId: process.env.GOOGLE_DRIVE_CLIENT_ID || '',
     googleDriveClientSecret: process.env.GOOGLE_DRIVE_CLIENT_SECRET || '',
     googleDriveRedirectUri: process.env.GOOGLE_DRIVE_REDIRECT_URI || '',
