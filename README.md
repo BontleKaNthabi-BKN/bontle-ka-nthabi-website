@@ -19,7 +19,7 @@ This is a Nuxt 4 website for the Beauty Academy that allows students to submit a
 - TailwindCSS
 - Nitro (server engine)
 - Google Drive API
-- Nodemailer for email
+- MailerSend for email
 
 ## Setup
 
@@ -33,11 +33,9 @@ This is a Nuxt 4 website for the Beauty Academy that allows students to submit a
    GOOGLE_DRIVE_CLIENT_ID=your_google_drive_client_id
    GOOGLE_DRIVE_CLIENT_SECRET=your_google_drive_client_secret
    GOOGLE_DRIVE_REDIRECT_URI=your_redirect_uri
-   SMTP_HOST=your_smtp_host
-   SMTP_PORT=your_smtp_port
-   SMTP_SECURE=false  # or true for port 465
-   SMTP_USER=your_smtp_username
-   SMTP_PASS=your_smtp_password
+   MAILERSEND_API_KEY=your-mailersend-api-key-here
+   MAILERSEND_FROM_EMAIL=noreply@bknbeautyacademy.co.za
+   MAILERSEND_FROM_NAME=Beauty Academy
    ```
 
 3. Run the development server:
@@ -60,7 +58,7 @@ The application will be available at http://localhost:3000
 The application requires the following environment variables to be set:
 
 - `GOOGLE_DRIVE_*` - Google Drive API credentials for OAuth 2.0
-- `SMTP_*` - Email server configuration for sending notifications
+- `MAILERSEND_*` - MailerSend API configuration for sending email notifications (`MAILERSEND_API_KEY`, `MAILERSEND_FROM_EMAIL`, `MAILERSEND_FROM_NAME`)
 
 ## Project Structure
 

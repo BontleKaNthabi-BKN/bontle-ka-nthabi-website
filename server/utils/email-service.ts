@@ -83,7 +83,10 @@ async function sendViaMailerSend(
       messageId: response.headers.get('x-message-id') || undefined
     };
   } catch (error: any) {
-    const message = error?.data?.message || error?.message || 'Unknown MailerSend error';
+    const status = error?.response?.status ?? error?.status;
+    const details = error?.data?.errors ? JSON.stringify(error.data.errors) : undefined;
+    const baseMessage = error?.data?.message || error?.message || 'Unknown MailerSend error';
+    const message = [status ? `HTTP ${status}` : null, baseMessage, details].filter(Boolean).join(' - ');
     return { success: false, error: message };
   }
 }
