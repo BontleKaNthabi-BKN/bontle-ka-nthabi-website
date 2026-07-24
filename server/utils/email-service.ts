@@ -5,6 +5,7 @@ import { resolve } from 'path';
 import type { EmailConfig, FormSubmissionResult } from '../../app/types/api-types';
 import type { EmailMessage, EmailSendResult } from './email-providers/types';
 import { sendViaMailerSend } from './email-providers/mailersend';
+import { sendViaMailgun } from './email-providers/mailgun';
 import { logger } from './logger';
 
 interface EmailTemplate {
@@ -40,6 +41,8 @@ export function hasEmailCredentials(config: EmailConfig): boolean {
  */
 async function dispatchEmail(config: EmailConfig, message: EmailMessage): Promise<EmailSendResult> {
   switch (config.provider) {
+    case 'mailgun':
+      return sendViaMailgun(message, config.mailgun.apiKey, config.mailgun.domain);
     case 'mailersend':
     default:
       return sendViaMailerSend(message, config.mailersend.apiKey);
