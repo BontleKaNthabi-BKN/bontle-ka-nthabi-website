@@ -12,9 +12,16 @@ export default defineNuxtConfig({
   runtimeConfig: {
     // Private config that only the server can access
     recaptchaSecretKey: process.env.NUXT_RECAPTCHA_SECRET_KEY || '',
+    emailProvider: process.env.EMAIL_PROVIDER || 'mailersend',
+    emailFromEmail: process.env.EMAIL_FROM_EMAIL || 'noreply@bknbeautyacademy.co.za',
+    emailFromName: process.env.EMAIL_FROM_NAME || 'Beauty Academy',
     mailersendApiKey: process.env.MAILERSEND_API_KEY || '',
-    mailersendFromEmail: process.env.MAILERSEND_FROM_EMAIL || 'noreply@bknbeautyacademy.co.za',
-    mailersendFromName: process.env.MAILERSEND_FROM_NAME || 'Beauty Academy',
+    mailgunApiKey: process.env.MAILGUN_API_KEY || '',
+    mailgunDomain: process.env.MAILGUN_DOMAIN || '',
+    sendgridApiKey: process.env.SENDGRID_API_KEY || '',
+    awsSesAccessKeyId: process.env.AWS_SES_ACCESS_KEY_ID || '',
+    awsSesSecretAccessKey: process.env.AWS_SES_SECRET_ACCESS_KEY || '',
+    awsSesRegion: process.env.AWS_SES_REGION || 'us-east-1',
     googleDriveClientId: process.env.GOOGLE_DRIVE_CLIENT_ID || '',
     googleDriveClientSecret: process.env.GOOGLE_DRIVE_CLIENT_SECRET || '',
     googleDriveRedirectUri: process.env.GOOGLE_DRIVE_REDIRECT_URI || '',

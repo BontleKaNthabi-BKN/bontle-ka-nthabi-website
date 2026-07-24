@@ -8,9 +8,13 @@ export interface GoogleDriveConfig {
 }
 
 export interface EmailConfig {
-  apiKey: string;
+  provider: 'mailersend' | 'mailgun' | 'sendgrid' | 'ses';
   fromEmail: string;
   fromName: string;
+  mailersend: { apiKey: string };
+  mailgun: { apiKey: string; domain: string };
+  sendgrid: { apiKey: string };
+  ses: { accessKeyId: string; secretAccessKey: string; region: string };
 }
 
 export interface FormSubmissionResult {
