@@ -163,13 +163,9 @@ export default defineEventHandler(async (event) => {
 
     // Prepare email configuration
     const emailConfig = {
-      host: config.smtpHost,
-      port: parseInt(config.smtpPort),
-      secure: config.smtpSecure === 'true',
-      auth: {
-        user: config.smtpUser,
-        pass: config.smtpPass
-      }
+      apiKey: config.mailersendApiKey,
+      fromEmail: config.mailersendFromEmail,
+      fromName: config.mailersendFromName
     };
 
     // Store form data in Google Drive (only if credentials are provided)
@@ -178,7 +174,7 @@ export default defineEventHandler(async (event) => {
 
     // Send notification email with attachment if present
     let emailResult = { success: false, emailSent: false };
-    if (emailConfig.auth.user && emailConfig.auth.pass) {
+    if (emailConfig.apiKey) {
       try {
         // Include file attachment and submission details in email
         const attachments = fileBuffer ? [{ buffer: fileBuffer, name: fileName || 'attachment' }] : undefined;
@@ -215,7 +211,7 @@ export default defineEventHandler(async (event) => {
 
     // Send confirmation email to the user
     let confirmationSent = false;
-    if (emailConfig.auth.user && emailConfig.auth.pass) {
+    if (emailConfig.apiKey) {
       try {
         confirmationSent = await sendConfirmationEmail(
           emailConfig,

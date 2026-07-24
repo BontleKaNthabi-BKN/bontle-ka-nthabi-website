@@ -165,18 +165,14 @@ export default defineEventHandler(async (event) => {
 
     // Prepare email configuration
     const emailConfig = {
-      host: config.smtpHost,
-      port: parseInt(config.smtpPort),
-      secure: config.smtpSecure === 'true',
-      auth: {
-        user: config.smtpUser,
-        pass: config.smtpPass
-      }
+      apiKey: config.mailersendApiKey,
+      fromEmail: config.mailersendFromEmail,
+      fromName: config.mailersendFromName
     };
 
     // Send notification email with attachments
     let emailResult = { success: false, emailSent: false };
-    if (emailConfig.auth.user && emailConfig.auth.pass) {
+    if (emailConfig.apiKey) {
       try {
         // Include file information and submission ID in the form data for the email
         const formDataWithFiles = {
@@ -210,7 +206,7 @@ export default defineEventHandler(async (event) => {
 
     // Send confirmation email to the user
     let confirmationSent = false;
-    if (emailConfig.auth.user && emailConfig.auth.pass) {
+    if (emailConfig.apiKey) {
       try {
         const fullName = `${formData.firstName} ${formData.lastName}`;
         confirmationSent = await sendConfirmationEmail(
