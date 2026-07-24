@@ -1,6 +1,5 @@
 // Email service for the beauty academy website
 
-import nodemailer from 'nodemailer';
 import { promises as fsPromises } from 'fs';
 import { resolve } from 'path';
 import type { EmailConfig, FormSubmissionResult } from '../../app/types/api-types';
@@ -12,22 +11,81 @@ interface EmailTemplate {
   text: string;
 }
 
+interface MailerSendAttachment {
+  content: string;
+  filename: string;
+  disposition: 'attachment';
+}
+
+interface MailerSendPayload {
+  from: { email: string; name: string };
+  to: { email: string }[];
+  subject: string;
+  text: string;
+  html: string;
+  attachments?: MailerSendAttachment[];
+}
+
+interface MailerSendResult {
+  success: boolean;
+  messageId?: string;
+  error?: string;
+}
+
+const MAILERSEND_API_URL = 'https://api.mailersend.com/v1/email';
+
 /**
- * Creates a nodemailer transporter using the provided configuration
- * @param config Email configuration
- * @returns Nodemailer transporter
+ * Sends a single email via the MailerSend HTTP API.
+ * @param config MailerSend configuration (API key, sender identity)
+ * @param to Recipient email address
+ * @param subject Email subject
+ * @param html HTML body
+ * @param text Plain text body
+ * @param attachments Optional file attachments
+ * @returns Promise<MailerSendResult> indicating success or failure
  */
-function createTransporter(config: EmailConfig) {
-  if (!nodemailer || typeof nodemailer.createTransport !== 'function') {
-    throw new Error('Nodemailer is not properly initialized');
+async function sendViaMailerSend(
+  config: EmailConfig,
+  to: string,
+  subject: string,
+  html: string,
+  text: string,
+  attachments?: { buffer: Buffer; name: string }[]
+): Promise<MailerSendResult> {
+  const payload: MailerSendPayload = {
+    from: { email: config.fromEmail, name: config.fromName },
+    to: [{ email: to }],
+    subject,
+    text,
+    html
+  };
+
+  if (attachments && attachments.length > 0) {
+    payload.attachments = attachments.map(attachment => ({
+      content: attachment.buffer.toString('base64'),
+      filename: attachment.name,
+      disposition: 'attachment'
+    }));
   }
-  
-  return nodemailer.createTransport({
-    host: config.host,
-    port: config.port,
-    secure: config.secure, // true for 465, false for other ports
-    auth: config.auth
-  });
+
+  try {
+    const response = await $fetch.raw(MAILERSEND_API_URL, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${config.apiKey}`,
+        'Content-Type': 'application/json'
+      },
+      body: payload
+    });
+
+    return {
+      success: true,
+      messageId: response.headers.get('x-message-id') || undefined
+    };
+  } catch (error: any) {
+    const message = error?.data?.message || error?.message || 'Unknown MailerSend error';
+    return { success: false, error: message };
+  }
 }
 
 /**
@@ -47,12 +105,20 @@ export async function sendFormNotification(
   attachments?: { buffer: Buffer; name: string }[]
 ): Promise<FormSubmissionResult> {
   try {
-    let transporter;
-    try {
-      transporter = createTransporter(config);
-    } catch (error: any) {
-      logger.error(`Failed to create email transporter for ${recipientEmail}`, {
-        error: error.message,
+    const template = await createEmailTemplate(formData, formType);
+
+    const result = await sendViaMailerSend(
+      config,
+      recipientEmail,
+      template.subject,
+      template.html,
+      template.text,
+      attachments
+    );
+
+    if (!result.success) {
+      logger.error(`Failed to send email to ${recipientEmail}`, {
+        error: result.error,
         formType
       });
 
@@ -61,36 +127,12 @@ export async function sendFormNotification(
         submissionId: '', // Will be set by caller
         emailSent: false,
         driveStored: false,
-        errors: [`Email transporter creation failed: ${error.message}`]
+        errors: [`Email sending failed: ${result.error}`]
       };
     }
 
-    // Create email template based on form type
-    const template = await createEmailTemplate(formData, formType);
-
-    // Build email attachments array
-    const emailAttachments: any[] = [];
-    if (attachments && attachments.length > 0) {
-      for (const attachment of attachments) {
-        emailAttachments.push({
-          filename: attachment.name,
-          content: attachment.buffer
-        });
-      }
-    }
-
-    // Send mail with defined transport object
-    const info = await transporter.sendMail({
-      from: `"Beauty Academy" <${config.auth.user}>`, // sender address
-      to: recipientEmail, // list of receivers
-      subject: template.subject,
-      text: template.text,
-      html: template.html,
-      attachments: emailAttachments.length > 0 ? emailAttachments : undefined
-    });
-
     logger.info(`Email sent successfully to ${recipientEmail}`, {
-      messageId: info.messageId,
+      messageId: result.messageId,
       formType,
       recipient: recipientEmail,
       attachmentsCount: attachments?.length || 0
@@ -223,19 +265,6 @@ export async function sendConfirmationEmail(
   fullName?: string
 ): Promise<boolean> {
   try {
-    let transporter;
-    try {
-      transporter = createTransporter(config);
-    } catch (error: any) {
-      logger.error(`Failed to create email transporter for confirmation email to ${recipientEmail}`, {
-        error: error.message,
-        submissionId,
-        formType
-      });
-
-      return false;
-    }
-
     // Load and fill the confirmation template
     const { html, text } = await loadTemplate('confirmation', {
       formType: formType === 'application' ? 'Application' : 'Enquiry',
@@ -246,16 +275,20 @@ export async function sendConfirmationEmail(
 
     const subject = `Your ${formType === 'application' ? 'Application' : 'Enquiry'} Has Been Received`;
 
-    const info = await transporter.sendMail({
-      from: `"Beauty Academy" <${config.auth.user}>`, // sender address
-      to: recipientEmail, // recipient
-      subject: subject,
-      text: text,
-      html: html
-    });
+    const result = await sendViaMailerSend(config, recipientEmail, subject, html, text);
+
+    if (!result.success) {
+      logger.error(`Failed to send confirmation email to ${recipientEmail}`, {
+        error: result.error,
+        submissionId,
+        formType
+      });
+
+      return false;
+    }
 
     logger.info(`Confirmation email sent to ${recipientEmail}`, {
-      messageId: info.messageId,
+      messageId: result.messageId,
       submissionId,
       formType
     });
