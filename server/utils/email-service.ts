@@ -3,6 +3,8 @@
 import { promises as fsPromises } from 'fs';
 import { resolve } from 'path';
 import type { EmailConfig, FormSubmissionResult } from '../../app/types/api-types';
+import type { EmailMessage, EmailSendResult } from './email-providers/types';
+import { sendViaMailerSend } from './email-providers/mailersend';
 import { logger } from './logger';
 
 interface EmailTemplate {
@@ -11,83 +13,36 @@ interface EmailTemplate {
   text: string;
 }
 
-interface MailerSendAttachment {
-  content: string;
-  filename: string;
-  disposition: 'attachment';
+/**
+ * Checks whether the configured provider has the credentials it needs to send.
+ * @param config Email configuration
+ * @returns True if the active provider's required fields are present
+ */
+export function hasEmailCredentials(config: EmailConfig): boolean {
+  switch (config.provider) {
+    case 'mailgun':
+      return !!(config.mailgun.apiKey && config.mailgun.domain);
+    case 'sendgrid':
+      return !!config.sendgrid.apiKey;
+    case 'ses':
+      return !!(config.ses.accessKeyId && config.ses.secretAccessKey && config.ses.region);
+    case 'mailersend':
+    default:
+      return !!config.mailersend.apiKey;
+  }
 }
-
-interface MailerSendPayload {
-  from: { email: string; name: string };
-  to: { email: string }[];
-  subject: string;
-  text: string;
-  html: string;
-  attachments?: MailerSendAttachment[];
-}
-
-interface MailerSendResult {
-  success: boolean;
-  messageId?: string;
-  error?: string;
-}
-
-const MAILERSEND_API_URL = 'https://api.mailersend.com/v1/email';
 
 /**
- * Sends a single email via the MailerSend HTTP API.
- * @param config MailerSend configuration (API key, sender identity)
- * @param to Recipient email address
- * @param subject Email subject
- * @param html HTML body
- * @param text Plain text body
- * @param attachments Optional file attachments
- * @returns Promise<MailerSendResult> indicating success or failure
+ * Sends an email via the configured provider.
+ * @param config Email configuration (selects the provider and holds its credentials)
+ * @param message Provider-agnostic email content
+ * @returns Promise<EmailSendResult> indicating success or failure
  */
-async function sendViaMailerSend(
-  config: EmailConfig,
-  to: string,
-  subject: string,
-  html: string,
-  text: string,
-  attachments?: { buffer: Buffer; name: string }[]
-): Promise<MailerSendResult> {
-  const payload: MailerSendPayload = {
-    from: { email: config.fromEmail, name: config.fromName },
-    to: [{ email: to }],
-    subject,
-    text,
-    html
-  };
-
-  if (attachments && attachments.length > 0) {
-    payload.attachments = attachments.map(attachment => ({
-      content: attachment.buffer.toString('base64'),
-      filename: attachment.name,
-      disposition: 'attachment'
-    }));
-  }
-
-  try {
-    const response = await $fetch.raw(MAILERSEND_API_URL, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${config.apiKey}`,
-        'Content-Type': 'application/json'
-      },
-      body: payload
-    });
-
-    return {
-      success: true,
-      messageId: response.headers.get('x-message-id') || undefined
-    };
-  } catch (error: any) {
-    const status = error?.response?.status ?? error?.status;
-    const details = error?.data?.errors ? JSON.stringify(error.data.errors) : undefined;
-    const baseMessage = error?.data?.message || error?.message || 'Unknown MailerSend error';
-    const message = [status ? `HTTP ${status}` : null, baseMessage, details].filter(Boolean).join(' - ');
-    return { success: false, error: message };
+async function dispatchEmail(config: EmailConfig, message: EmailMessage): Promise<EmailSendResult> {
+  switch (config.provider) {
+    case 'mailersend':
+    default:
+      return sendViaMailerSend(message, config.mailersend.apiKey);
   }
 }
 
@@ -110,19 +65,23 @@ export async function sendFormNotification(
   try {
     const template = await createEmailTemplate(formData, formType);
 
-    const result = await sendViaMailerSend(
-      config,
-      recipientEmail,
-      template.subject,
-      template.html,
-      template.text,
+    const message: EmailMessage = {
+      to: recipientEmail,
+      subject: template.subject,
+      html: template.html,
+      text: template.text,
+      fromEmail: config.fromEmail,
+      fromName: config.fromName,
       attachments
-    );
+    };
+
+    const result = await dispatchEmail(config, message);
 
     if (!result.success) {
       logger.error(`Failed to send email to ${recipientEmail}`, {
         error: result.error,
-        formType
+        formType,
+        provider: config.provider
       });
 
       return {
@@ -137,6 +96,7 @@ export async function sendFormNotification(
     logger.info(`Email sent successfully to ${recipientEmail}`, {
       messageId: result.messageId,
       formType,
+      provider: config.provider,
       recipient: recipientEmail,
       attachmentsCount: attachments?.length || 0
     });
@@ -278,13 +238,23 @@ export async function sendConfirmationEmail(
 
     const subject = `Your ${formType === 'application' ? 'Application' : 'Enquiry'} Has Been Received`;
 
-    const result = await sendViaMailerSend(config, recipientEmail, subject, html, text);
+    const message: EmailMessage = {
+      to: recipientEmail,
+      subject,
+      html,
+      text,
+      fromEmail: config.fromEmail,
+      fromName: config.fromName
+    };
+
+    const result = await dispatchEmail(config, message);
 
     if (!result.success) {
       logger.error(`Failed to send confirmation email to ${recipientEmail}`, {
         error: result.error,
         submissionId,
-        formType
+        formType,
+        provider: config.provider
       });
 
       return false;
@@ -293,7 +263,8 @@ export async function sendConfirmationEmail(
     logger.info(`Confirmation email sent to ${recipientEmail}`, {
       messageId: result.messageId,
       submissionId,
-      formType
+      formType,
+      provider: config.provider
     });
 
     return true;
