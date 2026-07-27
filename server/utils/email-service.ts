@@ -16,6 +16,21 @@ interface EmailTemplate {
   text: string;
 }
 
+const KNOWN_PROVIDERS = ['mailersend', 'mailgun', 'sendgrid', 'ses'] as const;
+
+/**
+ * Validates a raw provider string, falling back to MailerSend (with a warning) if unrecognized.
+ * @param rawProvider The raw EMAIL_PROVIDER config value
+ * @returns A validated provider name
+ */
+export function resolveEmailProvider(rawProvider: string): EmailConfig['provider'] {
+  if ((KNOWN_PROVIDERS as readonly string[]).includes(rawProvider)) {
+    return rawProvider as EmailConfig['provider'];
+  }
+  logger.warn(`Unrecognized EMAIL_PROVIDER "${rawProvider}", falling back to mailersend`, { rawProvider });
+  return 'mailersend';
+}
+
 /**
  * Checks whether the configured provider has the credentials it needs to send.
  * @param config Email configuration

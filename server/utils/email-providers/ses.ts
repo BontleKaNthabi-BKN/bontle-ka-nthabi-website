@@ -78,10 +78,11 @@ function signSesRequest(
 }
 
 function encodeHeaderValue(value: string): string {
-  if (/^[\x00-\x7F]*$/.test(value)) {
-    return value;
+  const sanitized = value.replace(/[\r\n]/g, ' ');
+  if (/^[\x00-\x7F]*$/.test(sanitized)) {
+    return sanitized;
   }
-  return `=?UTF-8?B?${Buffer.from(value, 'utf8').toString('base64')}?=`;
+  return `=?UTF-8?B?${Buffer.from(sanitized, 'utf8').toString('base64')}?=`;
 }
 
 function wrapBase64(content: string): string {

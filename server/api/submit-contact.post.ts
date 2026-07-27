@@ -2,7 +2,7 @@
 
 import { readMultipartFormData } from 'h3';
 import { logger } from '../utils/logger';
-import { sendFormNotification, sendConfirmationEmail, hasEmailCredentials } from '../utils/email-service';
+import { sendFormNotification, sendConfirmationEmail, hasEmailCredentials, resolveEmailProvider } from '../utils/email-service';
 import { validateContact } from '../utils/form-validator';
 import { verifyRecaptcha } from '../utils/recaptcha';
 import type { SubmitResponse } from '~/app/types/form-types';
@@ -163,7 +163,7 @@ export default defineEventHandler(async (event) => {
 
     // Prepare email configuration
     const emailConfig = {
-      provider: config.emailProvider as 'mailersend' | 'mailgun' | 'sendgrid' | 'ses',
+      provider: resolveEmailProvider(config.emailProvider),
       fromEmail: config.emailFromEmail,
       fromName: config.emailFromName,
       mailersend: { apiKey: config.mailersendApiKey },

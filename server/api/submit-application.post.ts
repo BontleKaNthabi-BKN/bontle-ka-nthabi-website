@@ -5,7 +5,7 @@ import { validateStudentApplication } from '../utils/form-validator';
 import { isDuplicateSubmission, recordSubmission } from '../utils/duplicate-checker';
 import { logger } from '../utils/logger';
 import { verifyRecaptcha } from '../utils/recaptcha';
-import { sendFormNotification, sendConfirmationEmail, hasEmailCredentials } from '../utils/email-service';
+import { sendFormNotification, sendConfirmationEmail, hasEmailCredentials, resolveEmailProvider } from '../utils/email-service';
 import type { SubmitApplicationRequest, SubmitResponse } from '~/app/types/form-types';
 
 interface ApplicationWithFiles extends SubmitApplicationRequest {
@@ -165,7 +165,7 @@ export default defineEventHandler(async (event) => {
 
     // Prepare email configuration
     const emailConfig = {
-      provider: config.emailProvider as 'mailersend' | 'mailgun' | 'sendgrid' | 'ses',
+      provider: resolveEmailProvider(config.emailProvider),
       fromEmail: config.emailFromEmail,
       fromName: config.emailFromName,
       mailersend: { apiKey: config.mailersendApiKey },

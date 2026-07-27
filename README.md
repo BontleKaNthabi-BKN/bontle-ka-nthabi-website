@@ -19,7 +19,7 @@ This is a Nuxt 4 website for the Beauty Academy that allows students to submit a
 - TailwindCSS
 - Nitro (server engine)
 - Google Drive API
-- MailerSend for email
+- MailerSend, Mailgun, SendGrid, or Amazon SES for email (selectable via `EMAIL_PROVIDER`)
 
 ## Setup
 
@@ -33,10 +33,26 @@ This is a Nuxt 4 website for the Beauty Academy that allows students to submit a
    GOOGLE_DRIVE_CLIENT_ID=your_google_drive_client_id
    GOOGLE_DRIVE_CLIENT_SECRET=your_google_drive_client_secret
    GOOGLE_DRIVE_REDIRECT_URI=your_redirect_uri
+
+   # EMAIL_PROVIDER selects which provider sends: mailersend (default), mailgun, sendgrid, or ses.
+   # Only the selected provider's credentials need real values.
+   EMAIL_PROVIDER=mailersend
+   EMAIL_FROM_EMAIL=noreply@bknbeautyacademy.co.za
+   EMAIL_FROM_NAME=Beauty Academy
+
    MAILERSEND_API_KEY=your-mailersend-api-key-here
-   MAILERSEND_FROM_EMAIL=noreply@bknbeautyacademy.co.za
-   MAILERSEND_FROM_NAME=Beauty Academy
+
+   MAILGUN_API_KEY=your-mailgun-api-key-here
+   MAILGUN_DOMAIN=mg.your-domain.com
+
+   SENDGRID_API_KEY=your-sendgrid-api-key-here
+
+   AWS_SES_ACCESS_KEY_ID=your-aws-access-key-id
+   AWS_SES_SECRET_ACCESS_KEY=your-aws-secret-access-key
+   AWS_SES_REGION=us-east-1
    ```
+
+   See `.env.example` for the full list of variables (including reCAPTCHA and Google Drive settings) and notes on using `NUXT_`-prefixed overrides for secrets injected at deploy/run time.
 
 3. Run the development server:
    ```bash
@@ -58,7 +74,14 @@ The application will be available at http://localhost:3000
 The application requires the following environment variables to be set:
 
 - `GOOGLE_DRIVE_*` - Google Drive API credentials for OAuth 2.0
-- `MAILERSEND_*` - MailerSend API configuration for sending email notifications (`MAILERSEND_API_KEY`, `MAILERSEND_FROM_EMAIL`, `MAILERSEND_FROM_NAME`)
+- `EMAIL_PROVIDER` - Selects the active email provider: `mailersend` (default), `mailgun`, `sendgrid`, or `ses`
+- `EMAIL_FROM_EMAIL` / `EMAIL_FROM_NAME` - From address and display name used for all outgoing email, regardless of provider
+- `MAILERSEND_API_KEY` - MailerSend API configuration for sending email notifications
+- `MAILGUN_API_KEY` / `MAILGUN_DOMAIN` - Mailgun API configuration
+- `SENDGRID_API_KEY` - SendGrid API configuration
+- `AWS_SES_ACCESS_KEY_ID` / `AWS_SES_SECRET_ACCESS_KEY` / `AWS_SES_REGION` - Amazon SES v2 API configuration
+
+Only the credentials for the provider selected by `EMAIL_PROVIDER` need real values; the others can be left blank.
 
 ## Project Structure
 
