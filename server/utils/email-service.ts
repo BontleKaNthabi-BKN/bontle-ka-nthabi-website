@@ -6,6 +6,7 @@ import type { EmailConfig, FormSubmissionResult } from '../../app/types/api-type
 import type { EmailMessage, EmailSendResult } from './email-providers/types';
 import { sendViaMailerSend } from './email-providers/mailersend';
 import { sendViaMailgun } from './email-providers/mailgun';
+import { sendViaSendGrid } from './email-providers/sendgrid';
 import { logger } from './logger';
 
 interface EmailTemplate {
@@ -43,6 +44,8 @@ async function dispatchEmail(config: EmailConfig, message: EmailMessage): Promis
   switch (config.provider) {
     case 'mailgun':
       return sendViaMailgun(message, config.mailgun.apiKey, config.mailgun.domain);
+    case 'sendgrid':
+      return sendViaSendGrid(message, config.sendgrid.apiKey);
     case 'mailersend':
     default:
       return sendViaMailerSend(message, config.mailersend.apiKey);
