@@ -20,10 +20,10 @@
               About
             </NuxtLink>
             <NuxtLink
-              to="/services"
+              to="/courses"
               class="border-transparent text-gray-500 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-200 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium"
             >
-              Services
+              Courses
             </NuxtLink>
             <NuxtLink
               to="/gallery"
@@ -103,10 +103,10 @@
           About
         </NuxtLink>
         <NuxtLink
-          to="/services"
+          to="/courses"
           class="border-transparent text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-200 block pl-3 pr-4 py-2 border-l-4 text-base font-medium"
         >
-          Services
+          Courses
         </NuxtLink>
         <NuxtLink
           to="/gallery"

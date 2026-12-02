@@ -44,6 +44,10 @@ export default defineNuxtConfig({
       openAPI: true
     }
   },
+  routeRules: {
+    // Services page was consolidated into Courses; keep old links working.
+    '/services': { redirect: '/courses' }
+  },
   typescript: {
     shim: false
   },
@@ -63,7 +67,6 @@ export default defineNuxtConfig({
       '/',
       '/about',
       '/courses',
-      '/services',
       '/gallery',
       '/admissions',
       '/application',
