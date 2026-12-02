@@ -16,12 +16,14 @@
         <div class="max-w-6xl mx-auto">
           <h2 class="text-3xl font-bold text-center text-gray-800 dark:text-gray-200 mb-12">Our Work &amp; Achievements</h2>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-            <div v-for="category in galleryCategories" :key="category.slug">
-              <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-1">{{ category.title }}</h3>
-              <p class="text-gray-600 dark:text-gray-300 mb-4">{{ category.description }}</p>
-              <CourseSlideshow :images="category.images" :title="category.title" />
-            </div>
+          <div class="space-y-12">
+            <CategoryGallery
+              v-for="category in galleryCategories"
+              :key="category.slug"
+              :title="category.title"
+              :description="category.description"
+              :images="category.images"
+            />
           </div>
         </div>
       </div>
@@ -74,7 +76,7 @@
 <script setup lang="ts">
 import { setCustomSeoMeta } from '~/composables/useSeoMeta';
 import { galleryCategories } from '~/data/galleryCategories';
-import CourseSlideshow from '~/components/ui/CourseSlideshow.vue';
+import CategoryGallery from '~/components/ui/CategoryGallery.vue';
 
 const graduates = [
   { name: 'Kelebogile Tsholo', status: 'Employed' },
