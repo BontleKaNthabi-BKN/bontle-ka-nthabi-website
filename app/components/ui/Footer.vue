@@ -1,91 +1,99 @@
 <template>
-  <footer class="bg-white dark:bg-gray-800">
-    <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+  <footer class="relative overflow-hidden border-t border-line/40 bg-espresso text-bone dark:border-line-dark">
+    <div class="wrap relative">
+      <!-- Statement -->
+      <div class="grid gap-10 border-b border-white/10 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:py-20">
         <div>
-          <div class="flex items-center">
-            <img src="/images/logo.png" alt="BKN Beauty Academy Logo" class="h-44 w-auto max-w-full" />
-          </div>
-          <p class="mt-4 text-base text-gray-500 dark:text-gray-300">
-            Crafting careers in beauty through quality education and training.
+          <p class="eyebrow text-gold">Bontle Ka Nthabi · Est. Rustenburg</p>
+          <h2 class="mt-6 font-display text-4xl leading-[1.02] tracking-[-0.02em] text-bone sm:text-5xl lg:text-6xl">
+            Crafting careers<br />
+            <span class="italic text-gold">in beauty.</span>
+          </h2>
+        </div>
+        <div class="lg:justify-self-end lg:text-right">
+          <p class="max-w-md text-sm leading-relaxed text-bone/60">
+            Accredited training in makeup, nails, lashes, waxing, facials and massage — taught in the
+            heart of Rustenburg for the next generation of beauty professionals.
           </p>
-          <div class="mt-4 flex space-x-6">
-            <!-- Social media icons would go here -->
-          </div>
-        </div>
-
-        <div>
-          <h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 tracking-wider uppercase">Quick Links</h3>
-          <ul class="mt-4 space-y-4">
-            <li>
-              <NuxtLink to="/" class="text-base text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100">Home</NuxtLink>
-            </li>
-            <li>
-              <NuxtLink to="/about" class="text-base text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100">About Us</NuxtLink>
-            </li>
-            <li>
-              <NuxtLink to="/courses" class="text-base text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100">Courses</NuxtLink>
-            </li>
-            <li>
-              <NuxtLink to="/gallery" class="text-base text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100">Gallery</NuxtLink>
-            </li>
-            <li>
-              <NuxtLink to="/privacy-policy" class="text-base text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100">Privacy Policy</NuxtLink>
-            </li>
-            <li>
-              <NuxtLink to="/terms-and-conditions" class="text-base text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100">Terms & Conditions</NuxtLink>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 tracking-wider uppercase">Programs</h3>
-          <ul class="mt-4 space-y-4">
-            <li>
-              <NuxtLink to="/courses" class="text-base text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100">Courses</NuxtLink>
-            </li>
-            <li>
-              <NuxtLink to="/enquiry" class="text-base text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100">Enquire</NuxtLink>
-            </li>
-            <li>
-              <NuxtLink to="/courses" class="text-base text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100">Courses</NuxtLink>
-            </li>
-            <li>
-              <NuxtLink to="/admissions" class="text-base text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100">Admissions</NuxtLink>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 tracking-wider uppercase">Contact Info</h3>
-          <ul class="mt-4 space-y-4">
-            <li class="text-base text-gray-500 dark:text-gray-300">
-              <span class="block">Email:</span>
-              <a href="mailto:nthabi@bknbeautyacademy.co.za" class="hover:text-gray-900 dark:hover:text-gray-100">nthabi@bknbeautyacademy.co.za</a>
-            </li>
-            <li class="text-base text-gray-500 dark:text-gray-300">
-              <span class="block">Phone:</span>
-              <a href="tel:+27638429997" class="hover:text-gray-900 dark:hover:text-gray-100">+27 63 842 9997</a>
-              <br />
-              <a href="tel:+27640586323" class="hover:text-gray-900 dark:hover:text-gray-100">064 058 6323</a>
-            </li>
-            <li class="text-base text-gray-500 dark:text-gray-300">
-              <span class="block">Location:</span>
-              <span>121 Kerk St, Rustenburg, 2999, South Africa</span>
-            </li>
-          </ul>
+          <NuxtLink to="/enquiry" class="btn-gold mt-6">Start an enquiry</NuxtLink>
         </div>
       </div>
 
-      <div class="mt-12 border-t border-gray-200 dark:border-gray-700 pt-8">
-        <div class="flex flex-col md:flex-row justify-between items-center">
-          <p class="text-base text-gray-400 dark:text-gray-500 text-center md:text-left mb-4 md:mb-0">
-            &copy; {{ new Date().getFullYear() }} Bontle Ka Nthabi (Pty) Ltd t/a BKN Beauty Academy. All rights reserved.
+      <!-- Columns -->
+      <div class="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <NuxtLink to="/" class="inline-flex" aria-label="BKN Beauty Academy home">
+            <img
+              src="/images/logo.png"
+              alt="BKN Beauty Academy"
+              class="h-16 w-auto rounded-sm bg-bone/95 px-1.5 py-1 object-contain"
+            />
+          </NuxtLink>
+          <p class="mt-6 max-w-xs text-sm leading-relaxed text-bone/55">
+            A beauty academy built on skill, dignity and self-belief. One more time, let's work.
           </p>
-          <div class="flex space-x-6">
-            <NuxtLink to="/privacy-policy" class="text-base text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300">Privacy Policy</NuxtLink>
-            <NuxtLink to="/terms-and-conditions" class="text-base text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300">Terms & Conditions</NuxtLink>
-          </div>
+          <p class="mt-6 text-[10px] uppercase tracking-luxe text-gold">
+            Director &amp; CEO<br />
+            <span class="mt-1 inline-block font-display text-lg normal-case tracking-normal text-bone">
+              Nthabiseng J. Seerane
+            </span>
+          </p>
+        </div>
+
+        <nav aria-label="Footer navigation">
+          <h3 class="text-[10px] font-medium uppercase tracking-luxe text-gold">Explore</h3>
+          <ul class="mt-5 space-y-3 text-sm">
+            <li v-for="link in exploreLinks" :key="link.to">
+              <NuxtLink :to="link.to" class="group inline-flex items-center gap-2 text-bone/60 transition-colors duration-300 hover:text-bone">
+                <span class="h-px w-0 bg-gold transition-all duration-500 ease-luxe group-hover:w-4" aria-hidden="true" />
+                {{ link.label }}
+              </NuxtLink>
+            </li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Programmes">
+          <h3 class="text-[10px] font-medium uppercase tracking-luxe text-gold">Programmes</h3>
+          <ul class="mt-5 space-y-3 text-sm">
+            <li v-for="course in programmes" :key="course.slug">
+              <NuxtLink
+                :to="`/courses/${course.slug}`"
+                class="group inline-flex items-center gap-2 text-bone/60 transition-colors duration-300 hover:text-bone"
+              >
+                <span class="h-px w-0 bg-gold transition-all duration-500 ease-luxe group-hover:w-4" aria-hidden="true" />
+                {{ course.name }}
+              </NuxtLink>
+            </li>
+          </ul>
+        </nav>
+
+        <div>
+          <h3 class="text-[10px] font-medium uppercase tracking-luxe text-gold">Visit the academy</h3>
+          <address class="mt-5 space-y-4 text-sm not-italic text-bone/60">
+            <p>121 Kerk Street<br />Rustenburg, 2999<br />North West, South Africa</p>
+            <p class="space-y-1">
+              <a href="tel:+27638429997" class="block transition-colors hover:text-gold">+27 63 842 9997</a>
+              <a href="tel:+27640586323" class="block transition-colors hover:text-gold">064 058 6323</a>
+            </p>
+            <p>
+              <a href="mailto:nthabi@bknbeautyacademy.co.za" class="block break-all text-xs lowercase tracking-normal transition-colors hover:text-gold">
+                nthabi@bknbeautyacademy.co.za
+              </a>
+            </p>
+            <p class="text-[10px] uppercase tracking-wide text-bone/40">
+              Mon – Fri · 9:00 – 17:00<br />Saturday by appointment
+            </p>
+          </address>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="flex flex-col gap-4 border-t border-white/10 py-7 text-[10px] uppercase tracking-wide text-bone/40 md:flex-row md:items-center md:justify-between">
+        <p>&copy; {{ new Date().getFullYear() }} Bontle Ka Nthabi (Pty) Ltd t/a BKN Beauty Academy</p>
+        <div class="flex flex-wrap gap-x-6 gap-y-2">
+          <NuxtLink to="/privacy-policy" class="transition-colors hover:text-gold">Privacy Policy</NuxtLink>
+          <NuxtLink to="/terms-and-conditions" class="transition-colors hover:text-gold">Terms &amp; Conditions</NuxtLink>
+          <NuxtLink to="/location" class="transition-colors hover:text-gold">Location</NuxtLink>
         </div>
       </div>
     </div>
@@ -93,5 +101,17 @@
 </template>
 
 <script setup lang="ts">
-// Footer component for the beauty academy website
+import { shortCourses } from '~/data/courses';
+
+const exploreLinks = [
+  { label: 'Home', to: '/' },
+  { label: 'About the academy', to: '/about' },
+  { label: 'All courses', to: '/courses' },
+  { label: 'Gallery', to: '/gallery' },
+  { label: 'Admissions', to: '/admissions' },
+  { label: 'Contact', to: '/contact' }
+];
+
+// A representative selection keeps the footer tidy while linking to real programmes.
+const programmes = shortCourses.slice(0, 5);
 </script>

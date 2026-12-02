@@ -1,16 +1,21 @@
 <template>
-  <div class="flex flex-col min-h-screen bg-light-beige dark:bg-bg-dark text-text-dark dark:text-text-dark-alt">
+  <div class="flex min-h-screen flex-col bg-bone text-ink dark:bg-espresso dark:text-bone">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-5 focus:py-3 focus:text-xs focus:uppercase focus:tracking-wide focus:text-porcelain"
+    >
+      Skip to content
+    </a>
+
     <header class="sticky top-0 z-50">
       <Navigation />
     </header>
 
-    <main class="flex-grow">
+    <main id="main-content" class="flex-grow">
       <NuxtPage />
     </main>
 
-    <footer>
-      <Footer />
-    </footer>
+    <Footer />
   </div>
 </template>
 
@@ -79,7 +84,8 @@ const organizationSchema = {
 
 // Global metadata
 useHead({
-  titleTemplate: '%s - BKN Beauty Academy',
+  // Pages already include the brand in their titles; do not append it again.
+  titleTemplate: '%s',
   meta: [
     { charset: 'utf-8' },
     { name: 'viewport', content: 'width=device-width, initial-scale=1' },

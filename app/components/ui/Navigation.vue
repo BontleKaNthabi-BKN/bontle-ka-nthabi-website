@@ -1,133 +1,140 @@
 <template>
-  <nav class="bg-white dark:bg-gray-800 shadow-xl dark:shadow-gray-900/50 backdrop-blur-sm bg-opacity-95 dark:bg-opacity-95">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between h-20">
-        <div class="flex items-center">
-          <NuxtLink to="/" class="flex-shrink-0 flex items-center p-3 rounded-xl bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-600 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 border border-gray-200 dark:border-gray-600">
-            <img src="/images/logo.png" alt="BKN Beauty Academy Logo" class="h-[88px] w-auto" />
-          </NuxtLink>
-          <div class="hidden md:ml-6 md:flex md:space-x-8">
-            <NuxtLink
-              to="/"
-              class="border-transparent text-gray-500 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-200 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium"
-            >
-              Home
-            </NuxtLink>
-            <NuxtLink
-              to="/about"
-              class="border-transparent text-gray-500 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-200 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium"
-            >
-              About
-            </NuxtLink>
-            <NuxtLink
-              to="/courses"
-              class="border-transparent text-gray-500 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-200 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium"
-            >
-              Courses
-            </NuxtLink>
-            <NuxtLink
-              to="/gallery"
-              class="border-transparent text-gray-500 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-200 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium"
-            >
-              Gallery
-            </NuxtLink>
-            <NuxtLink
-              to="/contact"
-              class="border-transparent text-gray-500 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-200 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium"
-            >
-              Contact
-            </NuxtLink>
-            <NuxtLink
-              to="/enquiry"
-              class="border-transparent text-gray-500 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-200 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium"
-            >
-              Enquire
-            </NuxtLink>
-          </div>
+  <div class="relative">
+    <!-- Micro bar -->
+    <div class="hidden bg-ink text-bone/70 md:block">
+      <div class="wrap flex h-9 items-center justify-between text-[9px] uppercase tracking-luxe">
+        <p class="flex items-center gap-2">
+          <span class="inline-block h-1 w-1 rounded-full bg-champagne" aria-hidden="true" />
+          Rustenburg · North West
+        </p>
+        <div class="flex items-center gap-7">
+          <a href="tel:+27638429997" class="transition-colors duration-300 hover:text-gold">+27 63 842 9997</a>
+          <a href="mailto:nthabi@bknbeautyacademy.co.za" class="transition-colors duration-300 hover:text-gold">
+            nthabi@bknbeautyacademy.co.za
+          </a>
         </div>
-        <div class="flex items-center space-x-2">
-          <!-- Color mode toggle -->
-          <ColorModeToggle />
-          <!-- Mobile menu button - only show on mobile -->
-          <button
-            @click="mobileMenuOpen = !mobileMenuOpen"
-            class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 dark:text-gray-300 hover:text-gray-500 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none md:hidden"
+      </div>
+    </div>
+
+    <!-- Main navigation -->
+    <nav
+      class="border-b border-line/80 bg-bone/90 backdrop-blur-xl dark:border-line-dark dark:bg-espresso/90"
+      aria-label="Primary"
+    >
+      <div class="wrap flex h-24 items-center justify-between gap-6">
+        <NuxtLink to="/" class="group flex shrink-0 items-center" aria-label="BKN Beauty Academy home">
+          <img
+            src="/images/logo.png"
+            alt="BKN Beauty Academy"
+            class="h-16 w-auto object-contain transition-transform duration-700 ease-luxe group-hover:scale-[1.03] sm:h-[72px]"
+          />
+        </NuxtLink>
+
+        <div class="hidden items-center gap-7 lg:flex xl:gap-9">
+          <NuxtLink
+            v-for="link in links"
+            :key="link.to"
+            :to="link.to"
+            class="group relative py-2 text-[10px] font-medium uppercase tracking-wide text-muted transition-colors duration-300 hover:text-ink dark:text-sand/70 dark:hover:text-bone"
+            :class="{ 'text-ink dark:text-bone': isActive(link.to) }"
           >
-            <span class="sr-only">Open main menu</span>
-            <!-- Icon when menu is closed -->
-            <svg
-              v-if="!mobileMenuOpen"
-              class="block h-6 w-6"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            {{ link.label }}
+            <span
+              class="absolute inset-x-0 -bottom-0.5 h-px origin-left bg-champagne transition-transform duration-500 ease-luxe"
+              :class="isActive(link.to) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'"
+            />
+          </NuxtLink>
+        </div>
+
+        <div class="flex items-center gap-1 sm:gap-3">
+          <NuxtLink to="/enquiry" class="hidden xl:inline-flex btn-ghost">
+            Enquire
+          </NuxtLink>
+          <span class="hidden h-6 w-px bg-line dark:bg-line-dark xl:block" aria-hidden="true" />
+          <ColorModeToggle />
+          <button
+            type="button"
+            class="inline-flex h-10 w-10 items-center justify-center border border-line text-ink transition-colors duration-300 hover:border-champagne hover:text-champagne dark:border-line-dark dark:text-bone lg:hidden"
+            :aria-expanded="mobileMenuOpen"
+            aria-controls="mobile-menu"
+            aria-label="Toggle navigation menu"
+            @click="mobileMenuOpen = !mobileMenuOpen"
+          >
+            <svg v-if="!mobileMenuOpen" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-width="1.5" d="M3 6h18M3 12h18M3 18h18" />
             </svg>
-            <!-- Icon when menu is open -->
-            <svg
-              v-else
-              class="block h-6 w-6"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            <svg v-else class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
       </div>
-    </div>
+    </nav>
 
-    <!-- Mobile menu, show/hide based on menu state -->
-    <div v-show="mobileMenuOpen" class="md:hidden">
-      <div class="pt-2 pb-3 space-y-1">
-        <NuxtLink
-          to="/"
-          class="bg-indigo-50 dark:bg-gray-700 border-indigo-500 dark:border-gray-600 text-indigo-700 dark:text-gray-200 block pl-3 pr-4 py-2 border-l-4 text-base font-medium"
-        >
-          Home
-        </NuxtLink>
-        <NuxtLink
-          to="/about"
-          class="border-transparent text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-200 block pl-3 pr-4 py-2 border-l-4 text-base font-medium"
-        >
-          About
-        </NuxtLink>
-        <NuxtLink
-          to="/courses"
-          class="border-transparent text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-200 block pl-3 pr-4 py-2 border-l-4 text-base font-medium"
-        >
-          Courses
-        </NuxtLink>
-        <NuxtLink
-          to="/gallery"
-          class="border-transparent text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-200 block pl-3 pr-4 py-2 border-l-4 text-base font-medium"
-        >
-          Gallery
-        </NuxtLink>
-        <NuxtLink
-          to="/contact"
-          class="border-transparent text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-200 block pl-3 pr-4 py-2 border-l-4 text-base font-medium"
-        >
-          Contact
-        </NuxtLink>
-        <NuxtLink
-          to="/enquiry"
-          class="border-transparent text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-200 block pl-3 pr-4 py-2 border-l-4 text-base font-medium"
-        >
-          Enquire
-        </NuxtLink>
+    <!-- Mobile menu -->
+    <Transition
+      enter-active-class="transition duration-500 ease-luxe"
+      enter-from-class="-translate-y-4 opacity-0"
+      leave-active-class="transition duration-300 ease-luxe"
+      leave-to-class="-translate-y-4 opacity-0"
+    >
+      <div
+        v-if="mobileMenuOpen"
+        id="mobile-menu"
+        class="absolute inset-x-0 top-full border-b border-line bg-bone shadow-soft dark:border-line-dark dark:bg-espresso lg:hidden"
+      >
+        <div class="wrap py-6">
+          <NuxtLink
+            v-for="(link, index) in links"
+            :key="link.to"
+            :to="link.to"
+            class="group flex items-baseline justify-between border-b border-line/80 py-4 dark:border-line-dark/80"
+            @click="mobileMenuOpen = false"
+          >
+            <span class="flex items-baseline gap-4">
+              <span class="font-display text-xs italic text-champagne">{{ String(index + 1).padStart(2, '0') }}</span>
+              <span class="font-display text-3xl text-ink dark:text-bone">{{ link.label }}</span>
+            </span>
+            <span class="text-champagne transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true">→</span>
+          </NuxtLink>
+
+          <div class="mt-7 space-y-2 text-[11px] uppercase tracking-wide text-muted dark:text-sand/70">
+            <a href="tel:+27638429997" class="block hover:text-champagne">+27 63 842 9997</a>
+            <a href="mailto:nthabi@bknbeautyacademy.co.za" class="block lowercase tracking-normal hover:text-champagne">
+              nthabi@bknbeautyacademy.co.za
+            </a>
+            <p class="pt-2 text-[9px] tracking-luxe">121 Kerk St · Rustenburg</p>
+          </div>
+        </div>
       </div>
-    </div>
-  </nav>
+    </Transition>
+  </div>
 </template>
 
 <script setup lang="ts">
-const mobileMenuOpen = ref(false);
-
-// Import the ColorModeToggle component
 import ColorModeToggle from './ColorModeToggle.vue';
+
+const mobileMenuOpen = ref(false);
+const route = useRoute();
+
+const links = [
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
+  { label: 'Courses', to: '/courses' },
+  { label: 'Gallery', to: '/gallery' },
+  { label: 'Admissions', to: '/admissions' },
+  { label: 'Contact', to: '/contact' },
+];
+
+const isActive = (path: string) => {
+  if (path === '/') return route.path === '/';
+  return route.path === path || route.path.startsWith(`${path}/`);
+};
+
+watch(
+  () => route.fullPath,
+  () => {
+    mobileMenuOpen.value = false;
+  }
+);
 </script>

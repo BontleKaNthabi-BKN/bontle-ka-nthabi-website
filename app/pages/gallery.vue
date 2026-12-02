@@ -1,73 +1,90 @@
 <template>
-  <div class="min-h-screen bg-light-beige dark:bg-bg-dark">
-    <!-- Header Section -->
-    <section class="bg-gradient-to-r from-primary-green to-accent-gold text-white py-16">
-      <div class="container mx-auto px-4">
-        <div class="max-w-3xl mx-auto text-center">
-          <h1 class="text-4xl font-bold mb-4">Gallery</h1>
-          <p class="text-xl">Our work, our workshops, and our students' achievements</p>
+  <div>
+    <!-- Page header -->
+    <section class="border-b border-line dark:border-line-dark">
+      <div class="wrap py-16 sm:py-20 lg:py-24">
+        <div class="grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-end">
+          <div>
+            <p class="eyebrow">Portfolio · Student work</p>
+            <h1 class="display-1 mt-7 text-ink dark:text-bone">
+              The work<br />
+              <span class="italic text-champagne">speaks.</span>
+            </h1>
+          </div>
+          <p class="lead max-w-md lg:pb-3">
+            Make-up looks, nail art, workshops and the milestones that mark a student's journey
+            from first attempt to finished professional.
+          </p>
         </div>
       </div>
     </section>
 
     <!-- Categories -->
-    <section class="py-16">
-      <div class="container mx-auto px-4">
-        <div class="max-w-6xl mx-auto">
-          <h2 class="text-3xl font-bold text-center text-gray-800 dark:text-gray-200 mb-12">Our Work &amp; Achievements</h2>
-
-          <div class="space-y-12">
-            <CategoryGallery
-              v-for="category in galleryCategories"
-              :key="category.slug"
-              :title="category.title"
-              :description="category.description"
-              :images="category.images"
-            />
-          </div>
-        </div>
+    <section class="section pt-6 sm:pt-10">
+      <div class="wrap">
+        <CategoryGallery
+          v-for="(category, i) in galleryCategories"
+          :key="category.slug"
+          :title="category.title"
+          :description="category.description"
+          :images="category.images"
+          :index="i"
+        />
       </div>
     </section>
 
-    <!-- Student Achievements / 2025 graduates -->
-    <section class="py-16 bg-white dark:bg-gray-800">
-      <div class="container mx-auto px-4">
-        <div class="max-w-4xl mx-auto text-center">
-          <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-4">Our 2025 Graduates</h2>
-          <p class="text-gray-600 dark:text-gray-300 mb-10">
-            Celebrating another successful cohort — now working in the beauty industry.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+    <!-- Graduates -->
+    <section class="border-t border-line bg-ink py-20 text-bone dark:border-line-dark dark:bg-cocoa sm:py-24">
+      <div class="wrap">
+        <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <div>
+            <p class="eyebrow text-gold">2025 graduates</p>
+            <h2 class="display-2 mt-6 text-bone">
+              Out into<br />
+              <span class="italic text-gold">the industry.</span>
+            </h2>
+            <p class="mt-6 max-w-sm text-sm leading-relaxed text-bone/55">
+              Celebrating another cohort of qualified beauty professionals — now working, earning
+              and building their own names.
+            </p>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
             <div
               v-for="grad in graduates"
               :key="grad.name"
-              class="bg-gray-50 dark:bg-gray-700 rounded-lg p-6"
+              class="border border-white/10 p-6 sm:p-8"
             >
-              <h3 class="text-lg font-bold text-gray-800 dark:text-gray-200">{{ grad.name }}</h3>
-              <span class="inline-block mt-2 bg-accent-gold text-white px-3 py-1 rounded-full text-sm">{{ grad.status }}</span>
+              <p class="font-display text-sm italic text-gold">Graduate</p>
+              <h3 class="mt-3 font-display text-2xl text-bone">{{ grad.name }}</h3>
+              <p class="mt-4 flex items-center gap-2 text-[10px] uppercase tracking-wide text-bone/55">
+                <span class="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
+                {{ grad.status }}
+              </p>
             </div>
           </div>
         </div>
       </div>
     </section>
-
   </div>
 </template>
 
 <script setup lang="ts">
 import { setCustomSeoMeta } from '~/composables/useSeoMeta';
-import { galleryCategories } from '~/data/galleryCategories';
 import CategoryGallery from '~/components/ui/CategoryGallery.vue';
+import { galleryCategories } from '~/data/galleryCategories';
 
 const graduates = [
-  { name: 'Kelebogile Tsholo', status: 'Employed' },
-  { name: 'Blessing Tapala', status: 'Employed' }
+  { name: 'Kelebogile Tsholo', status: 'Employed in the beauty industry' },
+  { name: 'Blessing Tapala', status: 'Employed in the beauty industry' }
 ];
 
 setCustomSeoMeta({
   title: 'Beauty Academy Gallery | Student Work & Achievements | BKN Beauty Academy',
-  description: 'See makeup, nail art, workshop sessions and student achievements at BKN Beauty Academy, plus our 2025 graduates now working in the beauty industry.',
-  keywords: 'beauty academy gallery, student work, nail art designs, makeup artistry, workshop sessions, beauty course results, student achievements',
+  description:
+    'See makeup, nail art, workshop sessions and student achievements at BKN Beauty Academy, plus our 2025 graduates now working in the beauty industry.',
+  keywords:
+    'beauty academy gallery, student work, nail art designs, makeup artistry, workshop sessions, beauty course results, student achievements',
   ogTitle: 'Beauty Academy Gallery | BKN Beauty Academy',
   ogDescription: 'See makeup, nail art, workshop sessions and student achievements at BKN Beauty Academy.',
   ogImage: '/images/gallery/makeup-artistry/makeup-artistry-01.jpg',

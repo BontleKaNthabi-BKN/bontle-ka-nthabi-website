@@ -1,136 +1,120 @@
 <template>
-  <div class="min-h-screen bg-light-beige dark:bg-bg-dark">
-    <!-- Header Section -->
-    <section class="bg-gradient-to-r from-primary-green to-accent-gold text-white py-16">
-      <div class="container mx-auto px-4">
-        <div class="max-w-3xl mx-auto text-center">
-          <h1 class="text-4xl font-bold mb-4">Enquire About Our Courses</h1>
-          <p class="text-xl">Have questions about our beauty programs? Send us an enquiry and we'll get back to you</p>
+  <div>
+    <!-- Page header -->
+    <section class="border-b border-line dark:border-line-dark">
+      <div class="wrap grid gap-10 py-16 lg:grid-cols-[1fr_0.85fr] lg:items-end lg:py-20">
+        <div>
+          <p class="eyebrow">Enquiries</p>
+          <h1 class="display-1 mt-7 text-ink dark:text-bone">
+            Ask us<br />
+            <span class="italic text-champagne">anything.</span>
+          </h1>
         </div>
+        <p class="lead max-w-md lg:pb-3">
+          Not sure which course fits, what it costs or when it starts? Send us a note and our team
+          will come back to you with clear answers.
+        </p>
       </div>
     </section>
 
-    <!-- Main Content -->
-    <section class="py-16">
-      <div class="container mx-auto px-4">
-        <div class="max-w-4xl mx-auto">
-          <div class="text-center mb-12">
-            <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-4">"Crafting careers in beauty"</h2>
-            <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              We offer accredited certificates through collaboration and trending skills over and above the normal curriculum.
-            </p>
-          </div>
+    <!-- Form + info -->
+    <section class="section">
+      <div class="wrap grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+        <div>
+          <p class="eyebrow">Send an enquiry</p>
+          <h2 class="display-2 mt-5 mb-8 text-ink dark:text-bone">Start the conversation.</h2>
+          <EnquiryForm />
+        </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            <!-- Enquiry Form -->
-            <div class="lg:col-span-1">
-              <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-6">Send Us Your Enquiry</h3>
-              <EnquiryForm />
-            </div>
+        <aside class="lg:pt-2">
+          <div class="border border-line bg-porcelain p-6 dark:border-line-dark dark:bg-cocoa/60 sm:p-8">
+            <p class="eyebrow">Why BKN</p>
+            <ul class="mt-6 space-y-4 text-sm text-muted dark:text-sand/70">
+              <li v-for="point in points" :key="point" class="flex items-start gap-3">
+                <span class="mt-0.5 text-champagne" aria-hidden="true">✓</span>
+                {{ point }}
+              </li>
+            </ul>
 
-            <!-- Information Panel -->
-            <div class="lg:col-span-1">
-              <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg dark:shadow-gray-900">
-                <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-6">About Our Academy</h3>
-
-                <div class="space-y-6">
-                  <div>
-                    <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Our Value Proposition</h4>
-                    <ul class="list-disc pl-5 text-gray-600 dark:text-gray-300 space-y-1">
-                      <li>Accredited certificates through collaboration</li>
-                      <li>Trending skills over and above the normal curriculum</li>
-                      <li>Professional and trustworthy service</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Target Audience</h4>
-                    <p class="text-gray-600 dark:text-gray-300">
-                      Youth between the ages of 18 & 35 seeking beauty education for self-employment,
-                      university/college students looking to sustain themselves financially,
-                      and people in remote areas wanting to start businesses.
-                    </p>
-                  </div>
-
-                  <div>
-                    <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Contact Information</h4>
-                    <p class="text-gray-600 dark:text-gray-300">
-                      Email: <a href="mailto:nthabi@bknbeautyacademy.co.za" class="text-primary-green dark:text-accent-gold hover:underline">nthabi@bknbeautyacademy.co.za</a><br>
-                      Phone: <a href="tel:+27638429997" class="text-primary-green dark:text-accent-gold hover:underline">+27 63 842 9997</a>
-                      / <a href="tel:+27640586323" class="text-primary-green dark:text-accent-gold hover:underline">064 058 6323</a>
-                    </p>
-                  </div>
-                </div>
+            <div class="mt-8 border-t border-line pt-6 dark:border-line-dark">
+              <p class="text-[10px] uppercase tracking-luxe text-champagne">Prefer to talk?</p>
+              <div class="mt-3 space-y-1 text-sm">
+                <a href="tel:+27638429997" class="block text-ink transition-colors hover:text-champagne dark:text-bone">+27 63 842 9997</a>
+                <a href="tel:+27640586323" class="block text-ink transition-colors hover:text-champagne dark:text-bone">064 058 6323</a>
+                <a href="mailto:nthabi@bknbeautyacademy.co.za" class="mt-2 block break-all text-xs lowercase tracking-normal text-muted transition-colors hover:text-champagne dark:text-sand/60">
+                  nthabi@bknbeautyacademy.co.za
+                </a>
               </div>
             </div>
+
+            <NuxtLink to="/courses" class="link-arrow mt-8">Browse courses first</NuxtLink>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section class="py-16 bg-white dark:bg-gray-800">
-      <div class="container mx-auto px-4">
-        <div class="max-w-4xl mx-auto">
-          <h2 class="text-3xl font-bold text-center text-gray-800 dark:text-gray-200 mb-12">Frequently Asked Questions</h2>
-
-          <div class="space-y-6">
-            <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
-              <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-3">What courses do you offer?</h3>
-              <p class="text-gray-600 dark:text-gray-300">
-                We offer short courses in makeup, nail technology, eyelashes, waxing, facials and massage,
-                plus full courses that combine them. All our courses are accredited and include specialised workshop sessions.
-              </p>
-            </div>
-
-            <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
-              <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-3">How long are the programs?</h3>
-              <p class="text-gray-600 dark:text-gray-300">
-                Program lengths vary depending on the course. Certificate programs typically range from 3-12 months,
-                while diploma programs may take 1-2 years to complete.
-              </p>
-            </div>
-
-            <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
-              <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-3">Are there financing options available?</h3>
-              <p class="text-gray-600 dark:text-gray-300">
-                Yes, we offer various financing options and payment plans. Contact our admissions office for more information
-                about scholarships and financial aid.
-              </p>
-            </div>
-
-            <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
-              <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-3">What are the admission requirements?</h3>
-              <p class="text-gray-600 dark:text-gray-300">
-                Admission requirements vary by program, but generally include a high school diploma or equivalent.
-                Some programs may have additional prerequisites.
-              </p>
-            </div>
-          </div>
+    <!-- FAQ -->
+    <section class="border-t border-line bg-porcelain/60 py-20 dark:border-line-dark dark:bg-cocoa/40 sm:py-24">
+      <div class="wrap grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+        <div>
+          <p class="eyebrow">FAQ</p>
+          <h2 class="display-2 mt-5 text-ink dark:text-bone">Common<br />questions.</h2>
+        </div>
+        <div class="divide-y divide-line border-y border-line dark:divide-line-dark dark:border-line-dark">
+          <details v-for="faq in faqs" :key="faq.q" class="group py-5">
+            <summary class="flex cursor-pointer list-none items-baseline justify-between gap-6 text-left">
+              <span class="font-display text-xl text-ink dark:text-bone">{{ faq.q }}</span>
+              <span class="text-xl text-champagne transition-transform duration-500 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted dark:text-sand/70">{{ faq.a }}</p>
+          </details>
         </div>
       </div>
     </section>
-
   </div>
 </template>
 
 <script setup lang="ts">
-// Import SEO composable
+import EnquiryForm from '~/components/forms/EnquiryForm.vue';
 import { setCustomSeoMeta } from '~/composables/useSeoMeta';
 
-// Set SEO meta for enquiry page
-setCustomSeoMeta({
-  title: 'Enquire About Beauty Courses | Contact Us | BKN Beauty Academy',
-  description: 'Send an enquiry about beauty courses at BKN Beauty Academy. Get information about our accredited programs, admission requirements, and more.',
-  keywords: 'enquire beauty courses, beauty course information, contact beauty academy, beauty school south africa, beauty course enquiry form',
-  ogTitle: 'Enquire About Beauty Courses | Contact Us | BKN Beauty Academy',
-  ogDescription: 'Send an enquiry about beauty courses at BKN Beauty Academy. Get information about our accredited programs, admission requirements, and more.',
-  ogImage: '/images/gallery/photos/gallery-02.jpg',
-  twitterTitle: 'Enquire About Beauty Courses | Contact Us | BKN Beauty Academy',
-  twitterDescription: 'Send an enquiry about beauty courses at BKN Beauty Academy. Get information about our accredited programs, admission requirements, and more.',
-  twitterImage: '/images/gallery/photos/gallery-03.jpg'
-});
+const points = [
+  'Accredited certificates through collaboration',
+  'Trending skills taught over and above the curriculum',
+  'Hands-on studio training with real standards',
+  'Guidance from enquiry through to enrolment'
+];
 
-// Component imports
-import EnquiryForm from '~/components/forms/EnquiryForm.vue';
+const faqs = [
+  {
+    q: 'What courses do you offer?',
+    a: 'Short courses in makeup, nail technology, eyelashes, waxing, facials and massage, plus full programmes that combine them.'
+  },
+  {
+    q: 'How long are the programmes?',
+    a: 'Short courses are focused skills programmes. Full courses run over 3, 6 or 11 months depending on what you choose.'
+  },
+  {
+    q: 'Are there payment options?',
+    a: 'Yes. Registration is R500 and flexible payment plans are available. Contact us and we will talk through the options.'
+  },
+  {
+    q: 'What are the admission requirements?',
+    a: 'Grade 12 or equivalent, a minimum age of 18, a passport photo and proof of residence.'
+  }
+];
+
+setCustomSeoMeta({
+  title: 'Enquire About Beauty Courses | BKN Beauty Academy',
+  description:
+    'Send an enquiry about beauty courses at BKN Beauty Academy in Rustenburg. Get information about our accredited programmes, dates, fees and admissions.',
+  keywords:
+    'enquire beauty courses, beauty course information, contact beauty academy, beauty school south africa, beauty course enquiry form',
+  ogTitle: 'Enquire About Beauty Courses | BKN Beauty Academy',
+  ogDescription: 'Send an enquiry about beauty courses at BKN Beauty Academy in Rustenburg.',
+  ogImage: '/images/gallery/makeup-artistry/makeup-artistry-08.jpg',
+  twitterTitle: 'Enquire About Beauty Courses | BKN Beauty Academy',
+  twitterDescription: 'Send an enquiry about beauty courses at BKN Beauty Academy in Rustenburg.',
+  twitterImage: '/images/gallery/nail-technology/nail-technology-08.jpg'
+});
 </script>

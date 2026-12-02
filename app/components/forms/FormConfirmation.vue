@@ -1,77 +1,60 @@
 <template>
-  <div class="confirmation-container">
-    <div v-if="showConfirmation" class="confirmation-content">
-      <div class="confirmation-icon">
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          class="h-16 w-16 text-green-500 mx-auto" 
-          fill="none" 
-          viewBox="0 0 24 24" 
-          stroke="currentColor"
-        >
-          <path 
-            stroke-linecap="round" 
-            stroke-linejoin="round" 
-            stroke-width="2" 
-            d="M5 13l4 4L19 7" 
-          />
-        </svg>
+  <Teleport to="body">
+    <div
+      class="fixed inset-0 z-[90] flex items-center justify-center bg-espresso/70 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div v-if="showConfirmation" class="w-full max-w-md border border-line bg-porcelain p-8 text-center shadow-lift dark:border-line-dark dark:bg-cocoa sm:p-10">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-champagne">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-8 w-8 text-champagne"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h2 class="mt-6 font-display text-3xl text-ink dark:text-bone">Thank you</h2>
+        <p class="mt-3 text-sm leading-relaxed text-muted dark:text-sand/70">
+          Your {{ formType }} has been submitted successfully.
+        </p>
+        <p v-if="submissionId" class="mt-4 text-[10px] uppercase tracking-luxe text-champagne">
+          Reference: <span class="not-italic tracking-normal">{{ submissionId }}</span>
+        </p>
+        <p class="mt-4 text-sm leading-relaxed text-muted dark:text-sand/70">
+          We will review your submission and get back to you shortly.
+        </p>
+        <div class="mt-8 flex justify-center">
+          <button type="button" class="btn-dark" @click="closeConfirmation">Close</button>
+        </div>
       </div>
-      <h2 class="confirmation-title">Thank You!</h2>
-      <p class="confirmation-message">
-        Your {{ formType }} has been submitted successfully.
-      </p>
-      <p class="confirmation-reference" v-if="submissionId">
-        Reference ID: <span class="font-bold">{{ submissionId }}</span>
-      </p>
-      <p class="confirmation-note">
-        We will review your submission and get back to you shortly.
-      </p>
-      <div class="confirmation-actions mt-6">
-        <button 
-          @click="closeConfirmation" 
-          class="btn-primary"
-        >
-          Close
-        </button>
-      </div>
-    </div>
-    
-    <div v-else-if="showError" class="error-content">
-      <div class="error-icon">
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          class="h-16 w-16 text-red-500 mx-auto" 
-          fill="none" 
-          viewBox="0 0 24 24" 
-          stroke="currentColor"
-        >
-          <path 
-            stroke-linecap="round" 
-            stroke-linejoin="round" 
-            stroke-width="2" 
-            d="M6 18L18 6M6 6l12 12" 
-          />
-        </svg>
-      </div>
-      <h2 class="error-title">Submission Failed</h2>
-      <p class="error-message">{{ errorMessage }}</p>
-      <div class="error-actions mt-6">
-        <button 
-          @click="retrySubmission" 
-          class="btn-secondary mr-4"
-        >
-          Retry
-        </button>
-        <button 
-          @click="closeError" 
-          class="btn-primary"
-        >
-          Close
-        </button>
+
+      <div v-else-if="showError" class="w-full max-w-md border border-line bg-porcelain p-8 text-center shadow-lift dark:border-line-dark dark:bg-cocoa sm:p-10">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-rose">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-8 w-8 text-rose"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </div>
+        <h2 class="mt-6 font-display text-3xl text-ink dark:text-bone">Submission failed</h2>
+        <p class="mt-3 text-sm leading-relaxed text-muted dark:text-sand/70">{{ errorMessage }}</p>
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <button type="button" class="btn-outline" @click="retrySubmission">Retry</button>
+          <button type="button" class="btn-dark" @click="closeError">Close</button>
+        </div>
       </div>
     </div>
-  </div>
+  </Teleport>
 </template>
 
 <script setup lang="ts">
@@ -84,7 +67,7 @@ interface Props {
   errorMessage?: string;
 }
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   showConfirmation: false,
   showError: false,
   submissionId: '',
@@ -113,92 +96,3 @@ const retrySubmission = () => {
   emit('retry');
 };
 </script>
-
-<style scoped>
-.confirmation-container {
-  @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4;
-}
-
-.confirmation-content {
-  @apply bg-white rounded-lg shadow-xl p-8 max-w-md w-full;
-}
-
-.error-content {
-  @apply bg-white rounded-lg shadow-xl p-8 max-w-md w-full;
-}
-
-.confirmation-title, .error-title {
-  @apply text-2xl font-bold text-center mb-4;
-}
-
-.confirmation-message, .error-message, .confirmation-note {
-  @apply text-center mb-4;
-}
-
-.confirmation-reference {
-  @apply text-center mb-4 text-lg font-semibold text-primary-green;
-}
-
-.confirmation-actions, .error-actions {
-  @apply flex justify-center;
-}
-
-.btn-primary {
-  @apply bg-primary-green hover:bg-opacity-90 text-white font-medium py-2 px-6 rounded-md transition-colors;
-}
-
-.btn-secondary {
-  @apply bg-gray-500 hover:bg-gray-600 text-white font-medium py-2 px-6 rounded-md transition-colors;
-}
-
-.mt-6 {
-  @apply mt-6;
-}
-
-.mr-4 {
-  @apply mr-4;
-}
-
-.text-2xl {
-  @apply text-2xl;
-}
-
-.font-bold {
-  @apply font-bold;
-}
-
-.text-center {
-  @apply text-center;
-}
-
-.mb-4 {
-  @apply mb-4;
-}
-
-.mb-2 {
-  @apply mb-2;
-}
-
-.text-lg {
-  @apply text-lg;
-}
-
-.font-semibold {
-  @apply font-semibold;
-}
-
-.text-primary-green {
-  @apply text-primary-green;
-}
-
-.fixed {
-  @apply fixed;
-}
-
-.inset-0 {
-  @apply inset-0;
-}
-
-/* Remove all @apply statements that cause circular dependencies */
-/* These are already handled by Tailwind classes in the template */
-</style>

@@ -1,8 +1,11 @@
 <template>
-  <div class="file-upload-container">
+  <div class="w-full">
     <div
-      class="upload-area"
-      :class="{ 'drag-over': isDragOver, 'disabled': disabled }"
+      class="cursor-pointer border border-dashed border-line bg-transparent p-8 text-center transition-colors duration-300 hover:border-champagne dark:border-line-dark"
+      :class="{
+        'border-champagne bg-champagne/5': isDragOver,
+        'cursor-not-allowed opacity-50': disabled
+      }"
       @dragover.prevent="handleDragOver"
       @dragleave="handleDragLeave"
       @drop.prevent="handleDrop"
@@ -13,75 +16,80 @@
         type="file"
         multiple
         :accept="allowedFileTypes.join(',')"
-        @change="handleFileChange"
         class="hidden"
         :disabled="disabled"
+        @change="handleFileChange"
       />
-      <div class="upload-content">
+      <div class="flex flex-col items-center">
         <svg
-          class="upload-icon"
+          class="mb-3 h-10 w-10 text-champagne"
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
+          aria-hidden="true"
         >
           <path
             stroke-linecap="round"
             stroke-linejoin="round"
-            stroke-width="2"
+            stroke-width="1.5"
             d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
           />
         </svg>
-        <p class="upload-text">
-          Drag & drop files here or <span class="browse-text">browse</span>
+        <p class="text-sm text-ink dark:text-bone">
+          Drag &amp; drop files here or
+          <span class="font-medium text-champagne underline underline-offset-4">browse</span>
         </p>
-        <p class="file-types">Supports: {{ allowedFileTypes.join(', ').replace(/\./g, '') }}</p>
-        <p class="file-size">Max file size: {{ maxFileSize }}MB</p>
+        <p class="mt-2 text-xs text-taupe dark:text-sand/50">
+          Supports: {{ allowedFileTypes.join(', ').replace(/\./g, '') }}
+        </p>
+        <p class="mt-0.5 text-xs text-taupe dark:text-sand/50">Max file size: {{ maxFileSize }}MB</p>
       </div>
     </div>
 
     <!-- Uploaded files list -->
-    <div v-if="selectedFiles.length" class="uploaded-files mt-4">
-      <h3 class="text-lg font-medium mb-2">Selected Files:</h3>
+    <div v-if="selectedFiles.length" class="mt-4">
+      <h3 class="mb-2 text-[10px] font-medium uppercase tracking-wide text-muted dark:text-sand/70">
+        Selected files
+      </h3>
       <ul class="space-y-2">
-        <li 
-          v-for="(file, index) in selectedFiles" 
+        <li
+          v-for="(file, index) in selectedFiles"
           :key="index"
-          class="flex items-center justify-between p-2 border rounded"
+          class="flex items-center justify-between border border-line px-3 py-2 dark:border-line-dark"
         >
-          <div class="flex items-center">
-            <svg 
-              class="file-icon mr-2" 
-              xmlns="http://www.w3.org/2000/svg" 
-              fill="none" 
-              viewBox="0 0 24 24" 
+          <div class="flex min-w-0 items-center">
+            <svg
+              class="mr-2 h-4 w-4 shrink-0 text-champagne"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
               stroke="currentColor"
+              aria-hidden="true"
             >
-              <path 
-                stroke-linecap="round" 
-                stroke-linejoin="round" 
-                stroke-width="2" 
-                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" 
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
               />
             </svg>
-            <span>{{ file.name }}</span>
-            <span class="text-xs text-gray-500 ml-2">({{ formatFileSize(file.size) }})</span>
+            <span class="truncate text-sm text-ink dark:text-bone">{{ file.name }}</span>
+            <span class="ml-2 shrink-0 text-xs text-taupe dark:text-sand/50">
+              ({{ formatFileSize(file.size) }})
+            </span>
           </div>
-          <button 
-            type="button" 
+          <button
+            type="button"
+            class="ml-3 shrink-0 text-rose transition-colors hover:text-rose/70"
+            aria-label="Remove file"
             @click="removeFile(index)"
-            class="text-red-500 hover:text-red-700"
           >
-            <svg 
-              xmlns="http://www.w3.org/2000/svg" 
-              class="h-5 w-5" 
-              viewBox="0 0 20 20" 
-              fill="currentColor"
-            >
-              <path 
-                fill-rule="evenodd" 
-                d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" 
-                clip-rule="evenodd" 
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                clip-rule="evenodd"
               />
             </svg>
           </button>
@@ -90,9 +98,9 @@
     </div>
 
     <!-- Error messages -->
-    <div v-if="errors.length" class="error-messages mt-4">
-      <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
-        <ul class="list-disc pl-5">
+    <div v-if="errors.length" class="mt-4">
+      <div class="border-l-2 border-rose bg-rose/10 px-4 py-3 text-rose">
+        <ul class="list-disc space-y-1 pl-5 text-sm">
           <li v-for="(error, index) in errors" :key="index">{{ error }}</li>
         </ul>
       </div>
@@ -158,7 +166,7 @@ const handleDragLeave = () => {
 const handleDrop = (event: DragEvent) => {
   event.preventDefault();
   isDragOver.value = false;
-  
+
   if (event.dataTransfer?.files) {
     processFiles(event.dataTransfer.files);
   }
@@ -175,35 +183,35 @@ const handleFileChange = (event: Event) => {
 // Process selected files
 const processFiles = (files: FileList) => {
   errors.value = [];
-  
+
   // Check number of files
   if (selectedFiles.value.length + files.length > props.maxFiles) {
     errors.value.push(`Maximum ${props.maxFiles} files allowed`);
     return;
   }
-  
+
   // Process each file
   for (let i = 0; i < files.length; i++) {
     const file = files[i];
-    
+
     // Check file type
     const fileExtension = '.' + file.name.split('.').pop()?.toLowerCase();
     if (!props.allowedFileTypes.includes(fileExtension)) {
       errors.value.push(`File type ${fileExtension} not allowed. Allowed types: ${props.allowedFileTypes.join(', ')}`);
       continue;
     }
-    
+
     // Check file size
     const fileSizeInMB = file.size / (1024 * 1024);
     if (fileSizeInMB > props.maxFileSize) {
       errors.value.push(`${file.name} exceeds ${props.maxFileSize}MB limit`);
       continue;
     }
-    
+
     // Add file to selected files
     selectedFiles.value.push(file);
   }
-  
+
   // Emit selected files
   emitFilesSelected();
 };
@@ -232,45 +240,3 @@ defineExpose({
   clearFiles
 });
 </script>
-
-<style scoped>
-.file-upload-container {
-  @apply w-full;
-}
-
-.upload-area {
-  @apply border-2 border-dashed border-gray-300 rounded-lg cursor-pointer p-8 text-center transition-colors;
-}
-
-.upload-area.drag-over {
-  @apply border-primary-green bg-green-50;
-}
-
-.upload-area.disabled {
-  @apply border-gray-200 bg-gray-50 cursor-not-allowed opacity-60;
-}
-
-.upload-content {
-  @apply flex flex-col items-center;
-}
-
-.upload-icon {
-  @apply h-12 w-12 text-gray-400 mb-2;
-}
-
-.upload-text {
-  @apply text-gray-600 mb-1;
-}
-
-.browse-text {
-  @apply text-primary-green font-semibold underline;
-}
-
-.file-types, .file-size {
-  @apply text-sm text-gray-500;
-}
-
-.hidden {
-  display: none;
-}
-</style>

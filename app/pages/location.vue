@@ -1,201 +1,159 @@
 <template>
-  <div class="min-h-screen bg-light-beige">
-    <!-- Header Section -->
-    <section class="bg-gradient-to-r from-primary-green to-accent-gold text-white py-16">
-      <div class="container mx-auto px-4">
-        <div class="max-w-3xl mx-auto text-center">
-          <h1 class="text-4xl font-bold mb-4">Our Location</h1>
-          <p class="text-xl">Find us in the heart of South Africa</p>
+  <div>
+    <!-- Page header -->
+    <section class="border-b border-line dark:border-line-dark">
+      <div class="wrap grid gap-10 py-16 lg:grid-cols-[1fr_0.85fr] lg:items-end lg:py-24">
+        <div>
+          <p class="eyebrow">Visit · Rustenburg</p>
+          <h1 class="display-1 mt-7 text-ink dark:text-bone">
+            Find the<br />
+            <span class="italic text-champagne">academy.</span>
+          </h1>
+        </div>
+        <p class="lead max-w-md lg:pb-3">
+          We're on Kerk Street in the Rustenburg CBD — easy to reach from across the Bojanala
+          region, with parking and public transport nearby.
+        </p>
+      </div>
+    </section>
+
+    <!-- Info + map -->
+    <section class="section">
+      <div class="wrap grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+        <div>
+          <p class="eyebrow">The campus</p>
+          <h2 class="display-2 mt-5 text-ink dark:text-bone">121 Kerk Street.</h2>
+
+          <dl class="mt-9 divide-y divide-line border-y border-line dark:divide-line-dark dark:border-line-dark">
+            <div class="flex gap-5 py-5">
+              <dt class="w-24 shrink-0 text-[10px] uppercase tracking-luxe text-champagne">Address</dt>
+              <dd class="text-sm leading-relaxed text-ink dark:text-bone">
+                BKN Beauty Academy<br />
+                121 Kerk Street<br />
+                Rustenburg, 2999<br />
+                North West, South Africa
+              </dd>
+            </div>
+            <div class="flex gap-5 py-5">
+              <dt class="w-24 shrink-0 text-[10px] uppercase tracking-luxe text-champagne">Phone</dt>
+              <dd class="space-y-1 text-sm text-ink dark:text-bone">
+                <a href="tel:+27638429997" class="block transition-colors hover:text-champagne">+27 63 842 9997</a>
+                <a href="tel:+27640586323" class="block transition-colors hover:text-champagne">064 058 6323</a>
+              </dd>
+            </div>
+            <div class="flex gap-5 py-5">
+              <dt class="w-24 shrink-0 text-[10px] uppercase tracking-luxe text-champagne">Directions</dt>
+              <dd class="text-sm leading-relaxed text-muted dark:text-sand/70">
+                Head for the Rustenburg CBD and Kerk Street. The academy is in the central business
+                district, close to the main taxi rank and shops.
+              </dd>
+            </div>
+            <div class="flex gap-5 py-5">
+              <dt class="w-24 shrink-0 text-[10px] uppercase tracking-luxe text-champagne">Transport</dt>
+              <dd class="text-sm leading-relaxed text-muted dark:text-sand/70">
+                Taxis and buses serve the CBD from across Rustenburg and the surrounding areas.
+              </dd>
+            </div>
+            <div class="flex gap-5 py-5">
+              <dt class="w-24 shrink-0 text-[10px] uppercase tracking-luxe text-champagne">Parking</dt>
+              <dd class="text-sm leading-relaxed text-muted dark:text-sand/70">
+                Street parking is available around the academy. Please plan a few extra minutes
+                for busy periods.
+              </dd>
+            </div>
+          </dl>
+
+          <NuxtLink to="/contact" class="btn-dark mt-8">Contact the academy</NuxtLink>
+        </div>
+
+        <div>
+          <div class="overflow-hidden border border-line dark:border-line-dark">
+            <iframe
+              src="https://maps.google.com/maps?q=121%20Kerk%20St%2C%20Rustenburg%2C%202999%2C%20South%20Africa&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="460"
+              style="border: 0"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="BKN Beauty Academy location map — 121 Kerk Street, Rustenburg"
+            ></iframe>
+          </div>
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=121+Kerk+St+Rustenburg+2999+South+Africa"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-arrow mt-6"
+          >
+            Open in Google Maps
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- Main Content -->
-    <section class="py-16">
-      <div class="container mx-auto px-4">
-        <div class="max-w-6xl mx-auto">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            <!-- Location Information -->
-            <div>
-              <h2 class="text-3xl font-bold text-gray-800 mb-8">Visit Our Campus</h2>
+    <!-- The city -->
+    <section class="border-y border-line bg-porcelain/60 py-20 dark:border-line-dark dark:bg-cocoa/40 sm:py-24">
+      <div class="wrap grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+        <div>
+          <p class="eyebrow">The city</p>
+          <h2 class="display-2 mt-5 text-ink dark:text-bone">Rustenburg,<br />North West.</h2>
+        </div>
+        <div>
+          <p class="body-copy">
+            Rustenburg sits at the foot of the Magaliesberg in the North West province, at the heart
+            of the Bojanala platinum region. It is a young, busy city with a growing beauty and
+            personal-care economy — and a strong appetite for skilled, professional practitioners.
+          </p>
+          <p class="body-copy mt-4">
+            Our central location makes the academy accessible to students from across the city and
+            the wider region, whether you are starting out or adding a qualification to your name.
+          </p>
+        </div>
+      </div>
+    </section>
 
-              <div class="space-y-8">
-                <!-- Address -->
-                <div class="flex items-start">
-                  <div class="flex-shrink-0 bg-primary-green rounded-md p-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  </div>
-                  <div class="ml-4">
-                    <h3 class="text-lg font-medium text-gray-900">Address</h3>
-                    <p class="text-gray-600 mt-1">
-                      BKN Beauty Academy<br />
-                      121 Kerk St, Rustenburg, 2999<br />
-                      South Africa<br />
-                      (Specific address available upon request)
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Phone -->
-                <div class="flex items-start">
-                  <div class="flex-shrink-0 bg-primary-green rounded-md p-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.244-4.243a8 8 0 11-11.314 0z" />
-                    </svg>
-                  </div>
-                  <div class="ml-4">
-                    <h3 class="text-lg font-medium text-gray-900">Phone</h3>
-                    <p class="text-gray-600 mt-1">
-                      <a href="tel:+27638429997" class="hover:text-primary-green">+27 63 842 9997</a><br />
-                      <a href="tel:+27640586323" class="hover:text-primary-green">064 058 6323</a>
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Directions -->
-                <div class="flex items-start">
-                  <div class="flex-shrink-0 bg-primary-green rounded-md p-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-                    </svg>
-                  </div>
-                  <div class="ml-4">
-                    <h3 class="text-lg font-medium text-gray-900">Directions</h3>
-                    <p class="text-gray-600 mt-1">
-                      From Nelspruit CBD: Head towards White River along R536. Turn right onto R40 towards Hazyview.
-                      We are located in the central business district of Mbombela.
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Public Transport -->
-                <div class="flex items-start">
-                  <div class="flex-shrink-0 bg-primary-green rounded-md p-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
-                    </svg>
-                  </div>
-                  <div class="ml-4">
-                    <h3 class="text-lg font-medium text-gray-900">Public Transport</h3>
-                    <p class="text-gray-600 mt-1">
-                      Bus services operate regularly from major areas in Mpumalanga.
-                      Taxis are available from the central taxi rank.
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Parking -->
-                <div class="flex items-start">
-                  <div class="flex-shrink-0 bg-primary-green rounded-md p-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <div class="ml-4">
-                    <h3 class="text-lg font-medium text-gray-900">Parking</h3>
-                    <p class="text-gray-600 mt-1">
-                      Free parking is available on-site for students and visitors.
-                      Disabled parking spaces are available near the main entrance.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Area Information -->
-              <div class="mt-12">
-                <h3 class="text-xl font-medium text-gray-900 mb-4">About Mbombela</h3>
-                <p class="text-gray-600 mb-4">
-                  Mbombela (formerly Nelspruit) is the capital city of Mpumalanga province in northeastern South Africa.
-                  Known as the "City of Knowledge," it's home to the University of Mpumalanga and numerous educational institutions.
-                </p>
-                <p class="text-gray-600">
-                  Our beauty academy is centrally located, making it accessible to students from across the province
-                  and neighboring countries.
-                </p>
-              </div>
-            </div>
-
-            <!-- Map Section -->
-            <div>
-              <h2 class="text-3xl font-bold text-gray-800 mb-8">Campus Location</h2>
-              <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-96 flex items-center justify-center">
-                <p class="text-gray-500">Interactive Map - 121 Kerk St, Rustenburg, 2999, South Africa</p>
-              </div>
-              
-              <div class="mt-8">
-                <h3 class="text-xl font-medium text-gray-800 mb-4">Campus Features</h3>
-                <ul class="list-disc pl-5 text-gray-600 space-y-2">
-                  <li>Modern training facilities with industry-standard equipment</li>
-                  <li>Spacious classrooms and practical training areas</li>
-                  <li>Well-equipped beauty studios and treatment rooms</li>
-                  <li>Library and study areas</li>
-                  <li>Student common areas and cafeteria</li>
-                  <li>Free Wi-Fi throughout the campus</li>
-                </ul>
-              </div>
-            </div>
+    <!-- Areas served -->
+    <section class="section">
+      <div class="wrap">
+        <div class="max-w-xl">
+          <p class="eyebrow">Areas we serve</p>
+          <h2 class="display-2 mt-6 text-ink dark:text-bone">Near and far.</h2>
+        </div>
+        <div class="mt-10 grid grid-cols-2 gap-px overflow-hidden border border-line bg-line dark:border-line-dark dark:bg-line-dark sm:grid-cols-4">
+          <div v-for="area in areas" :key="area" class="bg-bone p-5 dark:bg-espresso">
+            <p class="font-display text-lg text-ink dark:text-bone">{{ area }}</p>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Nearby Areas -->
-    <section class="py-16 bg-white">
-      <div class="container mx-auto px-4">
-        <div class="max-w-5xl mx-auto">
-          <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Areas We Serve</h2>
-
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div class="text-center p-4 bg-gray-50 rounded-lg">
-              <h3 class="font-medium text-gray-800">Rustenburg</h3>
-            </div>
-            <div class="text-center p-4 bg-gray-50 rounded-lg">
-              <h3 class="font-medium text-gray-800">White River</h3>
-            </div>
-            <div class="text-center p-4 bg-gray-50 rounded-lg">
-              <h3 class="font-medium text-gray-800">Hazyview</h3>
-            </div>
-            <div class="text-center p-4 bg-gray-50 rounded-lg">
-              <h3 class="font-medium text-gray-800">Barberton</h3>
-            </div>
-            <div class="text-center p-4 bg-gray-50 rounded-lg">
-              <h3 class="font-medium text-gray-800">Nkomazi</h3>
-            </div>
-            <div class="text-center p-4 bg-gray-50 rounded-lg">
-              <h3 class="font-medium text-gray-800">Bushbuckridge</h3>
-            </div>
-            <div class="text-center p-4 bg-gray-50 rounded-lg">
-              <h3 class="font-medium text-gray-800">Ehlanzeni</h3>
-            </div>
-            <div class="text-center p-4 bg-gray-50 rounded-lg">
-              <h3 class="font-medium text-gray-800">Other Regions</h3>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </div>
 </template>
 
 <script setup lang="ts">
-// Import SEO composable
 import { setCustomSeoMeta } from '~/composables/useSeoMeta';
 
-// Set SEO meta for location page
+const areas = [
+  'Rustenburg CBD',
+  'Tlhabane',
+  'Phokeng',
+  'Bafokeng',
+  'Mogwase',
+  'Marikana',
+  'Kgetlengrivier',
+  'Bojanala region'
+];
+
 setCustomSeoMeta({
-  title: 'Beauty Academy Location | Mbombela, South Africa | BKN Beauty Academy',
-  description: 'Find BKN Beauty Academy in Mbombela, South Africa. Visit our campus in the heart of Mpumalanga province for accredited beauty courses.',
-  keywords: 'beauty academy location, mbombela beauty school, south africa beauty courses, beauty academy mpumalanga, beauty school location',
-  ogTitle: 'Beauty Academy Location | Mbombela, South Africa | BKN Beauty Academy',
-  ogDescription: 'Find BKN Beauty Academy in Mbombela, South Africa. Visit our campus in the heart of Mpumalanga province for accredited beauty courses.',
-  ogImage: '/images/gallery/photos/gallery-04.jpg',
-  twitterTitle: 'Beauty Academy Location | Mbombela, South Africa | BKN Beauty Academy',
-  twitterDescription: 'Find BKN Beauty Academy in Mbombela, South Africa. Visit our campus in the heart of Mpumalanga province for accredited beauty courses.',
-  twitterImage: '/images/gallery/photos/gallery-05.jpg'
+  title: 'Beauty Academy Location | Rustenburg, North West | BKN Beauty Academy',
+  description:
+    'Find BKN Beauty Academy at 121 Kerk Street, Rustenburg, North West. Visit our campus for accredited beauty courses and training.',
+  keywords:
+    'beauty academy location, rustenburg beauty school, north west beauty courses, beauty academy bojanala, beauty school location',
+  ogTitle: 'Beauty Academy Location | Rustenburg | BKN Beauty Academy',
+  ogDescription: 'Find BKN Beauty Academy at 121 Kerk Street, Rustenburg, North West.',
+  ogImage: '/images/gallery/student-work-showcase/student-work-showcase-04.jpg',
+  twitterTitle: 'Beauty Academy Location | BKN Beauty Academy',
+  twitterDescription: 'Find BKN Beauty Academy at 121 Kerk Street, Rustenburg, North West.',
+  twitterImage: '/images/gallery/workshop-sessions/workshop-sessions-01.jpg'
 });
 </script>

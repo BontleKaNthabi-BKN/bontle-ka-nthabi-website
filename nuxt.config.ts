@@ -83,7 +83,10 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
-      title: 'BKN Beauty Academy | Accredited Beauty Courses in South Africa',
+      // Page titles already include the brand name; keep them verbatim instead
+      // of letting nuxt-site-config append a second " - BKN Beauty Academy".
+      titleTemplate: '%s',
+      title: 'BKN Beauty Academy | Accredited Beauty Courses in Rustenburg, South Africa',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },

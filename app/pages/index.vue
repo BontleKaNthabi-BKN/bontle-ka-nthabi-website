@@ -1,149 +1,350 @@
 <template>
-  <div class="min-h-screen bg-light-beige dark:bg-bg-dark">
-    <!-- Hero Section (kept) -->
-    <section class="relative bg-gradient-to-r from-primary-green to-accent-gold text-white">
-      <div class="container mx-auto px-4 py-24">
-        <div class="max-w-3xl mx-auto text-center">
-          <h1 class="text-5xl font-bold mb-6">Crafting Careers in Beauty</h1>
-          <p class="text-xl">
-            Join our accredited beauty academy and start your journey to a rewarding career in the beauty industry
+  <div class="overflow-hidden">
+    <!-- Hero -->
+    <section class="relative">
+      <div class="wrap grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-24">
+        <div class="animate-rise">
+          <p class="eyebrow">
+            <span class="h-px w-8 bg-champagne" aria-hidden="true" />
+            Rustenburg · Beauty education
           </p>
-        </div>
-      </div>
-    </section>
+          <h1 class="display-1 mt-7 text-ink dark:text-bone">
+            Crafting<br />
+            careers in
+            <span class="relative inline-block italic text-champagne">
+              beauty
+              <svg class="absolute -bottom-3 left-0 h-3 w-full text-champagne/50" viewBox="0 0 200 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M2 9C48 3 108 2 198 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </span>
+            .
+          </h1>
+          <p class="lead mt-8 max-w-xl">
+            An accredited beauty academy in the heart of Rustenburg, training make-up artists,
+            nail technicians and skin therapists to build real skills, real confidence and real careers.
+          </p>
 
-    <!-- CEO Section -->
-    <section class="py-16 bg-white dark:bg-gray-800">
-      <div class="container mx-auto px-4">
-        <div class="flex flex-col md:flex-row items-center gap-12 max-w-5xl mx-auto">
-          <div class="md:w-2/5">
+          <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <NuxtLink to="/courses" class="link-arrow">Explore the programmes</NuxtLink>
+            <NuxtLink to="/enquiry" class="link-arrow">Ask a question</NuxtLink>
+          </div>
+
+          <dl class="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-6 dark:border-line-dark">
+            <div>
+              <dt class="text-[9px] uppercase tracking-luxe text-taupe dark:text-sand/45">Disciplines</dt>
+              <dd class="mt-2 font-display text-2xl text-ink dark:text-bone">06</dd>
+            </div>
+            <div>
+              <dt class="text-[9px] uppercase tracking-luxe text-taupe dark:text-sand/45">Training</dt>
+              <dd class="mt-2 font-display text-2xl text-ink dark:text-bone">Hands-on</dd>
+            </div>
+            <div>
+              <dt class="text-[9px] uppercase tracking-luxe text-taupe dark:text-sand/45">Certificates</dt>
+              <dd class="mt-2 font-display text-2xl text-ink dark:text-bone">Accredited</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Portrait composition -->
+        <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+          <div class="absolute -left-6 top-10 hidden h-24 w-px bg-champagne/60 sm:block" aria-hidden="true" />
+          <p class="absolute -left-14 top-10 hidden text-[9px] uppercase tracking-luxe text-taupe [writing-mode:vertical-rl] dark:text-sand/40 sm:block">
+            Directed by Nthabiseng J. Seerane
+          </p>
+
+          <div class="arch image-frame relative z-10 aspect-[4/5] w-[78%] shadow-lift">
             <img
               src="/images/team/nthabiseng-seerane-ceo.jpg"
-              alt="Nthabiseng Seerane, Director &amp; CEO of Bontle Ka Nthabi Beauty Academy"
-              class="w-full max-w-sm mx-auto rounded-xl shadow-lg object-cover"
+              alt="Nthabiseng Seerane, Director and CEO of BKN Beauty Academy"
+              class="object-top"
+              fetchpriority="high"
             />
-            <p class="text-center mt-4 font-semibold text-gray-800 dark:text-gray-200">Nthabiseng Seerane</p>
-            <p class="text-center text-sm text-gray-500 dark:text-gray-400">Director &amp; CEO</p>
           </div>
-          <div class="md:w-3/5">
-            <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-4">Meet Our CEO</h2>
-            <p class="text-gray-600 dark:text-gray-300 mb-4">
-              Bontle Ka Nthabi Beauty Academy is not just a school — it is a dream born from struggle,
-              faith and a mother's love. Nthabiseng Seerane started the academy with one vision: to give
-              young women and men in Rustenburg and beyond a skill, a certificate and a future.
-            </p>
-            <p class="text-gray-600 dark:text-gray-300 mb-4">
-              From humble beginnings she built the academy step by step — training students in beauty,
-              nails, makeup and professionalism, and teaching discipline, entrepreneurship and self-love.
-              Today the academy stands as a beacon of empowerment, and its CEO as a Modern Day CEO of the Year.
-            </p>
-            <p class="text-primary-green dark:text-accent-gold font-semibold italic">"One More Time, Let's Work!"</p>
-            <NuxtLink to="/about" class="inline-block mt-4 text-primary-green dark:text-accent-gold font-medium hover:underline">
-              Read our full story →
-            </NuxtLink>
+
+          <div class="absolute -bottom-6 right-0 z-20 w-[46%] border-[6px] border-bone shadow-soft dark:border-espresso">
+            <div class="image-frame aspect-[3/4]">
+              <img
+                src="/images/gallery/makeup-artistry/makeup-artistry-03.jpg"
+                alt="Makeup artistry by a BKN student"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="absolute -right-3 top-6 z-20 hidden bg-ink px-4 py-3 text-bone shadow-soft sm:block dark:bg-gold dark:text-espresso">
+            <p class="font-display text-lg leading-none italic">Est.</p>
+            <p class="mt-1 text-[9px] uppercase tracking-luxe">Rustenburg</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Programmes Preview -->
-    <section class="py-16 bg-gray-50 dark:bg-gray-700">
-      <div class="container mx-auto px-4">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-4">Our Courses</h2>
-          <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Take a short course on its own, or combine short courses into a full course
+    <!-- Discipline marquee -->
+    <div class="border-y border-line bg-porcelain/60 py-5 dark:border-line-dark dark:bg-cocoa/40">
+      <div class="marquee" aria-hidden="true">
+        <span v-for="(item, i) in marqueeItems" :key="`${item}-${i}`" class="flex items-center gap-10">
+          <span class="font-display text-2xl italic text-ink/80 dark:text-bone/80 sm:text-3xl">{{ item }}</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-champagne" />
+        </span>
+      </div>
+    </div>
+
+    <!-- Introduction -->
+    <section class="section">
+      <div class="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div>
+          <p class="eyebrow">The academy</p>
+          <h2 class="display-2 mt-6 text-ink dark:text-bone">
+            More than a course.<br />
+            <span class="italic text-champagne">A way forward.</span>
+          </h2>
+        </div>
+        <div class="lg:pt-4">
+          <p class="body-copy text-base sm:text-lg">
+            Bontle Ka Nthabi Beauty Academy was born from struggle, faith and a mother's love.
+            What began with one vision — to give young people in Rustenburg a skill, a certificate
+            and a future — has grown into a respected academy where discipline, entrepreneurship
+            and self-love are taught alongside technique.
+          </p>
+          <p class="body-copy mt-5">
+            Every student learns by doing: real tools, real clients and real standards. Whether you
+            take one short course or the complete programme, you leave ready to work — and ready to
+            build something of your own.
+          </p>
+          <NuxtLink to="/about" class="link-arrow mt-8">Read the full story</NuxtLink>
+        </div>
+      </div>
+    </section>
+
+    <!-- CEO feature -->
+    <section class="relative border-y border-line bg-porcelain/70 py-20 dark:border-line-dark dark:bg-cocoa/50 sm:py-24">
+      <div class="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div class="relative order-2 lg:order-1">
+          <div class="arch-sm image-frame aspect-[4/5] max-w-sm shadow-lift">
+            <img
+              src="/images/team/nthabiseng-seerane-ceo.jpg"
+              alt="Nthabiseng Seerane, founder of BKN Beauty Academy"
+              loading="lazy"
+              class="object-top"
+            />
+          </div>
+          <div class="absolute -bottom-5 left-8 right-8 bg-ink px-6 py-4 text-bone shadow-soft sm:left-16 sm:right-16 dark:bg-gold dark:text-espresso">
+            <p class="font-display text-sm italic">"One More Time, Let's Work!"</p>
+            <p class="mt-1 text-[9px] uppercase tracking-luxe opacity-70">Nthabiseng J. Seerane · CEO</p>
+          </div>
+        </div>
+
+        <div class="order-1 lg:order-2">
+          <p class="eyebrow">Meet the founder</p>
+          <h2 class="display-2 mt-6 text-ink dark:text-bone">
+            A modern-day CEO<br />
+            with a <span class="italic text-champagne">mother's heart.</span>
+          </h2>
+          <p class="body-copy mt-7">
+            Nthabiseng Seerane built this academy step by step — training students in beauty, nails,
+            make-up and professionalism while teaching the discipline and self-belief that turn a
+            skill into a livelihood.
+          </p>
+          <p class="body-copy mt-4">
+            Today she stands as a recognised business leader and mentor, proof that a girl from our
+            community can become a teacher, a founder and a winner.
+          </p>
+          <NuxtLink to="/about" class="link-arrow mt-8">Meet the team</NuxtLink>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full courses -->
+    <section class="section">
+      <div class="wrap">
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="eyebrow">Full programmes</p>
+            <h2 class="display-2 mt-5 text-ink dark:text-bone">Build your craft.</h2>
+          </div>
+          <p class="max-w-sm text-sm leading-relaxed text-muted dark:text-sand/70">
+            Combine short courses into a full qualification. Choose the duration that suits your
+            life, then pick your modules when you apply.
           </p>
         </div>
 
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <NuxtLink
+            v-for="(course, i) in fullCourses"
+            :key="course.slug"
+            :to="`/courses/${course.slug}`"
+            class="group card-lift flex flex-col border border-line bg-porcelain dark:border-line-dark dark:bg-cocoa/60"
+          >
+            <div class="image-frame aspect-[4/3]">
+              <img :src="course.image" :alt="course.name" loading="lazy" />
+              <span class="absolute left-4 top-4 bg-bone/95 px-3 py-1 text-[9px] uppercase tracking-luxe text-espresso">
+                {{ course.durationMonths }} months
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-display text-2xl text-ink dark:text-bone">{{ course.name }}</h3>
+                <span class="font-display text-sm italic text-champagne">{{ String(i + 1).padStart(2, '0') }}</span>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-muted dark:text-sand/70">{{ course.blurb }}</p>
+              <div class="mt-6 flex items-end justify-between border-t border-line pt-5 dark:border-line-dark">
+                <p class="text-[10px] uppercase tracking-wide text-taupe dark:text-sand/45">
+                  From<br />
+                  <span class="mt-1 block font-display text-xl normal-case tracking-normal text-ink dark:text-bone">
+                    R{{ formatPrice(course.price) }}
+                  </span>
+                </p>
+                <span class="link-arrow">View course</span>
+              </div>
+            </div>
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
+    <!-- Short courses -->
+    <section class="border-y border-line bg-porcelain/60 py-20 dark:border-line-dark dark:bg-cocoa/40 sm:py-24">
+      <div class="wrap">
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="eyebrow">Short courses</p>
+            <h2 class="display-2 mt-5 text-ink dark:text-bone">One skill. One start.</h2>
+          </div>
+          <NuxtLink to="/courses" class="link-arrow">See all courses</NuxtLink>
+        </div>
+
+        <div class="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
           <NuxtLink
             v-for="course in shortCourses"
             :key="course.slug"
             :to="`/courses/${course.slug}`"
-            class="bg-white dark:bg-gray-600 rounded-lg shadow p-5 text-center hover:shadow-lg transition-shadow"
+            class="group block"
           >
-            <div class="text-4xl mb-2" aria-hidden="true">{{ course.icon }}</div>
-            <h3 class="font-bold text-gray-800 dark:text-gray-200">{{ course.name }}</h3>
-            <p class="text-sm text-primary-green dark:text-accent-gold mt-1">R{{ course.price.toLocaleString('en-ZA') }}</p>
-          </NuxtLink>
-        </div>
-
-        <div class="text-center mt-10">
-          <NuxtLink to="/courses" class="bg-primary-green text-white hover:bg-opacity-90 dark:bg-primary-green-dark font-bold py-3 px-8 rounded-full text-lg transition duration-300">
-            View full courses from R12,000
-          </NuxtLink>
-        </div>
-      </div>
-    </section>
-
-    <!-- Our Team -->
-    <section class="py-16 bg-white dark:bg-gray-800">
-      <div class="container mx-auto px-4">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-4">Our Team</h2>
-          <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">Learn from experienced beauty professionals</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
-          <div v-for="member in team" :key="member.name" class="text-center">
-            <img
-              v-if="member.image"
-              :src="member.image"
-              :alt="`${member.name}, ${member.role}`"
-              class="w-40 h-40 mx-auto rounded-full object-cover shadow-md"
-            />
-            <div
-              v-else
-              class="w-40 h-40 mx-auto rounded-full bg-primary-green text-white flex items-center justify-center text-4xl font-bold shadow-md"
-              aria-hidden="true"
-            >
-              {{ member.initials }}
+            <div class="image-frame aspect-square rounded-full">
+              <img :src="course.image" :alt="course.name" loading="lazy" />
+              <span class="absolute inset-0 bg-espresso/20 transition-opacity duration-500 group-hover:opacity-0" aria-hidden="true" />
             </div>
-            <h3 class="mt-4 text-lg font-bold text-gray-800 dark:text-gray-200">{{ member.name }}</h3>
-            <p class="text-primary-green dark:text-accent-gold">{{ member.role }}</p>
-            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">{{ member.field }}</p>
-          </div>
+            <h3 class="mt-4 text-center font-display text-lg text-ink dark:text-bone">{{ course.name }}</h3>
+            <p class="mt-1 text-center text-[10px] uppercase tracking-wide text-taupe dark:text-sand/45">
+              R{{ formatPrice(course.price) }}
+            </p>
+          </NuxtLink>
         </div>
       </div>
     </section>
 
-    <!-- Gallery Preview -->
-    <section class="py-16 bg-gray-50 dark:bg-gray-700">
-      <div class="container mx-auto px-4">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-4">Our Gallery</h2>
-          <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Makeup, nail art, workshops and student achievements
+    <!-- Credentials band -->
+    <section class="bg-ink py-16 text-bone dark:bg-cocoa">
+      <div class="wrap grid gap-10 sm:grid-cols-3">
+        <div v-for="(item, i) in credentials" :key="item.title" class="sm:border-l sm:border-white/10 sm:pl-8 sm:first:border-l-0 sm:first:pl-0">
+          <p class="font-display text-xs italic text-gold">{{ String(i + 1).padStart(2, '0') }}</p>
+          <h3 class="mt-3 font-display text-2xl">{{ item.title }}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-bone/55">{{ item.body }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section">
+      <div class="wrap">
+        <div class="text-center">
+          <p class="eyebrow justify-center">The people</p>
+          <h2 class="display-2 mt-5 text-ink dark:text-bone">Learn from practitioners.</h2>
+          <p class="lead mx-auto mt-5 max-w-xl">
+            Working beauty professionals who teach the standards of the industry — and the heart behind them.
           </p>
         </div>
 
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
-          <img
-            v-for="src in previewImages"
-            :key="src"
-            :src="src"
-            alt="Student work at BKN Beauty Academy"
-            loading="lazy"
-            decoding="async"
-            class="aspect-square object-cover object-center rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300"
-          />
+        <div class="mt-14 grid gap-10 sm:grid-cols-3">
+          <figure v-for="member in team" :key="member.name" class="group text-center">
+            <div class="arch-sm image-frame mx-auto aspect-[3/4] max-w-[260px] bg-sand dark:bg-cocoa">
+              <img v-if="member.image" :src="member.image" :alt="`${member.name}, ${member.role}`" loading="lazy" />
+              <div v-else class="flex h-full items-center justify-center bg-blush dark:bg-cocoa">
+                <span class="font-display text-5xl italic text-espresso/50 dark:text-gold/60">{{ member.initials }}</span>
+              </div>
+            </div>
+            <figcaption>
+              <h3 class="mt-5 font-display text-xl text-ink dark:text-bone">{{ member.name }}</h3>
+              <p class="mt-1 text-[10px] uppercase tracking-luxe text-champagne">{{ member.role }}</p>
+              <p class="mt-2 text-sm text-muted dark:text-sand/60">{{ member.field }}</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery preview -->
+    <section class="border-t border-line bg-porcelain/60 py-20 dark:border-line-dark dark:bg-cocoa/40 sm:py-24">
+      <div class="wrap">
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="eyebrow">The work</p>
+            <h2 class="display-2 mt-5 text-ink dark:text-bone">Made by our students.</h2>
+          </div>
+          <NuxtLink to="/gallery" class="link-arrow">Enter the gallery</NuxtLink>
         </div>
 
-        <div class="text-center mt-10">
-          <NuxtLink to="/gallery" class="bg-primary-green text-white hover:bg-opacity-90 dark:bg-primary-green-dark font-bold py-3 px-8 rounded-full text-lg transition duration-300">
-            View Gallery
+        <div class="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          <NuxtLink
+            v-for="(src, i) in previewImages"
+            :key="src"
+            to="/gallery"
+            class="group relative overflow-hidden"
+            :class="i === 0 ? 'col-span-2 row-span-2' : ''"
+          >
+            <div class="image-frame h-full w-full" :class="i === 0 ? 'aspect-square sm:aspect-auto sm:h-full' : 'aspect-square'">
+              <img :src="src" alt="Student work at BKN Beauty Academy" loading="lazy" />
+            </div>
+            <span class="absolute inset-0 bg-espresso/0 transition-colors duration-500 group-hover:bg-espresso/15" aria-hidden="true" />
           </NuxtLink>
         </div>
       </div>
     </section>
 
+    <!-- Visit -->
+    <section class="section">
+      <div class="wrap grid items-center gap-10 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
+        <div>
+          <p class="eyebrow">Visit us</p>
+          <h2 class="display-2 mt-6 text-ink dark:text-bone">
+            121 Kerk Street,<br />
+            <span class="italic text-champagne">Rustenburg.</span>
+          </h2>
+          <p class="lead mt-6 max-w-lg">
+            Come and see the studios, meet the trainers and talk through the course that fits you.
+            Walk-ins are welcome during the week.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted dark:text-sand/70">
+            <a href="tel:+27638429997" class="link-line">+27 63 842 9997</a>
+            <a href="tel:+27640586323" class="link-line">064 058 6323</a>
+          </div>
+        </div>
+        <div class="border border-line bg-porcelain p-6 dark:border-line-dark dark:bg-cocoa/60 sm:p-8">
+          <p class="text-[10px] uppercase tracking-luxe text-champagne">Studio hours</p>
+          <dl class="mt-5 divide-y divide-line text-sm dark:divide-line-dark">
+            <div class="flex items-center justify-between py-3">
+              <dt class="text-muted dark:text-sand/70">Monday – Friday</dt>
+              <dd class="text-ink dark:text-bone">09:00 – 17:00</dd>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <dt class="text-muted dark:text-sand/70">Saturday</dt>
+              <dd class="text-ink dark:text-bone">By appointment</dd>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <dt class="text-muted dark:text-sand/70">Sunday</dt>
+              <dd class="text-ink dark:text-bone">Closed</dd>
+            </div>
+          </dl>
+          <NuxtLink to="/contact" class="btn-outline mt-7 w-full">Contact the academy</NuxtLink>
+        </div>
+      </div>
+    </section>
   </div>
 </template>
 
 <script setup lang="ts">
 import { setCustomSeoMeta } from '~/composables/useSeoMeta';
-import { shortCourses } from '~/data/courses';
+import { shortCourses, fullCourses } from '~/data/courses';
 
 const team = [
   {
@@ -169,21 +370,40 @@ const team = [
   }
 ];
 
+const marqueeItems = [
+  'Makeup Artistry',
+  'Nail Technology',
+  'Eyelashes',
+  'Waxing',
+  'Facials',
+  'Massage'
+];
+
+const credentials = [
+  { title: 'Accredited', body: 'Certificates awarded through recognised collaboration.' },
+  { title: 'Hands-on', body: 'Real tools, real clients and studio practice from day one.' },
+  { title: 'Career-ready', body: 'Business and professional skills to help you earn.' }
+];
+
 const previewImages = [
   '/images/gallery/makeup-artistry/makeup-artistry-03.jpg',
   '/images/gallery/nail-technology/nail-technology-03.jpg',
   '/images/gallery/student-work-showcase/student-work-showcase-05.jpg',
-  '/images/gallery/workshop-sessions/workshop-sessions-01.jpg'
+  '/images/gallery/workshop-sessions/workshop-sessions-01.jpg',
+  '/images/gallery/makeup-artistry/makeup-artistry-07.jpg'
 ];
 
 setCustomSeoMeta({
-  title: 'BKN Beauty Academy | Accredited Beauty Courses in South Africa',
-  description: 'Join BKN Beauty Academy for accredited beauty courses in South Africa. Short and full courses in makeup, nails, eyelashes, waxing, facials and massage. Apply today!',
-  keywords: 'beauty academy, beauty courses, beauty school, south africa, accredited courses, makeup course, nail technology, eyelash course, waxing, facial, massage, beauty training',
-  ogTitle: 'BKN Beauty Academy | Accredited Beauty Courses in South Africa',
-  ogDescription: 'Short and full beauty courses in makeup, nails, eyelashes, waxing, facials and massage. Apply today!',
+  title: 'BKN Beauty Academy | Accredited Beauty Courses in Rustenburg, South Africa',
+  description:
+    'Join BKN Beauty Academy in Rustenburg for accredited beauty courses — makeup, nails, eyelashes, waxing, facials and massage. Short courses and full programmes. Enquire today.',
+  keywords:
+    'beauty academy, beauty courses, beauty school, rustenburg, south africa, accredited courses, makeup course, nail technology, eyelash course, waxing, facial, massage, beauty training',
+  ogTitle: 'BKN Beauty Academy | Accredited Beauty Courses in Rustenburg',
+  ogDescription:
+    'Short and full beauty courses in makeup, nails, eyelashes, waxing, facials and massage. Crafting careers in beauty.',
   ogImage: '/images/team/nthabiseng-seerane-ceo.jpg',
-  twitterTitle: 'BKN Beauty Academy | Accredited Beauty Courses in South Africa',
+  twitterTitle: 'BKN Beauty Academy | Accredited Beauty Courses in Rustenburg',
   twitterDescription: 'Short and full beauty courses in makeup, nails, eyelashes, waxing, facials and massage.',
   twitterImage: '/images/gallery/makeup-artistry/makeup-artistry-01.jpg'
 });

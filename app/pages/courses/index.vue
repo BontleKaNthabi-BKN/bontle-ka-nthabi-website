@@ -1,104 +1,154 @@
 <template>
-  <div class="min-h-screen bg-light-beige dark:bg-bg-dark">
-    <!-- Header Section -->
-    <section class="bg-gradient-to-r from-primary-green to-accent-gold text-white py-16">
-      <div class="container mx-auto px-4">
-        <div class="max-w-3xl mx-auto text-center">
-          <h1 class="text-4xl font-bold mb-4">Our Courses</h1>
-          <p class="text-xl">Choose a short course, or build a full course from the modules you want</p>
+  <div>
+    <!-- Page header -->
+    <section class="border-b border-line dark:border-line-dark">
+      <div class="wrap grid gap-10 py-16 lg:grid-cols-[1fr_0.85fr] lg:items-end lg:py-24">
+        <div>
+          <p class="eyebrow">Programmes · 2027</p>
+          <h1 class="display-1 mt-7 text-ink dark:text-bone">
+            Find your<br />
+            <span class="italic text-champagne">craft.</span>
+          </h1>
+        </div>
+        <div class="lg:pb-3">
+          <p class="lead max-w-md">
+            Six disciplines, two ways to study. Take a single short course to sharpen a skill, or
+            combine them into a full programme and qualify across the studio.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-x-8 gap-y-3 text-[10px] uppercase tracking-wide text-taupe dark:text-sand/50">
+            <span>Registration R500</span>
+            <span>Uniform required</span>
+            <span>Certificates on completion</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Full Courses -->
-    <section class="py-16">
-      <div class="container mx-auto px-4">
-        <div class="max-w-5xl mx-auto">
-          <h2 class="text-3xl font-bold text-center text-gray-800 dark:text-gray-200 mb-4">Full Courses</h2>
-          <p class="text-center text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-12">
-            A full course is made up of short courses. Pick the duration that suits you and choose your modules when you apply.
-          </p>
+    <!-- Full programmes -->
+    <section class="section">
+      <div class="wrap">
+        <div class="flex items-end justify-between gap-6">
+          <div>
+            <p class="eyebrow">01 · Full programmes</p>
+            <h2 class="display-2 mt-5 text-ink dark:text-bone">Go all the way.</h2>
+          </div>
+        </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div
-              v-for="course in fullCourses"
-              :key="course.slug"
-              class="bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-gray-900 p-6 flex flex-col hover:shadow-xl dark:hover:shadow-gray-800 transition-shadow"
-            >
-              <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-2">{{ course.name }}</h3>
-              <p class="text-2xl font-bold text-primary-green dark:text-accent-gold mb-1">R{{ course.price.toLocaleString('en-ZA') }}</p>
-              <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
-                {{ course.durationMonths }} months ·
-                {{ course.moduleMode === 'all' ? 'all 6 modules' : `${course.moduleCount} modules` }}
-              </p>
-              <p class="text-gray-600 dark:text-gray-300 mb-4">{{ course.blurb }}</p>
-              <ul class="text-sm text-gray-600 dark:text-gray-300 mb-6 space-y-1">
-                <li v-for="item in course.includes" :key="item" class="flex items-start">
-                  <span class="text-primary-green dark:text-accent-gold mr-2">✓</span>{{ item }}
+        <div class="mt-12 space-y-5">
+          <NuxtLink
+            v-for="(course, i) in fullCourses"
+            :key="course.slug"
+            :to="`/courses/${course.slug}`"
+            class="group grid overflow-hidden border border-line bg-porcelain transition-all duration-700 ease-luxe hover:shadow-lift dark:border-line-dark dark:bg-cocoa/60 md:grid-cols-[0.42fr_0.58fr]"
+          >
+            <div class="image-frame order-2 aspect-[16/10] md:order-1 md:aspect-auto md:min-h-[300px]">
+              <img :src="course.image" :alt="course.name" loading="lazy" />
+            </div>
+            <div class="order-1 flex flex-col p-6 sm:p-9 md:order-2">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="font-display text-sm italic text-champagne">
+                    {{ String(i + 1).padStart(2, '0') }} · {{ course.durationMonths }} months
+                  </p>
+                  <h3 class="mt-3 font-display text-3xl text-ink dark:text-bone sm:text-4xl">{{ course.name }}</h3>
+                </div>
+                <p class="hidden text-right sm:block">
+                  <span class="block text-[9px] uppercase tracking-luxe text-taupe dark:text-sand/45">Course fee</span>
+                  <span class="mt-1 block font-display text-2xl text-ink dark:text-bone">
+                    R{{ formatPrice(course.price) }}
+                  </span>
+                </p>
+              </div>
+
+              <p class="mt-4 max-w-lg text-sm leading-relaxed text-muted dark:text-sand/70">{{ course.blurb }}</p>
+
+              <ul class="mt-6 flex flex-wrap gap-2">
+                <li
+                  v-for="item in course.includes"
+                  :key="item"
+                  class="border border-line px-3 py-1.5 text-[10px] uppercase tracking-wide text-muted dark:border-line-dark dark:text-sand/60"
+                >
+                  {{ item }}
                 </li>
               </ul>
-              <NuxtLink
-                :to="`/courses/${course.slug}`"
-                class="mt-auto inline-block text-center bg-primary-green text-white hover:bg-opacity-90 dark:bg-primary-green-dark font-medium py-2.5 px-4 rounded-full transition duration-300"
-              >
-                View details
-              </NuxtLink>
+
+              <div class="mt-auto flex items-end justify-between gap-4 pt-8">
+                <p class="sm:hidden">
+                  <span class="block text-[9px] uppercase tracking-luxe text-taupe dark:text-sand/45">Course fee</span>
+                  <span class="mt-1 block font-display text-2xl text-ink dark:text-bone">
+                    R{{ formatPrice(course.price) }}
+                  </span>
+                </p>
+                <span class="link-arrow ml-auto">View course</span>
+              </div>
             </div>
-          </div>
+          </NuxtLink>
         </div>
       </div>
     </section>
 
-    <!-- Short Courses -->
-    <section class="py-16 bg-white dark:bg-gray-800">
-      <div class="container mx-auto px-4">
-        <div class="max-w-5xl mx-auto">
-          <h2 class="text-3xl font-bold text-center text-gray-800 dark:text-gray-200 mb-4">Short Courses</h2>
-          <p class="text-center text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-12">
-            Each short course can be taken on its own, or used as a module in a full course.
-            Registration is R500 and a uniform is required.
+    <!-- Short courses -->
+    <section class="border-y border-line bg-porcelain/60 py-20 dark:border-line-dark dark:bg-cocoa/40 sm:py-24">
+      <div class="wrap">
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="eyebrow">02 · Short courses</p>
+            <h2 class="display-2 mt-5 text-ink dark:text-bone">One skill at a time.</h2>
+          </div>
+          <p class="max-w-sm text-sm leading-relaxed text-muted dark:text-sand/70">
+            Each short course stands alone — and each one counts as a module toward a full programme.
           </p>
+        </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div
-              v-for="course in shortCourses"
-              :key="course.slug"
-              class="bg-gray-50 dark:bg-gray-700 rounded-lg shadow dark:shadow-gray-900 p-6 flex flex-col hover:shadow-lg transition-shadow"
-            >
-              <div class="text-4xl mb-3" aria-hidden="true">{{ course.icon }}</div>
-              <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-1">{{ course.name }}</h3>
-              <p class="text-lg font-bold text-primary-green dark:text-accent-gold mb-1">R{{ course.price.toLocaleString('en-ZA') }}</p>
-              <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">+ R{{ course.registrationFee }} registration · uniform required</p>
-              <p class="text-gray-600 dark:text-gray-300 mb-6">{{ course.blurb }}</p>
-              <NuxtLink
-                :to="`/courses/${course.slug}`"
-                class="mt-auto inline-block text-center text-primary-green dark:text-accent-gold font-medium hover:underline"
-              >
-                View details →
-              </NuxtLink>
+        <div class="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <NuxtLink
+            v-for="(course, i) in shortCourses"
+            :key="course.slug"
+            :to="`/courses/${course.slug}`"
+            class="group"
+          >
+            <div class="image-frame aspect-[4/5]">
+              <img :src="course.image" :alt="course.name" loading="lazy" />
+              <span class="absolute inset-0 bg-gradient-to-t from-espresso/60 via-transparent to-transparent" aria-hidden="true" />
+              <span class="absolute left-4 top-4 font-display text-sm italic text-bone/80">
+                {{ String(i + 1).padStart(2, '0') }}
+              </span>
+              <span class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                <span class="font-display text-2xl text-bone">{{ course.name }}</span>
+                <span class="text-[10px] uppercase tracking-wide text-gold">R{{ formatPrice(course.price) }}</span>
+              </span>
             </div>
-          </div>
+            <p class="mt-4 text-sm leading-relaxed text-muted dark:text-sand/70">{{ course.blurb }}</p>
+            <span class="link-arrow mt-4 inline-flex">View course</span>
+          </NuxtLink>
         </div>
       </div>
     </section>
 
-    <!-- Accreditation Section -->
-    <section class="py-16 bg-gray-50 dark:bg-gray-700">
-      <div class="container mx-auto px-4">
-        <div class="max-w-4xl mx-auto text-center">
-          <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-6">Accredited Programmes</h2>
-          <p class="text-gray-600 dark:text-gray-300 mb-8">
-            Our courses are accredited through collaboration with recognised institutions, ensuring quality training that meets industry standards.
-          </p>
-          <div class="flex flex-wrap justify-center gap-4">
-            <span class="bg-primary-green text-white px-4 py-2 rounded-full">Industry Recognised</span>
-            <span class="bg-primary-green text-white px-4 py-2 rounded-full">Certificate on Completion</span>
-            <span class="bg-primary-green text-white px-4 py-2 rounded-full">Trending Skills</span>
-          </div>
+    <!-- Accreditation -->
+    <section class="section">
+      <div class="wrap-narrow text-center">
+        <p class="eyebrow justify-center">Accredited programmes</p>
+        <h2 class="display-2 mt-6 text-ink dark:text-bone">
+          Quality training,<br />
+          <span class="italic text-champagne">recognised standards.</span>
+        </h2>
+        <p class="lead mx-auto mt-6 max-w-2xl">
+          Our certificates are awarded through collaboration with recognised institutions, with
+          trending skills taught over and above the core curriculum.
+        </p>
+        <div class="mt-9 flex flex-wrap justify-center gap-3">
+          <span
+            v-for="badge in badges"
+            :key="badge"
+            class="border border-line px-4 py-2 text-[10px] uppercase tracking-wide text-muted dark:border-line-dark dark:text-sand/60"
+          >
+            {{ badge }}
+          </span>
         </div>
+        <NuxtLink to="/enquiry" class="btn-dark mt-10">Speak to admissions</NuxtLink>
       </div>
     </section>
-
   </div>
 </template>
 
@@ -106,15 +156,25 @@
 import { setCustomSeoMeta } from '~/composables/useSeoMeta';
 import { shortCourses, fullCourses } from '~/data/courses';
 
+const badges = [
+  'Industry recognised',
+  'Certificate on completion',
+  'Trending skills',
+  'Hands-on training'
+];
+
 setCustomSeoMeta({
-  title: 'Beauty Courses in South Africa | Short & Full Courses | BKN Beauty Academy',
-  description: 'Short courses in Makeup, Nail Technology, Eyelashes, Waxing, Facials and Massage, plus 3-month, 6-month and full courses. Build the course you want and apply today.',
-  keywords: 'beauty courses south africa, makeup course, nail technology course, eyelash course, waxing course, facial course, massage course, full beauty course, short beauty courses',
-  ogTitle: 'Beauty Courses in South Africa | BKN Beauty Academy',
-  ogDescription: 'Short courses and full courses in makeup, nails, eyelashes, waxing, facials and massage. Build the course you want and apply today.',
+  title: 'Beauty Courses in Rustenburg | Short & Full Courses | BKN Beauty Academy',
+  description:
+    'Short courses in Makeup, Nail Technology, Eyelashes, Waxing, Facials and Massage, plus 3-month, 6-month and full programmes. Build the course you want and apply today.',
+  keywords:
+    'beauty courses south africa, makeup course, nail technology course, eyelash course, waxing course, facial course, massage course, full beauty course, short beauty courses, rustenburg beauty school',
+  ogTitle: 'Beauty Courses in Rustenburg | BKN Beauty Academy',
+  ogDescription:
+    'Short courses and full programmes in makeup, nails, eyelashes, waxing, facials and massage.',
   ogImage: '/images/gallery/makeup-artistry/makeup-artistry-01.jpg',
-  twitterTitle: 'Beauty Courses in South Africa | BKN Beauty Academy',
-  twitterDescription: 'Short courses and full courses in makeup, nails, eyelashes, waxing, facials and massage.',
+  twitterTitle: 'Beauty Courses in Rustenburg | BKN Beauty Academy',
+  twitterDescription: 'Short courses and full programmes in makeup, nails, eyelashes, waxing, facials and massage.',
   twitterImage: '/images/gallery/nail-technology/nail-technology-01.jpg'
 });
 </script>

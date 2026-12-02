@@ -1,6 +1,5 @@
 <template>
   <div class="form-container">
-    <h2>Student Application Form</h2>
     <form @submit.prevent="submitApplication" enctype="multipart/form-data" novalidate>
       <!-- First Name Field -->
       <div class="form-field">
@@ -107,7 +106,7 @@
           maxlength="200"
           :disabled="isSubmitting"
         ></textarea>
-        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ form.address.length }}/200 characters</p>
+        <p class="mt-2 text-xs text-taupe dark:text-sand/50">{{ form.address.length }}/200 characters</p>
         <p v-if="fieldErrors.address" class="field-error">{{ fieldErrors.address }}</p>
       </div>
 
@@ -116,33 +115,37 @@
         <!-- Full-course (bundle) mode: module picker -->
         <template v-if="mode === 'bundle' && bundle">
           <label class="form-label">{{ bundle.name }} <span class="required">*</span></label>
-          <p class="text-sm text-gray-600 dark:text-gray-300 mb-3">
+          <p class="mb-4 text-sm leading-relaxed text-muted dark:text-sand/70">
             <template v-if="bundle.moduleMode === 'all'">
               This course includes all six short courses.
             </template>
             <template v-else>
               Choose {{ bundle.moduleCount }} short courses as your modules.
-              <span class="font-medium">({{ selectedModules.length }} of {{ bundle.moduleCount }} selected)</span>
+              <span class="font-medium text-ink dark:text-bone">({{ selectedModules.length }} of {{ bundle.moduleCount }} selected)</span>
             </template>
           </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <label
               v-for="sc in shortCourses"
               :key="sc.slug"
-              class="flex items-center gap-2 p-2 rounded border border-gray-200 dark:border-gray-600 cursor-pointer"
-              :class="{ 'opacity-60 cursor-not-allowed': isModuleDisabled }"
+              class="flex items-center gap-3 border border-line px-3 py-2.5 text-sm transition-colors dark:border-line-dark"
+              :class="[
+                selectedModules.includes(sc.slug) ? 'border-champagne bg-champagne/10' : 'hover:border-champagne/60',
+                { 'cursor-not-allowed opacity-50': isModuleDisabled }
+              ]"
             >
               <input
                 type="checkbox"
                 :value="sc.slug"
                 v-model="selectedModules"
                 :disabled="isSubmitting || isModuleDisabled"
+                class="accent-champagne"
                 @change="validateCourse"
               />
-              <span>{{ sc.icon }} {{ sc.name }}</span>
+              <span>{{ sc.name }}</span>
             </label>
           </div>
-          <NuxtLink to="/courses" class="inline-block mt-3 text-sm text-primary-green dark:text-accent-gold hover:underline">
+          <NuxtLink to="/courses" class="link-arrow mt-4">
             Change course
           </NuxtLink>
         </template>
@@ -152,10 +155,10 @@
           <label for="courseSelection" class="form-label">Course Selection <span class="required">*</span></label>
           <div
             v-if="courseLocked"
-            class="form-input flex items-center justify-between bg-gray-50 dark:bg-gray-700"
+            class="flex items-center justify-between border-b border-line py-3 text-[15px] text-ink dark:border-line-dark dark:text-bone"
           >
             <span>{{ selectedShortName }}</span>
-            <button type="button" class="text-sm text-primary-green dark:text-accent-gold hover:underline" @click="courseLocked = false">
+            <button type="button" class="text-[10px] uppercase tracking-wide text-champagne underline underline-offset-4" @click="courseLocked = false">
               Change
             </button>
           </div>
@@ -184,7 +187,7 @@
           @files-selected="handleFilesSelected"
           :disabled="isSubmitting"
         />
-        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+        <p class="mt-2 text-xs text-taupe dark:text-sand/50">
           Max file size: 10MB per file. Accepted formats: PDF, DOC, DOCX, JPG, PNG
         </p>
         <p v-if="fieldErrors.supportingDocuments" class="field-error">{{ fieldErrors.supportingDocuments }}</p>
@@ -195,7 +198,7 @@
 
       <!-- Submit Button -->
       <div class="form-field">
-        <button type="submit" class="form-button" :disabled="isSubmitting || !isFormValid">
+        <button type="submit" class="form-button" :disabled="isSubmitting">
           <span v-if="isSubmitting">
             <svg class="animate-spin inline-block h-5 w-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -208,17 +211,17 @@
       </div>
 
       <!-- General Error messages -->
-      <div v-if="errors.length" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mt-4" role="alert">
-        <p class="font-bold mb-2">⚠️ Submission Error</p>
-        <ul class="list-disc pl-5">
+      <div v-if="errors.length" class="mt-5 border-l-2 border-rose bg-rose/10 px-4 py-3 text-rose" role="alert">
+        <p class="text-[10px] font-medium uppercase tracking-wide">Submission error</p>
+        <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
           <li v-for="(error, index) in errors" :key="index">{{ error }}</li>
         </ul>
       </div>
 
       <!-- Success message -->
-      <div v-if="successMessage" class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mt-4" role="status">
-        <p class="font-bold mb-2">✓ Success</p>
-        {{ successMessage }}
+      <div v-if="successMessage" class="mt-5 border-l-2 border-champagne bg-champagne/10 px-4 py-3" role="status">
+        <p class="text-[10px] font-medium uppercase tracking-wide text-champagne">Success</p>
+        <p class="mt-1 text-sm text-muted dark:text-sand/75">{{ successMessage }}</p>
       </div>
     </form>
   </div>
@@ -678,71 +681,3 @@ const submitApplication = async () => {
   }
 };
 </script>
-
-<style scoped>
-.form-container {
-  @apply bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md;
-}
-
-.form-field {
-  @apply mb-5;
-}
-
-.form-label {
-  @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1;
-}
-
-.required {
-  @apply text-red-500;
-}
-
-.age-hint {
-  @apply float-right text-xs text-gray-500 dark:text-gray-400 font-normal ml-2;
-}
-
-.char-count {
-  @apply float-right text-xs text-gray-500 dark:text-gray-400 font-normal;
-}
-
-.form-input {
-  @apply w-full px-3 py-2.5 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-green focus:border-primary-green dark:bg-gray-700 dark:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200;
-}
-
-.form-input.input-error {
-  @apply border-red-500 focus:ring-red-500 focus:border-red-500;
-}
-
-.form-input.input-success {
-  @apply border-green-500 focus:ring-green-500 focus:border-green-500;
-}
-
-.form-button {
-  @apply w-full bg-primary-green hover:bg-opacity-90 dark:bg-primary-green-dark dark:hover:bg-opacity-90 text-white font-bold py-3 px-4 rounded-md transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center;
-}
-
-.field-error {
-  @apply mt-1.5 text-sm text-red-600 dark:text-red-400 flex items-center;
-}
-
-.field-error::before {
-  content: '⚠';
-  margin-right: 0.25rem;
-}
-
-.file-selected {
-  @apply mt-1.5 text-sm text-green-600 dark:text-green-400 flex items-center;
-}
-
-.animate-spin {
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-</style>
