@@ -39,6 +39,22 @@
                   </div>
                 </div>
 
+                <!-- Phone -->
+                <div class="flex items-start">
+                  <div class="flex-shrink-0 bg-primary-green rounded-md p-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.244-4.243a8 8 0 11-11.314 0z" />
+                    </svg>
+                  </div>
+                  <div class="ml-4">
+                    <h3 class="text-lg font-medium text-gray-900">Phone</h3>
+                    <p class="text-gray-600 mt-1">
+                      <a href="tel:+27638429997" class="hover:text-primary-green">+27 63 842 9997</a><br />
+                      <a href="tel:+27640586323" class="hover:text-primary-green">064 058 6323</a>
+                    </p>
+                  </div>
+                </div>
+
                 <!-- Directions -->
                 <div class="flex items-start">
                   <div class="flex-shrink-0 bg-primary-green rounded-md p-3">

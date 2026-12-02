@@ -57,6 +57,7 @@
                     <p class="text-gray-600 dark:text-gray-300">
                       Email: <a href="mailto:nthabi@bknbeautyacademy.co.za" class="text-primary-green dark:text-accent-gold hover:underline">nthabi@bknbeautyacademy.co.za</a><br>
                       Phone: <a href="tel:+27638429997" class="text-primary-green dark:text-accent-gold hover:underline">+27 63 842 9997</a>
+                      / <a href="tel:+27640586323" class="text-primary-green dark:text-accent-gold hover:underline">064 058 6323</a>
                     </p>
                   </div>
                 </div>
@@ -77,8 +78,8 @@
             <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
               <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-3">What courses do you offer?</h3>
               <p class="text-gray-600 dark:text-gray-300">
-                We offer courses in cosmetology, esthetics, nail technology, makeup artistry, hair styling, and more.
-                All our courses are accredited and prepare you for state licensing exams.
+                We offer short courses in makeup, nail technology, eyelashes, waxing, facials and massage,
+                plus full courses that combine them. All our courses are accredited and include specialised workshop sessions.
               </p>
             </div>
 

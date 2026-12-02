@@ -91,7 +91,7 @@ export default defineNuxtConfig({
           name: 'description',
           content: 'Join BKN Beauty Academy for accredited beauty courses in South Africa. Professional training in makeup, nails, skincare & more. Enroll today!'
         },
-        { name: 'keywords', content: 'beauty academy, beauty courses, beauty school, south africa, accredited courses, cosmetology, makeup artistry, nail technician, esthetician, beauty training' },
+        { name: 'keywords', content: 'beauty academy, beauty courses, beauty school, south africa, accredited courses, makeup artistry, nail technology, eyelash extensions, waxing, facials, massage, beauty training' },
         { name: 'author', content: 'BKN Beauty Academy' },
         { name: 'robots', content: 'index, follow' },
 

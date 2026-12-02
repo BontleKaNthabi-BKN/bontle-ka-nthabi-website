@@ -37,7 +37,8 @@
                   <div class="ml-4">
                     <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">Phone</h3>
                     <p class="text-gray-600 dark:text-gray-300 mt-1">
-                      <a href="tel:+27638429997">+27 63 842 9997</a>
+                      <a href="tel:+27638429997">+27 63 842 9997</a><br />
+                      <a href="tel:+27640586323">064 058 6323</a>
                     </p>
                   </div>
                 </div>
@@ -163,6 +164,7 @@
               <h3 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Contact</h3>
               <p class="text-gray-600 dark:text-gray-300 text-sm">
                 <a href="tel:+27638429997" class="hover:text-primary-green">+27 63 842 9997</a><br/>
+                <a href="tel:+27640586323" class="hover:text-primary-green">064 058 6323</a><br/>
                 <a href="mailto:nthabi@bknbeautyacademy.co.za" class="hover:text-primary-green">nthabi@bknbeautyacademy.co.za</a>
               </p>
             </div>

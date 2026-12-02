@@ -24,7 +24,7 @@
               <NuxtLink to="/about" class="text-base text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100">About Us</NuxtLink>
             </li>
             <li>
-              <NuxtLink to="/services" class="text-base text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100">Services</NuxtLink>
+              <NuxtLink to="/courses" class="text-base text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100">Courses</NuxtLink>
             </li>
             <li>
               <NuxtLink to="/gallery" class="text-base text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100">Gallery</NuxtLink>
@@ -66,6 +66,8 @@
             <li class="text-base text-gray-500 dark:text-gray-300">
               <span class="block">Phone:</span>
               <a href="tel:+27638429997" class="hover:text-gray-900 dark:hover:text-gray-100">+27 63 842 9997</a>
+              <br />
+              <a href="tel:+27640586323" class="hover:text-gray-900 dark:hover:text-gray-100">064 058 6323</a>
             </li>
             <li class="text-base text-gray-500 dark:text-gray-300">
               <span class="block">Location:</span>

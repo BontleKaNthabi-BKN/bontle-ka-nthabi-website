@@ -38,7 +38,7 @@ const organizationSchema = {
   "email": "nthabi@bknbeautyacademy.co.za",
   "telephone": "+27 63 842 9997",
   "areaServed": "South Africa",
-  "knowsAbout": ["beauty courses", "cosmetology", "esthetician training", "nail technology", "makeup artistry"],
+  "knowsAbout": ["beauty courses", "makeup artistry", "nail technology", "eyelash extensions", "waxing", "facials", "massage"],
   "hasCredential": {
     "@type": "EducationalOccupationalCredential",
     "credentialCategory": "Accredited Beauty Certificate"
@@ -56,7 +56,7 @@ const organizationSchema = {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Course",
-          "name": "Cosmetology Course"
+          "name": "Full Beauty Course"
         }
       },
       {
@@ -100,7 +100,7 @@ useHead({
 setCustomSeoMeta({
   title: 'BKN Beauty Academy | Accredited Beauty Courses in South Africa',
   description: 'Join BKN Beauty Academy for accredited beauty courses in South Africa. Professional training in makeup, nails, skincare & more. Enroll today!',
-  keywords: 'beauty academy, beauty courses, beauty school, south africa, accredited courses, cosmetology, makeup artistry, nail technician, esthetician, beauty training',
+  keywords: 'beauty academy, beauty courses, beauty school, south africa, accredited courses, makeup artistry, nail technology, eyelash extensions, waxing, facials, massage, beauty training',
   ogTitle: 'BKN Beauty Academy | Accredited Beauty Courses in South Africa',
   ogDescription: 'Join BKN Beauty Academy for accredited beauty courses in South Africa. Professional training in makeup, nails, skincare & more.',
   ogImage: '/images/gallery/photos/gallery-05.jpg',
