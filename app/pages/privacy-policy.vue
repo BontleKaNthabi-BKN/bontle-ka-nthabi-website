@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Page header -->
-    <section class="border-b border-line dark:border-line-dark">
+    <section class="page-hero">
       <div class="wrap py-16 sm:py-20">
         <p class="eyebrow">Legal · POPIA</p>
         <h1 class="display-2 mt-6 text-ink dark:text-bone">Privacy Policy</h1>
@@ -255,7 +255,7 @@
             data practices, please contact us:
           </p>
 
-          <div class="not-prose mt-6 border border-line bg-porcelain p-6 dark:border-line-dark dark:bg-cocoa/60 sm:p-8">
+          <div class="not-prose mt-6 card p-6 sm:p-8">
             <p class="!mb-2 text-[15px] text-ink dark:text-bone">
               <strong>Bontle Ka Nthabi (Pty) Ltd</strong><br />
               <strong>Trading as:</strong> BKN Beauty Academy

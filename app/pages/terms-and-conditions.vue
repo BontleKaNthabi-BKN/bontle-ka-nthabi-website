@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Page header -->
-    <section class="border-b border-line dark:border-line-dark">
+    <section class="page-hero">
       <div class="wrap py-16 sm:py-20">
         <p class="eyebrow">Legal · Student agreement</p>
         <h1 class="display-2 mt-6 text-ink dark:text-bone">Terms &amp; Conditions</h1>
@@ -43,7 +43,7 @@
           </p>
 
           <h2>2. About the Academy</h2>
-          <div class="not-prose mb-6 border border-line bg-porcelain p-6 dark:border-line-dark dark:bg-cocoa/60">
+          <div class="not-prose mb-6 card p-6">
             <p class="!mb-2 text-[15px]">
               <strong>Legal Name:</strong> Bontle Ka Nthabi (Pty) Ltd<br />
               <strong>Trading As:</strong> BKN Beauty Academy<br />
@@ -336,7 +336,7 @@
           <p>
             For any questions or concerns regarding these Terms and Conditions, please contact us:
           </p>
-          <div class="not-prose mb-6 border border-line bg-porcelain p-6 dark:border-line-dark dark:bg-cocoa/60">
+          <div class="not-prose mb-6 card p-6">
             <p class="!mb-2 text-[15px]">
               <strong>Bontle Ka Nthabi (Pty) Ltd</strong><br />
               <strong>Trading as:</strong> BKN Beauty Academy

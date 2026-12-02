@@ -5,7 +5,7 @@
       role="dialog"
       aria-modal="true"
     >
-      <div v-if="showConfirmation" class="w-full max-w-md border border-line bg-porcelain p-8 text-center shadow-lift dark:border-line-dark dark:bg-cocoa sm:p-10">
+      <div v-if="showConfirmation" class="w-full max-w-md card p-8 text-center sm:p-10">
         <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-champagne">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -33,7 +33,7 @@
         </div>
       </div>
 
-      <div v-else-if="showError" class="w-full max-w-md border border-line bg-porcelain p-8 text-center shadow-lift dark:border-line-dark dark:bg-cocoa sm:p-10">
+      <div v-else-if="showError" class="w-full max-w-md card p-8 text-center sm:p-10">
         <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-rose">
           <svg
             xmlns="http://www.w3.org/2000/svg"

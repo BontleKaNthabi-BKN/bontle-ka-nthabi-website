@@ -128,9 +128,9 @@
             <label
               v-for="sc in shortCourses"
               :key="sc.slug"
-              class="flex items-center gap-3 border border-line px-3 py-2.5 text-sm transition-colors dark:border-line-dark"
+              class="flex items-center gap-3 rounded-2xl border border-line bg-white/50 px-3 py-2.5 text-sm backdrop-blur-sm transition-colors dark:border-white/10 dark:bg-white/5"
               :class="[
-                selectedModules.includes(sc.slug) ? 'border-champagne bg-champagne/10' : 'hover:border-champagne/60',
+                selectedModules.includes(sc.slug) ? 'border-champagne bg-champagne/10 dark:border-rose dark:bg-rose/10' : 'hover:border-champagne/60',
                 { 'cursor-not-allowed opacity-50': isModuleDisabled }
               ]"
             >
@@ -155,7 +155,7 @@
           <label for="courseSelection" class="form-label">Course Selection <span class="required">*</span></label>
           <div
             v-if="courseLocked"
-            class="flex items-center justify-between border-b border-line py-3 text-[15px] text-ink dark:border-line-dark dark:text-bone"
+            class="flex items-center justify-between rounded-2xl border border-line bg-white/50 px-4 py-3 text-[15px] text-ink backdrop-blur-sm dark:border-white/10 dark:bg-white/5 dark:text-bone"
           >
             <span>{{ selectedShortName }}</span>
             <button type="button" class="text-[10px] uppercase tracking-wide text-champagne underline underline-offset-4" @click="courseLocked = false">

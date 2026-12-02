@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Page header -->
-    <section class="border-b border-line dark:border-line-dark">
+    <section class="page-hero">
       <div class="wrap grid gap-10 py-16 lg:grid-cols-[1fr_0.85fr] lg:items-end lg:py-20">
         <div>
           <p class="eyebrow">Applications · 2027</p>
@@ -25,7 +25,7 @@
         </div>
 
         <aside class="lg:pt-2">
-          <div class="border border-line bg-porcelain p-6 dark:border-line-dark dark:bg-cocoa/60 sm:p-8">
+          <div class="card p-6 sm:p-8">
             <p class="eyebrow">What happens next</p>
             <ol class="mt-6 space-y-4 text-sm text-muted dark:text-sand/70">
               <li v-for="(step, i) in steps" :key="step.title" class="flex gap-4">
@@ -46,7 +46,7 @@
             </div>
           </div>
 
-          <div class="mt-5 border border-line p-6 dark:border-line-dark">
+          <div class="card mt-5 p-6">
             <p class="eyebrow">Before you apply</p>
             <p class="mt-4 text-sm leading-relaxed text-muted dark:text-sand/70">
               Have your ID, a passport photograph and proof of residence ready to upload. You must

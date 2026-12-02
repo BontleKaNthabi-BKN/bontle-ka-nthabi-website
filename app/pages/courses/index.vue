@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Page header -->
-    <section class="border-b border-line dark:border-line-dark">
+    <section class="page-hero">
       <div class="wrap grid gap-10 py-16 lg:grid-cols-[1fr_0.85fr] lg:items-end lg:py-24">
         <div>
           <p class="eyebrow">Programmes · 2027</p>
@@ -39,9 +39,9 @@
             v-for="(course, i) in fullCourses"
             :key="course.slug"
             :to="`/courses/${course.slug}`"
-            class="group grid overflow-hidden border border-line bg-porcelain transition-all duration-700 ease-luxe hover:shadow-lift dark:border-line-dark dark:bg-cocoa/60 md:grid-cols-[0.42fr_0.58fr]"
+            class="group card grid overflow-hidden transition-all duration-700 ease-luxe hover:shadow-lift md:grid-cols-[0.42fr_0.58fr]"
           >
-            <div class="image-frame order-2 aspect-[16/10] md:order-1 md:aspect-auto md:min-h-[300px]">
+            <div class="image-frame order-2 aspect-[16/10] !rounded-none md:order-1 md:aspect-auto md:min-h-[300px]">
               <img :src="course.image" :alt="course.name" loading="lazy" />
             </div>
             <div class="order-1 flex flex-col p-6 sm:p-9 md:order-2">
@@ -66,7 +66,7 @@
                 <li
                   v-for="item in course.includes"
                   :key="item"
-                  class="border border-line px-3 py-1.5 text-[10px] uppercase tracking-wide text-muted dark:border-line-dark dark:text-sand/60"
+                  class="rounded-full border border-line bg-white/50 px-3 py-1.5 text-[10px] uppercase tracking-wide text-muted backdrop-blur-sm dark:border-white/10 dark:bg-white/5 dark:text-sand/60"
                 >
                   {{ item }}
                 </li>
@@ -88,7 +88,7 @@
     </section>
 
     <!-- Short courses -->
-    <section class="border-y border-line bg-porcelain/60 py-20 dark:border-line-dark dark:bg-cocoa/40 sm:py-24">
+    <section class="border-y border-white/50 bg-white/35 py-20 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.03] sm:py-24">
       <div class="wrap">
         <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -141,7 +141,7 @@
           <span
             v-for="badge in badges"
             :key="badge"
-            class="border border-line px-4 py-2 text-[10px] uppercase tracking-wide text-muted dark:border-line-dark dark:text-sand/60"
+            class="rounded-full border border-line bg-white/50 px-4 py-2 text-[10px] uppercase tracking-wide text-muted backdrop-blur-sm dark:border-white/10 dark:bg-white/5 dark:text-sand/60"
           >
             {{ badge }}
           </span>

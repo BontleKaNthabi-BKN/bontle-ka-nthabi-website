@@ -10,7 +10,7 @@ const toggleColorMode = () => {
 <template>
   <button
     type="button"
-    class="inline-flex h-10 w-10 items-center justify-center border border-line text-ink transition-colors duration-300 hover:border-champagne hover:text-champagne focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne dark:border-line-dark dark:text-bone"
+    class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-white/55 text-ink backdrop-blur-md transition-all duration-300 hover:border-champagne/40 hover:bg-white hover:text-champagne focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne dark:border-white/15 dark:bg-white/5 dark:text-bone dark:hover:bg-white/10"
     aria-label="Toggle colour theme"
     @click="toggleColorMode"
   >

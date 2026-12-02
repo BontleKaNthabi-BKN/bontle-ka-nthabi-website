@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Page header -->
-    <section class="border-b border-line dark:border-line-dark">
+    <section class="page-hero">
       <div class="wrap grid gap-10 py-16 lg:grid-cols-[1fr_0.85fr] lg:items-end lg:py-24">
         <div>
           <p class="eyebrow">Visit · Rustenburg</p>
@@ -67,7 +67,7 @@
         </div>
 
         <div>
-          <div class="overflow-hidden border border-line dark:border-line-dark">
+          <div class="card overflow-hidden">
             <iframe
               src="https://maps.google.com/maps?q=121%20Kerk%20St%2C%20Rustenburg%2C%202999%2C%20South%20Africa&t=&z=15&ie=UTF8&iwloc=&output=embed"
               width="100%"
@@ -92,7 +92,7 @@
     </section>
 
     <!-- The city -->
-    <section class="border-y border-line bg-porcelain/60 py-20 dark:border-line-dark dark:bg-cocoa/40 sm:py-24">
+    <section class="border-y border-white/50 bg-white/35 py-20 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.03] sm:py-24">
       <div class="wrap grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         <div>
           <p class="eyebrow">The city</p>
@@ -119,8 +119,8 @@
           <p class="eyebrow">Areas we serve</p>
           <h2 class="display-2 mt-6 text-ink dark:text-bone">Near and far.</h2>
         </div>
-        <div class="mt-10 grid grid-cols-2 gap-px overflow-hidden border border-line bg-line dark:border-line-dark dark:bg-line-dark sm:grid-cols-4">
-          <div v-for="area in areas" :key="area" class="bg-bone p-5 dark:bg-espresso">
+        <div class="card mt-10 grid grid-cols-2 gap-px overflow-hidden bg-line dark:bg-line-dark sm:grid-cols-4">
+          <div v-for="area in areas" :key="area" class="bg-white/70 p-5 dark:bg-white/[0.04]">
             <p class="font-display text-lg text-ink dark:text-bone">{{ area }}</p>
           </div>
         </div>

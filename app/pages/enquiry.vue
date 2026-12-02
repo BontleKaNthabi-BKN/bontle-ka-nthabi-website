@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Page header -->
-    <section class="border-b border-line dark:border-line-dark">
+    <section class="page-hero">
       <div class="wrap grid gap-10 py-16 lg:grid-cols-[1fr_0.85fr] lg:items-end lg:py-20">
         <div>
           <p class="eyebrow">Enquiries</p>
@@ -27,7 +27,7 @@
         </div>
 
         <aside class="lg:pt-2">
-          <div class="border border-line bg-porcelain p-6 dark:border-line-dark dark:bg-cocoa/60 sm:p-8">
+          <div class="card p-6 sm:p-8">
             <p class="eyebrow">Why BKN</p>
             <ul class="mt-6 space-y-4 text-sm text-muted dark:text-sand/70">
               <li v-for="point in points" :key="point" class="flex items-start gap-3">
@@ -54,7 +54,7 @@
     </section>
 
     <!-- FAQ -->
-    <section class="border-t border-line bg-porcelain/60 py-20 dark:border-line-dark dark:bg-cocoa/40 sm:py-24">
+    <section class="border-t border-white/50 bg-white/35 py-20 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.03] sm:py-24">
       <div class="wrap grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
         <div>
           <p class="eyebrow">FAQ</p>

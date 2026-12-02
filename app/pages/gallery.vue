@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Page header -->
-    <section class="border-b border-line dark:border-line-dark">
+    <section class="page-hero">
       <div class="wrap py-16 sm:py-20 lg:py-24">
         <div class="grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-end">
           <div>
@@ -34,7 +34,7 @@
     </section>
 
     <!-- Graduates -->
-    <section class="border-t border-line bg-ink py-20 text-bone dark:border-line-dark dark:bg-cocoa sm:py-24">
+    <section class="border-t border-white/10 bg-[linear-gradient(120deg,#1A0E22_0%,#32173E_55%,#4A1B48_100%)] py-20 text-bone sm:py-24">
       <div class="wrap">
         <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
@@ -53,7 +53,7 @@
             <div
               v-for="grad in graduates"
               :key="grad.name"
-              class="border border-white/10 p-6 sm:p-8"
+              class="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm transition-colors duration-500 hover:border-white/20 hover:bg-white/[0.07] sm:p-8"
             >
               <p class="font-display text-sm italic text-gold">Graduate</p>
               <h3 class="mt-3 font-display text-2xl text-bone">{{ grad.name }}</h3>

@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Page header -->
-    <section class="border-b border-line dark:border-line-dark">
+    <section class="page-hero">
       <div class="wrap grid gap-10 py-16 lg:grid-cols-[1fr_0.85fr] lg:items-end lg:py-24">
         <div>
           <p class="eyebrow">Admissions</p>
@@ -38,7 +38,7 @@
           <p class="eyebrow">02 · The process</p>
           <h2 class="display-2 mt-5 text-ink dark:text-bone">Four simple steps.</h2>
           <ol class="mt-8 space-y-4">
-            <li v-for="(step, i) in steps" :key="step.title" class="flex gap-5 border border-line p-5 dark:border-line-dark">
+            <li v-for="(step, i) in steps" :key="step.title" class="card flex gap-5 p-5">
               <span class="font-display text-2xl italic text-champagne">{{ String(i + 1).padStart(2, '0') }}</span>
               <div>
                 <h3 class="font-display text-lg text-ink dark:text-bone">{{ step.title }}</h3>
@@ -52,7 +52,7 @@
     </section>
 
     <!-- Intake timeline -->
-    <section class="border-y border-line bg-ink py-20 text-bone dark:border-line-dark dark:bg-cocoa sm:py-24">
+    <section class="border-y border-white/10 bg-[linear-gradient(120deg,#1A0E22_0%,#32173E_55%,#4A1B48_100%)] py-20 text-bone sm:py-24">
       <div class="wrap">
         <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -83,14 +83,14 @@
         </div>
 
         <div class="mt-12 grid gap-5 md:grid-cols-3">
-          <div v-for="(item, i) in support" :key="item.title" class="border border-line bg-porcelain p-7 dark:border-line-dark dark:bg-cocoa/60 sm:p-8">
+          <div v-for="(item, i) in support" :key="item.title" class="card p-7 sm:p-8">
             <p class="font-display text-sm italic text-champagne">{{ String(i + 1).padStart(2, '0') }}</p>
             <h3 class="mt-4 font-display text-2xl text-ink dark:text-bone">{{ item.title }}</h3>
             <p class="mt-3 text-sm leading-relaxed text-muted dark:text-sand/70">{{ item.body }}</p>
           </div>
         </div>
 
-        <div class="mt-10 flex flex-col items-start gap-5 border border-line p-6 dark:border-line-dark sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div class="card mt-10 flex flex-col items-start gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
             <h3 class="font-display text-2xl text-ink dark:text-bone">Not sure where to start?</h3>
             <p class="mt-2 text-sm text-muted dark:text-sand/70">

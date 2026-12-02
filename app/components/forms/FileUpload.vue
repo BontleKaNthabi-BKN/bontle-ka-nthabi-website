@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <div
-      class="cursor-pointer border border-dashed border-line bg-transparent p-8 text-center transition-colors duration-300 hover:border-champagne dark:border-line-dark"
+      class="cursor-pointer rounded-3xl border border-dashed border-line bg-white/40 p-8 text-center backdrop-blur-sm transition-all duration-500 ease-luxe hover:border-champagne hover:bg-white/70 dark:border-white/15 dark:bg-white/[0.03] dark:hover:border-rose/60 dark:hover:bg-white/[0.06]"
       :class="{
         'border-champagne bg-champagne/5': isDragOver,
         'cursor-not-allowed opacity-50': disabled
@@ -56,7 +56,7 @@
         <li
           v-for="(file, index) in selectedFiles"
           :key="index"
-          class="flex items-center justify-between border border-line px-3 py-2 dark:border-line-dark"
+          class="flex items-center justify-between rounded-2xl border border-line bg-white/50 px-3 py-2 backdrop-blur-sm dark:border-white/10 dark:bg-white/5"
         >
           <div class="flex min-w-0 items-center">
             <svg
@@ -99,7 +99,7 @@
 
     <!-- Error messages -->
     <div v-if="errors.length" class="mt-4">
-      <div class="border-l-2 border-rose bg-rose/10 px-4 py-3 text-rose">
+      <div class="rounded-2xl border border-rose/30 bg-rose/10 px-4 py-3 text-rose">
         <ul class="list-disc space-y-1 pl-5 text-sm">
           <li v-for="(error, index) in errors" :key="index">{{ error }}</li>
         </ul>

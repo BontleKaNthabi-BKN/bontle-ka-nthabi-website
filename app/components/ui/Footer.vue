@@ -1,11 +1,14 @@
 <template>
-  <footer class="relative overflow-hidden border-t border-line/40 bg-espresso text-bone dark:border-line-dark">
+  <footer
+    class="relative mt-6 overflow-hidden rounded-t-[2.5rem] border-t border-white/15 bg-[radial-gradient(90rem_50rem_at_15%_-10%,#4A1B48_0%,transparent_55%),radial-gradient(70rem_40rem_at_95%_10%,#3A1650_0%,transparent_50%),linear-gradient(180deg,#1C0E26_0%,#140A1D_100%)] text-bone sm:mt-10 sm:rounded-t-[3rem]"
+  >
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,61,139,0.8),rgba(177,77,255,0.8),transparent)]" aria-hidden="true" />
     <div class="wrap relative">
       <!-- Statement -->
       <div class="grid gap-10 border-b border-white/10 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:py-20">
         <div>
           <p class="eyebrow text-gold">Bontle Ka Nthabi · Est. Rustenburg</p>
-          <h2 class="mt-6 font-display text-4xl leading-[1.02] tracking-[-0.02em] text-bone sm:text-5xl lg:text-6xl">
+          <h2 class="mt-6 font-display text-4xl font-semibold leading-[0.98] tracking-[-0.035em] text-bone sm:text-5xl lg:text-6xl">
             Crafting careers<br />
             <span class="italic text-gold">in beauty.</span>
           </h2>
@@ -22,11 +25,15 @@
       <!-- Columns -->
       <div class="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <NuxtLink to="/" class="inline-flex" aria-label="BKN Beauty Academy home">
+          <NuxtLink
+            to="/"
+            class="inline-flex rounded-2xl bg-white/95 px-3 py-2 ring-1 ring-white/20"
+            aria-label="BKN Beauty Academy home"
+          >
             <img
               src="/images/logo.png"
               alt="BKN Beauty Academy"
-              class="h-16 w-auto rounded-sm bg-bone/95 px-1.5 py-1 object-contain"
+              class="h-14 w-auto object-contain"
             />
           </NuxtLink>
           <p class="mt-6 max-w-xs text-sm leading-relaxed text-bone/55">
@@ -41,11 +48,11 @@
         </div>
 
         <nav aria-label="Footer navigation">
-          <h3 class="text-[10px] font-medium uppercase tracking-luxe text-gold">Explore</h3>
+          <h3 class="text-[10px] font-semibold uppercase tracking-luxe text-gold">Explore</h3>
           <ul class="mt-5 space-y-3 text-sm">
             <li v-for="link in exploreLinks" :key="link.to">
               <NuxtLink :to="link.to" class="group inline-flex items-center gap-2 text-bone/60 transition-colors duration-300 hover:text-bone">
-                <span class="h-px w-0 bg-gold transition-all duration-500 ease-luxe group-hover:w-4" aria-hidden="true" />
+                <span class="h-px w-0 bg-[linear-gradient(90deg,#FF3D8B,#FFB86B)] transition-all duration-500 ease-luxe group-hover:w-4" aria-hidden="true" />
                 {{ link.label }}
               </NuxtLink>
             </li>
@@ -53,14 +60,14 @@
         </nav>
 
         <nav aria-label="Programmes">
-          <h3 class="text-[10px] font-medium uppercase tracking-luxe text-gold">Programmes</h3>
+          <h3 class="text-[10px] font-semibold uppercase tracking-luxe text-gold">Programmes</h3>
           <ul class="mt-5 space-y-3 text-sm">
             <li v-for="course in programmes" :key="course.slug">
               <NuxtLink
                 :to="`/courses/${course.slug}`"
                 class="group inline-flex items-center gap-2 text-bone/60 transition-colors duration-300 hover:text-bone"
               >
-                <span class="h-px w-0 bg-gold transition-all duration-500 ease-luxe group-hover:w-4" aria-hidden="true" />
+                <span class="h-px w-0 bg-[linear-gradient(90deg,#FF3D8B,#FFB86B)] transition-all duration-500 ease-luxe group-hover:w-4" aria-hidden="true" />
                 {{ course.name }}
               </NuxtLink>
             </li>
@@ -68,15 +75,15 @@
         </nav>
 
         <div>
-          <h3 class="text-[10px] font-medium uppercase tracking-luxe text-gold">Visit the academy</h3>
+          <h3 class="text-[10px] font-semibold uppercase tracking-luxe text-gold">Visit the academy</h3>
           <address class="mt-5 space-y-4 text-sm not-italic text-bone/60">
             <p>121 Kerk Street<br />Rustenburg, 2999<br />North West, South Africa</p>
             <p class="space-y-1">
-              <a href="tel:+27638429997" class="block transition-colors hover:text-gold">+27 63 842 9997</a>
-              <a href="tel:+27640586323" class="block transition-colors hover:text-gold">064 058 6323</a>
+              <a href="tel:+27638429997" class="block transition-colors hover:text-rose">+27 63 842 9997</a>
+              <a href="tel:+27640586323" class="block transition-colors hover:text-rose">064 058 6323</a>
             </p>
             <p>
-              <a href="mailto:nthabi@bknbeautyacademy.co.za" class="block break-all text-xs lowercase tracking-normal transition-colors hover:text-gold">
+              <a href="mailto:nthabi@bknbeautyacademy.co.za" class="block break-all text-xs lowercase tracking-normal transition-colors hover:text-rose">
                 nthabi@bknbeautyacademy.co.za
               </a>
             </p>
@@ -91,9 +98,9 @@
       <div class="flex flex-col gap-4 border-t border-white/10 py-7 text-[10px] uppercase tracking-wide text-bone/40 md:flex-row md:items-center md:justify-between">
         <p>&copy; {{ new Date().getFullYear() }} Bontle Ka Nthabi (Pty) Ltd t/a BKN Beauty Academy</p>
         <div class="flex flex-wrap gap-x-6 gap-y-2">
-          <NuxtLink to="/privacy-policy" class="transition-colors hover:text-gold">Privacy Policy</NuxtLink>
-          <NuxtLink to="/terms-and-conditions" class="transition-colors hover:text-gold">Terms &amp; Conditions</NuxtLink>
-          <NuxtLink to="/location" class="transition-colors hover:text-gold">Location</NuxtLink>
+          <NuxtLink to="/privacy-policy" class="transition-colors hover:text-rose">Privacy Policy</NuxtLink>
+          <NuxtLink to="/terms-and-conditions" class="transition-colors hover:text-rose">Terms &amp; Conditions</NuxtLink>
+          <NuxtLink to="/location" class="transition-colors hover:text-rose">Location</NuxtLink>
         </div>
       </div>
     </div>

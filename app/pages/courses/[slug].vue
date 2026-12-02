@@ -8,7 +8,7 @@
         class="absolute inset-0 h-full w-full object-cover object-center"
         fetchpriority="high"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/55 to-espresso/25" aria-hidden="true" />
+      <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(22,10,31,0.3)_0%,rgba(22,10,31,0.62)_55%,#160A1F_100%)]" aria-hidden="true" />
       <div class="wrap relative flex min-h-[52vh] flex-col justify-end pb-12 pt-28 sm:pb-16">
         <NuxtLink to="/courses" class="mb-6 inline-flex items-center gap-2 text-[10px] uppercase tracking-luxe text-bone/70 transition-colors hover:text-gold">
           ← All courses
@@ -58,7 +58,7 @@
               </dl>
             </div>
 
-            <div class="mt-10 border border-line bg-porcelain/70 p-6 dark:border-line-dark dark:bg-cocoa/50 sm:p-8">
+            <div class="card mt-10 p-6 sm:p-8">
               <p class="eyebrow">Counts toward a full course</p>
               <p class="body-copy mt-4">
                 This short course is also a module inside our full programmes. Begin here and carry
@@ -88,7 +88,7 @@
                   v-for="(sc, i) in shortCourses"
                   :key="sc.slug"
                   :to="`/courses/${sc.slug}`"
-                  class="group flex items-center gap-4 border border-line p-3 transition-colors hover:border-champagne dark:border-line-dark"
+                  class="group flex items-center gap-4 rounded-2xl border border-white/60 bg-white/50 p-3 backdrop-blur-sm transition-all duration-300 hover:border-champagne/50 hover:bg-white/80 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
                 >
                   <span class="font-display text-xs italic text-champagne">{{ String(i + 1).padStart(2, '0') }}</span>
                   <span class="h-11 w-11 shrink-0 overflow-hidden rounded-full">
@@ -117,7 +117,7 @@
 
         <!-- Sidebar -->
         <aside class="lg:sticky lg:top-28 lg:self-start">
-          <div class="border border-line bg-porcelain p-6 dark:border-line-dark dark:bg-cocoa/60 sm:p-8">
+          <div class="card p-6 sm:p-8">
             <p class="eyebrow">At a glance</p>
             <dl class="mt-5 space-y-4 text-sm">
               <div class="flex items-start justify-between gap-4">

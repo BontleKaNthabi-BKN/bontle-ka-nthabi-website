@@ -1,15 +1,15 @@
 <template>
   <div class="relative">
     <!-- Micro bar -->
-    <div class="hidden bg-ink text-bone/70 md:block">
+    <div class="hidden bg-[linear-gradient(90deg,#1A0E22_0%,#32173E_55%,#4A1B48_100%)] text-bone/70 md:block">
       <div class="wrap flex h-9 items-center justify-between text-[9px] uppercase tracking-luxe">
         <p class="flex items-center gap-2">
-          <span class="inline-block h-1 w-1 rounded-full bg-champagne" aria-hidden="true" />
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-rose shadow-[0_0_10px_rgba(255,61,139,0.9)]" aria-hidden="true" />
           Rustenburg · North West
         </p>
         <div class="flex items-center gap-7">
-          <a href="tel:+27638429997" class="transition-colors duration-300 hover:text-gold">+27 63 842 9997</a>
-          <a href="mailto:nthabi@bknbeautyacademy.co.za" class="transition-colors duration-300 hover:text-gold">
+          <a href="tel:+27638429997" class="transition-colors duration-300 hover:text-rose">+27 63 842 9997</a>
+          <a href="mailto:nthabi@bknbeautyacademy.co.za" class="transition-colors duration-300 hover:text-rose">
             nthabi@bknbeautyacademy.co.za
           </a>
         </div>
@@ -18,43 +18,50 @@
 
     <!-- Main navigation -->
     <nav
-      class="border-b border-line/80 bg-bone/90 backdrop-blur-xl dark:border-line-dark dark:bg-espresso/90"
+      class="border-b border-white/60 bg-pearl/80 backdrop-blur-2xl dark:border-white/10 dark:bg-espresso/80"
       aria-label="Primary"
     >
-      <div class="wrap flex h-24 items-center justify-between gap-6">
-        <NuxtLink to="/" class="group flex shrink-0 items-center" aria-label="BKN Beauty Academy home">
+      <div class="wrap flex h-[76px] items-center justify-between gap-6 lg:h-20">
+        <NuxtLink
+          to="/"
+          class="group flex shrink-0 items-center rounded-2xl bg-white/90 px-3 py-2 shadow-[0_12px_30px_-18px_rgba(88,17,65,0.65)] ring-1 ring-black/5 backdrop-blur-md transition-transform duration-700 ease-luxe hover:-translate-y-0.5"
+          aria-label="BKN Beauty Academy home"
+        >
           <img
             src="/images/logo.png"
             alt="BKN Beauty Academy"
-            class="h-16 w-auto object-contain transition-transform duration-700 ease-luxe group-hover:scale-[1.03] sm:h-[72px]"
+            class="h-11 w-auto object-contain transition-transform duration-700 ease-luxe group-hover:scale-[1.03] sm:h-12"
           />
         </NuxtLink>
 
-        <div class="hidden items-center gap-7 lg:flex xl:gap-9">
+        <div class="hidden items-center gap-1 lg:flex">
           <NuxtLink
             v-for="link in links"
             :key="link.to"
             :to="link.to"
-            class="group relative py-2 text-[10px] font-medium uppercase tracking-wide text-muted transition-colors duration-300 hover:text-ink dark:text-sand/70 dark:hover:text-bone"
-            :class="{ 'text-ink dark:text-bone': isActive(link.to) }"
+            class="group relative rounded-full px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wide text-muted transition-all duration-300 hover:bg-white/70 hover:text-ink dark:text-sand/70 dark:hover:bg-white/10 dark:hover:text-bone xl:px-4"
+            :class="{ 'bg-white/80 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-white/10 dark:text-bone': isActive(link.to) }"
           >
             {{ link.label }}
             <span
-              class="absolute inset-x-0 -bottom-0.5 h-px origin-left bg-champagne transition-transform duration-500 ease-luxe"
+              class="absolute inset-x-4 bottom-1 h-0.5 rounded-full bg-[linear-gradient(90deg,#FF3D8B,#B14DFF)] transition-transform duration-500 ease-luxe"
               :class="isActive(link.to) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'"
+              aria-hidden="true"
             />
           </NuxtLink>
         </div>
 
-        <div class="flex items-center gap-1 sm:gap-3">
-          <NuxtLink to="/enquiry" class="hidden xl:inline-flex btn-ghost">
+        <div class="flex items-center gap-1.5 sm:gap-3">
+          <NuxtLink to="/application" class="btn-dark hidden !px-5 !py-2.5 text-[11px] xl:inline-flex">
+            Apply now
+          </NuxtLink>
+          <NuxtLink to="/enquiry" class="hidden btn-ghost xl:inline-flex">
             Enquire
           </NuxtLink>
-          <span class="hidden h-6 w-px bg-line dark:bg-line-dark xl:block" aria-hidden="true" />
           <ColorModeToggle />
           <button
             type="button"
-            class="inline-flex h-10 w-10 items-center justify-center border border-line text-ink transition-colors duration-300 hover:border-champagne hover:text-champagne dark:border-line-dark dark:text-bone lg:hidden"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-white/55 text-ink backdrop-blur-md transition-all duration-300 hover:border-champagne/40 hover:bg-white hover:text-champagne dark:border-white/15 dark:bg-white/5 dark:text-bone dark:hover:bg-white/10 lg:hidden"
             :aria-expanded="mobileMenuOpen"
             aria-controls="mobile-menu"
             aria-label="Toggle navigation menu"
@@ -81,24 +88,33 @@
       <div
         v-if="mobileMenuOpen"
         id="mobile-menu"
-        class="absolute inset-x-0 top-full border-b border-line bg-bone shadow-soft dark:border-line-dark dark:bg-espresso lg:hidden"
+        class="absolute inset-x-0 top-full overflow-hidden border-b border-white/60 bg-pearl/95 shadow-lift backdrop-blur-2xl dark:border-white/10 dark:bg-espresso/95 lg:hidden"
       >
         <div class="wrap py-6">
           <NuxtLink
             v-for="(link, index) in links"
             :key="link.to"
             :to="link.to"
-            class="group flex items-baseline justify-between border-b border-line/80 py-4 dark:border-line-dark/80"
+            class="group flex items-baseline justify-between border-b border-line/70 py-4 dark:border-white/10"
             @click="mobileMenuOpen = false"
           >
             <span class="flex items-baseline gap-4">
               <span class="font-display text-xs italic text-champagne">{{ String(index + 1).padStart(2, '0') }}</span>
-              <span class="font-display text-3xl text-ink dark:text-bone">{{ link.label }}</span>
+              <span class="font-display text-2xl font-semibold text-ink dark:text-bone">{{ link.label }}</span>
             </span>
             <span class="text-champagne transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true">→</span>
           </NuxtLink>
 
-          <div class="mt-7 space-y-2 text-[11px] uppercase tracking-wide text-muted dark:text-sand/70">
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <NuxtLink to="/application" class="btn-dark w-full sm:w-auto" @click="mobileMenuOpen = false">
+              Apply now
+            </NuxtLink>
+            <NuxtLink to="/enquiry" class="btn-outline w-full sm:w-auto" @click="mobileMenuOpen = false">
+              Ask a question
+            </NuxtLink>
+          </div>
+
+          <div class="mt-6 space-y-2 text-[11px] uppercase tracking-wide text-muted dark:text-sand/70">
             <a href="tel:+27638429997" class="block hover:text-champagne">+27 63 842 9997</a>
             <a href="mailto:nthabi@bknbeautyacademy.co.za" class="block lowercase tracking-normal hover:text-champagne">
               nthabi@bknbeautyacademy.co.za

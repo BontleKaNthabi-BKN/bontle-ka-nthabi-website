@@ -1,5 +1,5 @@
 <template>
-  <section class="border-t border-line py-14 dark:border-line-dark sm:py-16">
+  <section class="border-t border-white/60 py-14 dark:border-white/10 sm:py-16">
     <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-14">
       <div class="lg:sticky lg:top-32">
         <p class="font-display text-sm italic text-champagne">{{ indexLabel }}</p>
@@ -20,7 +20,7 @@
           v-for="(src, i) in images"
           :key="src"
           type="button"
-          class="group relative block aspect-square overflow-hidden bg-sand focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne dark:bg-cocoa"
+          class="group relative block aspect-square overflow-hidden rounded-2xl bg-sand focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne dark:bg-cocoa"
           :aria-label="`View ${title} image ${i + 1} of ${images.length}`"
           @click="open(i)"
         >
@@ -31,7 +31,7 @@
             decoding="async"
             class="h-full w-full object-cover object-center transition-transform duration-[1.2s] ease-luxe group-hover:scale-105"
           />
-          <span class="absolute inset-0 bg-gradient-to-t from-espresso/55 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true" />
+          <span class="absolute inset-0 bg-gradient-to-t from-plum/65 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true" />
           <span class="absolute bottom-3 left-3 translate-y-2 font-display text-xs italic text-bone opacity-0 transition-all duration-500 ease-luxe group-hover:translate-y-0 group-hover:opacity-100">
             View {{ String(i + 1).padStart(2, '0') }}
           </span>
@@ -50,7 +50,7 @@
     >
       <button
         type="button"
-        class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center border border-white/20 text-xl text-bone/80 transition-colors hover:border-gold hover:text-gold"
+        class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/5 text-xl text-bone/80 backdrop-blur transition-colors hover:border-rose hover:text-rose"
         aria-label="Close image viewer"
         @click="close"
       >
@@ -60,7 +60,7 @@
       <button
         v-if="images.length > 1"
         type="button"
-        class="absolute left-3 flex h-11 w-11 items-center justify-center border border-white/20 text-2xl text-bone/80 transition-colors hover:border-gold hover:text-gold sm:left-8"
+        class="absolute left-3 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/5 text-2xl text-bone/80 backdrop-blur transition-colors hover:border-rose hover:text-rose sm:left-8"
         aria-label="Previous image"
         @click.stop="prev"
       >
@@ -83,7 +83,7 @@
       <button
         v-if="images.length > 1"
         type="button"
-        class="absolute right-3 flex h-11 w-11 items-center justify-center border border-white/20 text-2xl text-bone/80 transition-colors hover:border-gold hover:text-gold sm:right-8"
+        class="absolute right-3 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/5 text-2xl text-bone/80 backdrop-blur transition-colors hover:border-rose hover:text-rose sm:right-8"
         aria-label="Next image"
         @click.stop="next"
       >

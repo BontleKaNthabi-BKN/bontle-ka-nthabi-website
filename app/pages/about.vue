@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Page header -->
-    <section class="border-b border-line dark:border-line-dark">
+    <section class="page-hero">
       <div class="wrap grid gap-10 py-16 lg:grid-cols-[1fr_0.85fr] lg:items-end lg:py-24">
         <div>
           <p class="eyebrow">Our story · Rustenburg</p>
@@ -72,15 +72,15 @@
     </section>
 
     <!-- Mission -->
-    <section class="border-y border-line bg-porcelain/60 py-20 dark:border-line-dark dark:bg-cocoa/40 sm:py-24">
+    <section class="border-y border-white/50 bg-white/35 py-20 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.03] sm:py-24">
       <div class="wrap">
         <div class="max-w-xl">
           <p class="eyebrow">Mission &amp; values</p>
           <h2 class="display-2 mt-6 text-ink dark:text-bone">What we stand for.</h2>
         </div>
 
-        <div class="mt-12 grid gap-px overflow-hidden border border-line bg-line dark:border-line-dark dark:bg-line-dark sm:grid-cols-3">
-          <div v-for="(value, i) in values" :key="value.title" class="bg-bone p-7 dark:bg-cocoa sm:p-9">
+        <div class="card mt-12 grid gap-px overflow-hidden bg-line dark:bg-line-dark sm:grid-cols-3">
+          <div v-for="(value, i) in values" :key="value.title" class="bg-white/70 p-7 dark:bg-white/[0.04] sm:p-9">
             <p class="font-display text-sm italic text-champagne">{{ String(i + 1).padStart(2, '0') }}</p>
             <h3 class="mt-4 font-display text-2xl text-ink dark:text-bone">{{ value.title }}</h3>
             <p class="mt-3 text-sm leading-relaxed text-muted dark:text-sand/70">{{ value.body }}</p>
@@ -116,7 +116,7 @@
     </section>
 
     <!-- Closing -->
-    <section class="border-t border-line py-20 dark:border-line-dark sm:py-24">
+    <section class="border-t border-white/50 py-20 dark:border-white/10 sm:py-24">
       <div class="wrap-narrow text-center">
         <p class="font-display text-3xl leading-snug text-ink dark:text-bone sm:text-4xl">
           "Beauty is more than make-up.<br />

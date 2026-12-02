@@ -24,23 +24,23 @@
             nail technicians and skin therapists to build real skills, real confidence and real careers.
           </p>
 
-          <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <NuxtLink to="/courses" class="link-arrow">Explore the programmes</NuxtLink>
-            <NuxtLink to="/enquiry" class="link-arrow">Ask a question</NuxtLink>
+          <div class="mt-9 flex flex-wrap items-center gap-3">
+            <NuxtLink to="/courses" class="btn-dark">Explore programmes</NuxtLink>
+            <NuxtLink to="/enquiry" class="btn-outline">Ask a question</NuxtLink>
           </div>
 
-          <dl class="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-6 dark:border-line-dark">
+          <dl class="mt-12 grid max-w-lg grid-cols-3 gap-4 rounded-3xl border border-white/60 bg-white/45 p-5 backdrop-blur-md dark:border-white/10 dark:bg-white/[0.05]">
             <div>
               <dt class="text-[9px] uppercase tracking-luxe text-taupe dark:text-sand/45">Disciplines</dt>
-              <dd class="mt-2 font-display text-2xl text-ink dark:text-bone">06</dd>
+              <dd class="mt-2 font-display text-2xl font-semibold text-ink dark:text-bone">06</dd>
             </div>
             <div>
               <dt class="text-[9px] uppercase tracking-luxe text-taupe dark:text-sand/45">Training</dt>
-              <dd class="mt-2 font-display text-2xl text-ink dark:text-bone">Hands-on</dd>
+              <dd class="mt-2 font-display text-2xl font-semibold text-ink dark:text-bone">Hands-on</dd>
             </div>
             <div>
               <dt class="text-[9px] uppercase tracking-luxe text-taupe dark:text-sand/45">Certificates</dt>
-              <dd class="mt-2 font-display text-2xl text-ink dark:text-bone">Accredited</dd>
+              <dd class="mt-2 font-display text-2xl font-semibold text-ink dark:text-bone">Accredited</dd>
             </div>
           </dl>
         </div>
@@ -61,7 +61,7 @@
             />
           </div>
 
-          <div class="absolute -bottom-6 right-0 z-20 w-[46%] border-[6px] border-bone shadow-soft dark:border-espresso">
+          <div class="absolute -bottom-6 right-0 z-20 w-[46%] overflow-hidden rounded-3xl border-[6px] border-white/80 shadow-soft dark:border-espresso">
             <div class="image-frame aspect-[3/4]">
               <img
                 src="/images/gallery/makeup-artistry/makeup-artistry-03.jpg"
@@ -71,18 +71,18 @@
             </div>
           </div>
 
-          <div class="absolute -right-3 top-6 z-20 hidden bg-ink px-4 py-3 text-bone shadow-soft sm:block dark:bg-gold dark:text-espresso">
-            <p class="font-display text-lg leading-none italic">Est.</p>
-            <p class="mt-1 text-[9px] uppercase tracking-luxe">Rustenburg</p>
+          <div class="absolute -right-3 top-6 z-20 hidden rounded-2xl bg-[linear-gradient(135deg,#FF3D8B,#B14DFF)] px-4 py-3 text-white shadow-gloss sm:block">
+            <p class="font-display text-lg font-semibold leading-none">Est.</p>
+            <p class="mt-1 text-[9px] uppercase tracking-luxe text-white/80">Rustenburg</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Discipline marquee -->
-    <div class="border-y border-line bg-porcelain/60 py-5 dark:border-line-dark dark:bg-cocoa/40">
+    <div class="border-y border-white/50 bg-white/35 py-5 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.03]">
       <div class="marquee" aria-hidden="true">
-        <span v-for="(item, i) in marqueeItems" :key="`${item}-${i}`" class="flex items-center gap-10">
+        <span v-for="(item, i) in [...marqueeItems, ...marqueeItems]" :key="`${item}-${i}`" class="flex items-center gap-10">
           <span class="font-display text-2xl italic text-ink/80 dark:text-bone/80 sm:text-3xl">{{ item }}</span>
           <span class="h-1.5 w-1.5 rounded-full bg-champagne" />
         </span>
@@ -117,7 +117,7 @@
     </section>
 
     <!-- CEO feature -->
-    <section class="relative border-y border-line bg-porcelain/70 py-20 dark:border-line-dark dark:bg-cocoa/50 sm:py-24">
+    <section class="relative border-y border-white/50 bg-white/40 py-20 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.04] sm:py-24">
       <div class="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <div class="relative order-2 lg:order-1">
           <div class="arch-sm image-frame aspect-[4/5] max-w-sm shadow-lift">
@@ -128,7 +128,7 @@
               class="object-top"
             />
           </div>
-          <div class="absolute -bottom-5 left-8 right-8 bg-ink px-6 py-4 text-bone shadow-soft sm:left-16 sm:right-16 dark:bg-gold dark:text-espresso">
+          <div class="absolute -bottom-5 left-8 right-8 rounded-2xl bg-[linear-gradient(135deg,#1A0E22,#32173E_60%,#4A1B48)] px-6 py-4 text-bone shadow-lift sm:left-16 sm:right-16">
             <p class="font-display text-sm italic">"One More Time, Let's Work!"</p>
             <p class="mt-1 text-[9px] uppercase tracking-luxe opacity-70">Nthabiseng J. Seerane · CEO</p>
           </div>
@@ -173,11 +173,11 @@
             v-for="(course, i) in fullCourses"
             :key="course.slug"
             :to="`/courses/${course.slug}`"
-            class="group card-lift flex flex-col border border-line bg-porcelain dark:border-line-dark dark:bg-cocoa/60"
+            class="group card-lift card flex flex-col overflow-hidden"
           >
             <div class="image-frame aspect-[4/3]">
               <img :src="course.image" :alt="course.name" loading="lazy" />
-              <span class="absolute left-4 top-4 bg-bone/95 px-3 py-1 text-[9px] uppercase tracking-luxe text-espresso">
+              <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[9px] font-semibold uppercase tracking-luxe text-ink backdrop-blur">
                 {{ course.durationMonths }} months
               </span>
             </div>
@@ -203,7 +203,7 @@
     </section>
 
     <!-- Short courses -->
-    <section class="border-y border-line bg-porcelain/60 py-20 dark:border-line-dark dark:bg-cocoa/40 sm:py-24">
+    <section class="border-y border-white/50 bg-white/35 py-20 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.03] sm:py-24">
       <div class="wrap">
         <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -234,7 +234,7 @@
     </section>
 
     <!-- Credentials band -->
-    <section class="bg-ink py-16 text-bone dark:bg-cocoa">
+    <section class="bg-[linear-gradient(120deg,#1A0E22_0%,#32173E_55%,#4A1B48_100%)] py-16 text-bone">
       <div class="wrap grid gap-10 sm:grid-cols-3">
         <div v-for="(item, i) in credentials" :key="item.title" class="sm:border-l sm:border-white/10 sm:pl-8 sm:first:border-l-0 sm:first:pl-0">
           <p class="font-display text-xs italic text-gold">{{ String(i + 1).padStart(2, '0') }}</p>
@@ -274,7 +274,7 @@
     </section>
 
     <!-- Gallery preview -->
-    <section class="border-t border-line bg-porcelain/60 py-20 dark:border-line-dark dark:bg-cocoa/40 sm:py-24">
+    <section class="border-t border-white/50 bg-white/35 py-20 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.03] sm:py-24">
       <div class="wrap">
         <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -295,7 +295,7 @@
             <div class="image-frame h-full w-full" :class="i === 0 ? 'aspect-square sm:aspect-auto sm:h-full' : 'aspect-square'">
               <img :src="src" alt="Student work at BKN Beauty Academy" loading="lazy" />
             </div>
-            <span class="absolute inset-0 bg-espresso/0 transition-colors duration-500 group-hover:bg-espresso/15" aria-hidden="true" />
+            <span class="absolute inset-0 rounded-[1.5rem] bg-espresso/0 transition-colors duration-500 group-hover:bg-espresso/15" aria-hidden="true" />
           </NuxtLink>
         </div>
       </div>
@@ -319,7 +319,7 @@
             <a href="tel:+27640586323" class="link-line">064 058 6323</a>
           </div>
         </div>
-        <div class="border border-line bg-porcelain p-6 dark:border-line-dark dark:bg-cocoa/60 sm:p-8">
+        <div class="card p-6 sm:p-8">
           <p class="text-[10px] uppercase tracking-luxe text-champagne">Studio hours</p>
           <dl class="mt-5 divide-y divide-line text-sm dark:divide-line-dark">
             <div class="flex items-center justify-between py-3">

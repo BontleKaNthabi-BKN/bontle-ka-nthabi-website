@@ -1,10 +1,10 @@
 /* ============================================================
-   BKN Beauty Academy — "Golden Hour Atelier" design system
-   Warm ivory, espresso ink, champagne gold, blush.
-   Editorial beauty aesthetic: high-contrast serif + airy sans.
+   BKN Beauty Academy — "Luminous" design system
+   Pearl canvas, plum ink and a glossy rose → violet → peach
+   light. Contemporary grotesque type with a serif accent.
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Manrope:wght@300..800&family=Instrument+Serif:ital@0;1&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -14,16 +14,15 @@
 
 @layer base {
   :root {
-    --bone: #f6efe6;
-    --porcelain: #fcf9f4;
-    --ink: #1f1813;
-    --espresso: #191310;
-    --champagne: #c8a265;
-    --gold: #e0c08a;
-    --blush: #efddd6;
-    --rose: #b5817b;
-    --muted: #6f5f53;
-    --line: #e1d3c4;
+    --pearl: #fff8fc;
+    --ink: #1a0e22;
+    --espresso: #160a1f;
+    --rose: #ff3d8b;
+    --violet: #b14dff;
+    --peach: #ff8a5c;
+    --champagne: #c81e72;
+    --muted: #6b5169;
+    --line: #f0dce8;
   }
 
   html {
@@ -32,23 +31,25 @@
   }
 
   body {
-    @apply bg-bone font-sans text-ink antialiased;
-    font-feature-settings: 'kern' 1, 'liga' 1;
+    @apply bg-pearl font-sans text-ink antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1, 'ss01' 1;
     background-image:
-      radial-gradient(60rem 40rem at 110% -10%, rgba(200, 162, 101, 0.14), transparent 60%),
-      radial-gradient(50rem 36rem at -10% 8%, rgba(239, 221, 214, 0.5), transparent 55%);
+      radial-gradient(55rem 42rem at 92% -8%, rgba(255, 61, 139, 0.2), transparent 62%),
+      radial-gradient(48rem 40rem at -8% 12%, rgba(177, 77, 255, 0.16), transparent 58%),
+      radial-gradient(52rem 38rem at 50% 112%, rgba(255, 138, 92, 0.14), transparent 62%);
     background-attachment: fixed;
   }
 
   html.dark body {
     @apply bg-espresso text-bone;
     background-image:
-      radial-gradient(60rem 40rem at 110% -10%, rgba(200, 162, 101, 0.13), transparent 60%),
-      radial-gradient(50rem 36rem at -10% 8%, rgba(181, 129, 123, 0.1), transparent 55%);
+      radial-gradient(55rem 42rem at 92% -8%, rgba(255, 61, 139, 0.16), transparent 62%),
+      radial-gradient(48rem 40rem at -8% 12%, rgba(177, 77, 255, 0.15), transparent 58%),
+      radial-gradient(52rem 38rem at 50% 112%, rgba(255, 138, 92, 0.08), transparent 62%);
   }
 
   h1, h2, h3, h4, h5 {
-    @apply font-display font-normal;
+    @apply font-display font-semibold;
     text-wrap: balance;
   }
 
@@ -57,7 +58,7 @@
   }
 
   ::selection {
-    @apply bg-champagne text-espresso;
+    @apply bg-rose text-white;
   }
 
   :focus-visible {
@@ -65,19 +66,19 @@
     outline-offset: 3px;
   }
 
-  /* Fine paper grain across the whole canvas */
+  /* Fine grain keeps the glossy gradients from banding */
   body::after {
     content: '';
     position: fixed;
     inset: 0;
     z-index: 9999;
     pointer-events: none;
-    opacity: 0.025;
+    opacity: 0.018;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   html.dark body::after {
-    opacity: 0.05;
+    opacity: 0.04;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -92,6 +93,67 @@
       transition-duration: 0.001ms !important;
     }
   }
+}
+
+/* ---------- Ambient gloss ---------- */
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.orb-1 {
+  top: -14rem;
+  right: -12rem;
+  width: 40rem;
+  height: 40rem;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 61, 139, 0.5), rgba(255, 61, 139, 0) 66%);
+  animation: float 22s ease-in-out infinite;
+}
+
+.orb-2 {
+  top: 18%;
+  left: -16rem;
+  width: 36rem;
+  height: 36rem;
+  background: radial-gradient(circle at 40% 40%, rgba(177, 77, 255, 0.42), rgba(177, 77, 255, 0) 68%);
+  animation: drift 28s ease-in-out infinite;
+}
+
+.orb-3 {
+  bottom: -16rem;
+  left: 32%;
+  width: 38rem;
+  height: 38rem;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 138, 92, 0.34), rgba(255, 138, 92, 0) 68%);
+  animation: float 26s ease-in-out infinite reverse;
+}
+
+html.dark .orb {
+  opacity: 0.32;
+}
+
+html.dark .orb-1 {
+  background: radial-gradient(circle at 30% 30%, rgba(255, 61, 139, 0.6), rgba(255, 61, 139, 0) 66%);
+}
+
+html.dark .orb-2 {
+  background: radial-gradient(circle at 40% 40%, rgba(177, 77, 255, 0.6), rgba(177, 77, 255, 0) 68%);
+}
+
+html.dark .orb-3 {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 138, 92, 0.4), rgba(255, 138, 92, 0) 68%);
 }
 
 /* ---------- Layout & type ---------- */
@@ -109,24 +171,28 @@
     @apply py-20 sm:py-24 lg:py-32;
   }
 
+  .page-hero {
+    @apply relative overflow-hidden border-b border-white/60 bg-white/30 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.03];
+  }
+
   .eyebrow {
-    @apply inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-luxe text-champagne sm:text-[11px];
+    @apply inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-luxe text-champagne sm:text-[11px];
   }
 
   .eyebrow-muted {
-    @apply inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-luxe text-muted dark:text-sand/70 sm:text-[11px];
+    @apply inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-luxe text-muted dark:text-sand/70 sm:text-[11px];
   }
 
   .display-1 {
-    @apply font-display text-[2.85rem] leading-[0.95] tracking-[-0.025em] sm:text-6xl lg:text-[5.4rem];
+    @apply font-display text-[2.9rem] font-semibold leading-[0.92] tracking-[-0.045em] sm:text-6xl lg:text-[5.6rem];
   }
 
   .display-2 {
-    @apply font-display text-4xl leading-[1.02] tracking-[-0.02em] sm:text-5xl lg:text-6xl;
+    @apply font-display text-4xl font-semibold leading-[0.98] tracking-[-0.035em] sm:text-5xl lg:text-[4.1rem];
   }
 
   .display-3 {
-    @apply font-display text-3xl leading-[1.05] tracking-[-0.015em] sm:text-4xl lg:text-5xl;
+    @apply font-display text-3xl font-semibold leading-[1.02] tracking-[-0.025em] sm:text-4xl lg:text-5xl;
   }
 
   .lead {
@@ -145,30 +211,106 @@
     @apply block h-px w-16 bg-champagne/80;
   }
 
+  /* ---------- Glossy accent type ---------- */
+
+  .display-1 .italic,
+  .display-2 .italic,
+  .display-3 .italic,
+  .font-display .italic,
+  h1 .italic,
+  h2 .italic,
+  h3 .italic {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    background-image: linear-gradient(100deg, #ff3d8b 0%, #b14dff 52%, #ff8a5c 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    padding-right: 0.04em;
+  }
+
+  html.dark .display-1 .italic,
+  html.dark .display-2 .italic,
+  html.dark .display-3 .italic,
+  html.dark .font-display .italic,
+  html.dark h1 .italic,
+  html.dark h2 .italic,
+  html.dark h3 .italic {
+    background-image: linear-gradient(100deg, #ff7ab1 0%, #c98bff 52%, #ffb08e 100%);
+  }
+
+  .font-display.italic {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+  }
+
+  .accent {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    background-image: linear-gradient(100deg, #ff3d8b, #b14dff 52%, #ff8a5c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
   /* ---------- Buttons & links ---------- */
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[10px] font-medium uppercase tracking-wide transition-all duration-500 ease-luxe disabled:cursor-not-allowed disabled:opacity-45 sm:text-[11px];
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[13px] font-semibold tracking-[-0.01em] transition-all duration-500 ease-luxe disabled:cursor-not-allowed disabled:opacity-45;
   }
 
   .btn-dark {
-    @apply btn bg-ink text-porcelain hover:bg-cocoa hover:shadow-lift dark:bg-gold dark:text-espresso dark:hover:bg-champagne;
+    @apply btn text-white;
+    background-image: linear-gradient(115deg, #ff3d8b 0%, #b14dff 52%, #ff8a5c 100%);
+    background-size: 180% 180%;
+    background-position: 0% 50%;
+    box-shadow:
+      0 14px 32px -12px rgba(200, 30, 114, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+
+  .btn-dark:hover {
+    background-position: 100% 50%;
+    transform: translateY(-2px);
+    box-shadow:
+      0 20px 44px -14px rgba(200, 30, 114, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  .btn-dark:active {
+    transform: translateY(0);
   }
 
   .btn-gold {
-    @apply btn bg-champagne text-espresso hover:bg-gold hover:shadow-gold;
+    @apply btn border border-white/70 bg-white/90 text-ink backdrop-blur-md;
+    box-shadow:
+      0 12px 30px -14px rgba(26, 14, 34, 0.4),
+      inset 0 1px 0 #ffffff;
+  }
+
+  .btn-gold:hover {
+    @apply bg-white;
+    transform: translateY(-2px);
+    box-shadow:
+      0 18px 40px -16px rgba(26, 14, 34, 0.45),
+      inset 0 1px 0 #ffffff;
   }
 
   .btn-outline {
-    @apply btn border border-ink/25 text-ink hover:border-champagne hover:bg-champagne/10 hover:text-ink dark:border-bone/25 dark:text-bone dark:hover:border-gold dark:hover:text-gold;
+    @apply btn border border-ink/15 bg-white/45 text-ink backdrop-blur-md hover:border-champagne/50 hover:bg-white/80 dark:border-white/20 dark:bg-white/5 dark:text-bone dark:hover:border-rose/60 dark:hover:bg-white/10;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-wide text-ink transition-colors duration-300 hover:text-champagne dark:text-bone dark:hover:text-gold sm:text-[11px];
+    @apply inline-flex items-center gap-2 text-[12px] font-semibold text-ink transition-colors duration-300 hover:text-champagne dark:text-bone dark:hover:text-rose;
   }
 
   .link-arrow {
-    @apply inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-wide text-ink transition-colors duration-300 hover:text-champagne dark:text-bone dark:hover:text-gold sm:text-[11px];
+    @apply inline-flex items-center gap-2 text-[12px] font-semibold text-ink transition-colors duration-300 hover:text-champagne dark:text-bone dark:hover:text-rose;
   }
 
   .link-arrow::after {
@@ -186,32 +328,67 @@
 
   /* ---------- Surfaces ---------- */
 
+  .card {
+    @apply relative rounded-[1.75rem] border border-white/70 bg-white/65 dark:border-white/10 dark:bg-white/[0.06];
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+      0 28px 60px -40px rgba(88, 17, 65, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  html.dark .card {
+    box-shadow:
+      0 30px 70px -40px rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
   .surface {
-    @apply border border-line bg-porcelain dark:border-line-dark dark:bg-cocoa/70;
+    @apply card;
   }
 
   .surface-dark {
-    @apply border border-white/10 bg-espresso text-bone;
+    @apply relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-espresso text-bone;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 
   .arch {
-    border-radius: 999px 999px 18px 18px / 46% 46% 18px 18px;
+    border-radius: 2.5rem;
   }
 
   .arch-sm {
-    border-radius: 999px 999px 12px 12px / 30% 30% 12px 12px;
+    border-radius: 2rem;
   }
 
   .card-lift {
-    @apply transition-all duration-700 ease-luxe hover:-translate-y-1.5 hover:shadow-lift;
+    @apply transition-all duration-700 ease-luxe;
+  }
+
+  .card-lift:hover {
+    @apply -translate-y-1.5 shadow-lift;
   }
 
   .image-frame {
-    @apply relative overflow-hidden bg-sand dark:bg-cocoa;
+    @apply relative overflow-hidden rounded-[1.5rem] bg-sand dark:bg-cocoa;
+  }
+
+  .image-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      138deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0) 36%,
+      rgba(255, 255, 255, 0) 70%,
+      rgba(255, 61, 139, 0.12) 100%
+    );
   }
 
   .image-frame img {
-    @apply h-full w-full object-cover object-center transition-transform duration-[1.4s] ease-luxe;
+    @apply relative h-full w-full object-cover object-center transition-transform duration-[1.4s] ease-luxe;
   }
 
   .image-frame:hover img {
@@ -231,7 +408,7 @@
   /* ---------- Forms ---------- */
 
   .form-container {
-    @apply border border-line bg-porcelain p-6 sm:p-9 dark:border-line-dark dark:bg-cocoa/60;
+    @apply card p-6 sm:p-9;
   }
 
   .form-field {
@@ -239,12 +416,12 @@
   }
 
   .form-label {
-    @apply mb-2 block text-[10px] font-medium uppercase tracking-wide text-muted dark:text-sand/70 sm:text-[11px];
+    @apply mb-2 block text-[10px] font-semibold uppercase tracking-wide text-muted dark:text-sand/70 sm:text-[11px];
   }
 
   .form-input {
-    @apply w-full rounded-none border-0 border-b border-line bg-transparent px-0 py-3 text-[15px] text-ink placeholder:text-taupe/60 focus:border-champagne focus:outline-none focus:ring-0 dark:border-line-dark dark:text-bone dark:placeholder:text-sand/35;
-    transition: border-color 0.35s ease;
+    @apply w-full rounded-2xl border border-line bg-white/70 px-4 py-3.5 text-[15px] text-ink placeholder:text-taupe/70 backdrop-blur-sm focus:border-champagne focus:bg-white focus:outline-none focus:ring-4 focus:ring-champagne/15 dark:border-white/10 dark:bg-white/[0.06] dark:text-bone dark:placeholder:text-sand/35;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
   }
 
   select.form-input {
@@ -256,11 +433,11 @@
   }
 
   .form-input.input-error {
-    @apply border-rose;
+    @apply border-rose ring-4 ring-rose/10;
   }
 
   .form-input.input-success {
-    @apply border-champagne;
+    @apply border-champagne ring-4 ring-champagne/10;
   }
 
   .form-button {
@@ -298,7 +475,7 @@
   }
 
   .form-input-file {
-    @apply w-full text-xs text-muted file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-ink file:px-5 file:py-2.5 file:text-[10px] file:uppercase file:tracking-wide file:text-porcelain hover:file:bg-cocoa dark:text-sand/70 dark:file:bg-gold dark:file:text-espresso;
+    @apply w-full text-xs text-muted file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-ink file:px-5 file:py-2.5 file:text-[10px] file:font-semibold file:uppercase file:tracking-wide file:text-porcelain hover:file:bg-plum dark:text-sand/70 dark:file:bg-rose dark:file:text-white;
   }
 
   /* ---------- Editorial helpers ---------- */
@@ -314,7 +491,7 @@
 
   .text-outline {
     color: transparent;
-    -webkit-text-stroke: 1px rgba(200, 162, 101, 0.55);
+    -webkit-text-stroke: 1px rgba(200, 30, 114, 0.5);
   }
 
   .legal {
@@ -322,11 +499,11 @@
   }
 
   .legal h2 {
-    @apply mt-12 mb-4 font-display text-3xl text-ink dark:text-bone;
+    @apply mt-12 mb-4 font-display text-3xl font-semibold text-ink dark:text-bone;
   }
 
   .legal h3 {
-    @apply mt-8 mb-3 font-display text-2xl text-ink dark:text-bone;
+    @apply mt-8 mb-3 font-display text-2xl font-semibold text-ink dark:text-bone;
   }
 
   .legal p {
@@ -342,6 +519,115 @@
   }
 
   .legal strong {
-    @apply font-medium text-ink dark:text-bone;
+    @apply font-semibold text-ink dark:text-bone;
   }
+}
+
+/* ---------- Dark mode (explicit) ----------
+   Tailwind's @apply does not emit the variant utilities used in the
+   component layer, so the dark counterparts are declared here. */
+
+html.dark .page-hero {
+  border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+html.dark .eyebrow-muted,
+html.dark .form-label,
+html.dark .lead,
+html.dark .body-copy,
+html.dark .legal p,
+html.dark .legal ul {
+  color: rgba(246, 230, 240, 0.72);
+}
+
+html.dark .hairline {
+  border-color: #3b2447;
+}
+
+html.dark .btn-outline {
+  border-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #fff6fb;
+}
+
+html.dark .btn-outline:hover {
+  border-color: rgba(255, 61, 139, 0.6);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+html.dark .card {
+  border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+html.dark .image-frame {
+  background-color: #26122f;
+}
+
+html.dark .form-input {
+  border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #fff6fb;
+}
+
+html.dark .form-input::placeholder {
+  color: rgba(246, 230, 240, 0.35);
+}
+
+html.dark .form-input:focus {
+  border-color: #c81e72;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+html.dark .form-input.input-error {
+  border-color: #ff3d8b;
+}
+
+html.dark .form-input.input-success {
+  border-color: #c81e72;
+}
+
+html.dark .age-hint,
+html.dark .char-count {
+  color: rgba(246, 230, 240, 0.5);
+}
+
+html.dark .form-input-file {
+  color: rgba(246, 230, 240, 0.7);
+}
+
+html.dark .form-input-file::file-selector-button {
+  background-color: #ff3d8b;
+  color: #ffffff;
+}
+
+html.dark .legal h2,
+html.dark .legal h3,
+html.dark .legal strong {
+  color: #fff6fb;
+}
+html.dark .eyebrow,
+html.dark .numeral,
+html.dark .file-selected,
+html.dark .legal a {
+  color: #ff7ab1;
+}
+
+html.dark .btn-ghost,
+html.dark .link-arrow {
+  color: #fff6fb;
+}
+
+html.dark .btn-ghost:hover,
+html.dark .link-arrow:hover {
+  color: #ff3d8b;
+}
+/* Champagne is a deep magenta that loses contrast on the dark canvas. */
+html.dark .text-champagne {
+  color: #ff8ac0;
+}
+
+html.dark .hover\:text-champagne:hover {
+  color: #ff8ac0;
 }

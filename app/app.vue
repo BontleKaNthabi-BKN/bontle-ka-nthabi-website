@@ -1,8 +1,15 @@
 <template>
-  <div class="flex min-h-screen flex-col bg-bone text-ink dark:bg-espresso dark:text-bone">
+  <div class="relative isolate flex min-h-screen flex-col text-ink dark:text-bone">
+    <!-- Luminous ambient gloss -->
+    <div class="ambient" aria-hidden="true">
+      <span class="orb orb-1" />
+      <span class="orb orb-2" />
+      <span class="orb orb-3" />
+    </div>
+
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-5 focus:py-3 focus:text-xs focus:uppercase focus:tracking-wide focus:text-porcelain"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-wide focus:text-porcelain"
     >
       Skip to content
     </a>
