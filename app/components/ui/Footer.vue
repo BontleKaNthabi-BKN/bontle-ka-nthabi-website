@@ -42,7 +42,7 @@
           <h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 tracking-wider uppercase">Programs</h3>
           <ul class="mt-4 space-y-4">
             <li>
-              <NuxtLink to="/application" class="text-base text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100">Apply Now</NuxtLink>
+              <NuxtLink to="/courses" class="text-base text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100">Courses</NuxtLink>
             </li>
             <li>
               <NuxtLink to="/enquiry" class="text-base text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100">Enquire</NuxtLink>

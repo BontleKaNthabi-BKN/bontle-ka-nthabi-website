@@ -5,17 +5,9 @@
       <div class="container mx-auto px-4 py-24">
         <div class="max-w-3xl mx-auto text-center">
           <h1 class="text-5xl font-bold mb-6">Crafting Careers in Beauty</h1>
-          <p class="text-xl mb-8">
+          <p class="text-xl">
             Join our accredited beauty academy and start your journey to a rewarding career in the beauty industry
           </p>
-          <div class="flex flex-col sm:flex-row justify-center gap-4">
-            <NuxtLink to="/application" class="bg-white text-primary-green hover:bg-gray-100 dark:bg-gray-200 dark:text-primary-green dark:hover:bg-gray-300 font-bold py-3 px-8 rounded-full text-lg transition duration-300">
-              Apply Now
-            </NuxtLink>
-            <NuxtLink to="/courses" class="bg-transparent border-2 border-white hover:bg-white hover:text-primary-green dark:border-gray-300 dark:hover:bg-gray-200 dark:hover:text-primary-green font-bold py-3 px-8 rounded-full text-lg transition duration-300">
-              View Courses
-            </NuxtLink>
-          </div>
         </div>
       </div>
     </section>
@@ -146,25 +138,6 @@
       </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="py-16 bg-gray-100 dark:bg-gray-900">
-      <div class="container mx-auto px-4">
-        <div class="max-w-3xl mx-auto text-center">
-          <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-6">Start Your Beauty Career Today</h2>
-          <p class="text-gray-600 dark:text-gray-300 mb-8">
-            Join our graduates — like our 2025 cohort, Kelebogile Tsholo and Blessing Tapala, now employed in the industry.
-          </p>
-          <div class="flex flex-col sm:flex-row justify-center gap-4">
-            <NuxtLink to="/application" class="bg-primary-green text-white hover:bg-opacity-90 dark:bg-primary-green-dark font-bold py-3 px-8 rounded-full text-lg transition duration-300">
-              Apply Now
-            </NuxtLink>
-            <NuxtLink to="/contact" class="bg-white dark:bg-gray-700 text-primary-green dark:text-accent-gold border border-primary-green dark:border-accent-gold hover:bg-gray-50 dark:hover:bg-gray-600 font-bold py-3 px-8 rounded-full text-lg transition duration-300">
-              Contact Us
-            </NuxtLink>
-          </div>
-        </div>
-      </div>
-    </section>
   </div>
 </template>
 

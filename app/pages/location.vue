@@ -179,25 +179,6 @@
       </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="py-16 bg-gray-50">
-      <div class="container mx-auto px-4">
-        <div class="max-w-3xl mx-auto text-center">
-          <h2 class="text-3xl font-bold text-gray-800 mb-6">Ready to Visit Our Campus?</h2>
-          <p class="text-gray-600 mb-8">
-            Schedule a tour of our facilities or attend an information session to learn more about our programs.
-          </p>
-          <div class="flex flex-col sm:flex-row justify-center gap-4">
-            <NuxtLink to="/application" class="bg-primary-green text-white hover:bg-opacity-90 font-bold py-3 px-8 rounded-full text-lg transition duration-300">
-              Apply Now
-            </NuxtLink>
-            <NuxtLink to="/contact" class="bg-white text-primary-green border border-primary-green hover:bg-gray-50 font-bold py-3 px-8 rounded-full text-lg transition duration-300">
-              Schedule Visit
-            </NuxtLink>
-          </div>
-        </div>
-      </div>
-    </section>
   </div>
 </template>
 

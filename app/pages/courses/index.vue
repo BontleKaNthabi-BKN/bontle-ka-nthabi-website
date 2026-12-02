@@ -99,23 +99,6 @@
       </div>
     </section>
 
-    <!-- Call to Action -->
-    <section class="py-16 bg-gradient-to-r from-primary-green to-accent-gold text-white">
-      <div class="container mx-auto px-4">
-        <div class="max-w-3xl mx-auto text-center">
-          <h2 class="text-3xl font-bold mb-6">Ready to Start Your Beauty Career?</h2>
-          <p class="mb-8">Explore our courses and take the first step towards a rewarding career in the beauty industry.</p>
-          <div class="flex flex-col sm:flex-row justify-center gap-4">
-            <NuxtLink to="/application" class="bg-white text-primary-green hover:bg-gray-100 font-bold py-3 px-8 rounded-full text-lg transition duration-300">
-              Apply Now
-            </NuxtLink>
-            <NuxtLink to="/contact" class="bg-transparent border-2 border-white hover:bg-white hover:text-primary-green font-bold py-3 px-8 rounded-full text-lg transition duration-300">
-              Contact Us
-            </NuxtLink>
-          </div>
-        </div>
-      </div>
-    </section>
   </div>
 </template>
 
