@@ -57,6 +57,7 @@
                     <p class="text-gray-600 dark:text-gray-300">
                       Email: <a href="mailto:nthabi@bknbeautyacademy.co.za" class="text-primary-green dark:text-accent-gold hover:underline">nthabi@bknbeautyacademy.co.za</a><br>
                       Phone: <a href="tel:+27638429997" class="text-primary-green dark:text-accent-gold hover:underline">+27 63 842 9997</a>
+                      / <a href="tel:+27640586323" class="text-primary-green dark:text-accent-gold hover:underline">064 058 6323</a>
                     </p>
                   </div>
                 </div>
@@ -77,8 +78,8 @@
             <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
               <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-3">What courses do you offer?</h3>
               <p class="text-gray-600 dark:text-gray-300">
-                We offer courses in cosmetology, esthetics, nail technology, makeup artistry, hair styling, and more.
-                All our courses are accredited and prepare you for state licensing exams.
+                We offer short courses in makeup, nail technology, eyelashes, waxing, facials and massage,
+                plus full courses that combine them. All our courses are accredited and include specialised workshop sessions.
               </p>
             </div>
 
@@ -110,25 +111,6 @@
       </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="py-16 bg-gray-50 dark:bg-gray-700">
-      <div class="container mx-auto px-4">
-        <div class="max-w-3xl mx-auto text-center">
-          <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-6">Start Your Beauty Career Today</h2>
-          <p class="text-gray-600 dark:text-gray-300 mb-8">
-            Join our community of beauty professionals and take the first step towards a rewarding career.
-          </p>
-          <div class="flex flex-col sm:flex-row justify-center gap-4">
-            <NuxtLink to="/application" class="bg-primary-green text-white hover:bg-opacity-90 dark:bg-primary-green-dark dark:hover:bg-opacity-90 font-bold py-3 px-8 rounded-full text-lg transition duration-300">
-              Apply Now
-            </NuxtLink>
-            <NuxtLink to="/contact" class="bg-white dark:bg-gray-700 text-primary-green dark:text-accent-gold border border-primary-green dark:border-accent-gold hover:bg-gray-50 dark:hover:bg-gray-600 font-bold py-3 px-8 rounded-full text-lg transition duration-300">
-              Contact Us
-            </NuxtLink>
-          </div>
-        </div>
-      </div>
-    </section>
   </div>
 </template>
 

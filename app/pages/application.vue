@@ -13,19 +13,19 @@
       <section class="mt-12 bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
         <h2 class="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-4">About Our Courses</h2>
         <p class="text-gray-600 dark:text-gray-300 mb-4">
-          Our beauty academy offers accredited courses that provide you with the skills and knowledge
-          needed to succeed in the beauty industry. We offer courses in cosmetology, esthetics,
-          nail technology, makeup artistry, and more.
+          Our beauty academy offers accredited courses that give you the skills and confidence
+          to succeed in the beauty industry. Take a short course on its own — Makeup, Nail
+          Technology, Eyelashes, Waxing, Facials or Massage — or combine them into a full course.
         </p>
         <ul class="list-disc pl-6 text-gray-600 dark:text-gray-300 mb-4">
           <li>Industry-certified instructors</li>
           <li>Hands-on learning experience</li>
-          <li>Flexible scheduling options</li>
+          <li>Specialised workshop sessions</li>
           <li>Job placement assistance</li>
         </ul>
         <p class="text-gray-600 dark:text-gray-300">
-          Upon completion of our programs, you'll be prepared to take state licensing exams
-          and start your career as a licensed beauty professional.
+          On completion you'll receive a certificate and be ready to start your career as a
+          beauty professional.
         </p>
       </section>
     </div>

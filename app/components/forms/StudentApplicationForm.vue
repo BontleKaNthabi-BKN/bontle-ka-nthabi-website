@@ -113,26 +113,65 @@
 
       <!-- Course Selection Field -->
       <div class="form-field">
-        <label for="courseSelection" class="form-label">
-          Course Selection <span class="required">*</span>
-        </label>
-        <select
-          id="courseSelection"
-          v-model="form.courseSelection"
-          @change="validateCourseSelection"
-          class="form-input"
-          :class="{ 'input-error': fieldErrors.courseSelection, 'input-success': fieldTouched.courseSelection && !fieldErrors.courseSelection }"
-          :disabled="isSubmitting"
-        >
-          <option value="" disabled>Select a course</option>
-          <option value="cosmetology">Cosmetology</option>
-          <option value="esthetician">Esthetician</option>
-          <option value="manicurist">Manicurist</option>
-          <option value="pedicurist">Pedicurist</option>
-          <option value="makeup">Makeup Artistry</option>
-          <option value="hair-styling">Hair Styling</option>
-          <option value="other">Other</option>
-        </select>
+        <!-- Full-course (bundle) mode: module picker -->
+        <template v-if="mode === 'bundle' && bundle">
+          <label class="form-label">{{ bundle.name }} <span class="required">*</span></label>
+          <p class="text-sm text-gray-600 dark:text-gray-300 mb-3">
+            <template v-if="bundle.moduleMode === 'all'">
+              This course includes all six short courses.
+            </template>
+            <template v-else>
+              Choose {{ bundle.moduleCount }} short courses as your modules.
+              <span class="font-medium">({{ selectedModules.length }} of {{ bundle.moduleCount }} selected)</span>
+            </template>
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label
+              v-for="sc in shortCourses"
+              :key="sc.slug"
+              class="flex items-center gap-2 p-2 rounded border border-gray-200 dark:border-gray-600 cursor-pointer"
+              :class="{ 'opacity-60 cursor-not-allowed': isModuleDisabled }"
+            >
+              <input
+                type="checkbox"
+                :value="sc.slug"
+                v-model="selectedModules"
+                :disabled="isSubmitting || isModuleDisabled"
+                @change="validateCourse"
+              />
+              <span>{{ sc.icon }} {{ sc.name }}</span>
+            </label>
+          </div>
+          <NuxtLink to="/courses" class="inline-block mt-3 text-sm text-primary-green dark:text-accent-gold hover:underline">
+            Change course
+          </NuxtLink>
+        </template>
+
+        <!-- Short-course mode: single select -->
+        <template v-else>
+          <label for="courseSelection" class="form-label">Course Selection <span class="required">*</span></label>
+          <div
+            v-if="courseLocked"
+            class="form-input flex items-center justify-between bg-gray-50 dark:bg-gray-700"
+          >
+            <span>{{ selectedShortName }}</span>
+            <button type="button" class="text-sm text-primary-green dark:text-accent-gold hover:underline" @click="courseLocked = false">
+              Change
+            </button>
+          </div>
+          <select
+            v-else
+            id="courseSelection"
+            v-model="shortSlug"
+            @change="validateCourse"
+            class="form-input"
+            :class="{ 'input-error': fieldErrors.courseSelection, 'input-success': fieldTouched.courseSelection && !fieldErrors.courseSelection }"
+            :disabled="isSubmitting"
+          >
+            <option value="" disabled>Select a course</option>
+            <option v-for="sc in shortCourses" :key="sc.slug" :value="sc.slug">{{ sc.name }}</option>
+          </select>
+        </template>
         <p v-if="fieldErrors.courseSelection" class="field-error">{{ fieldErrors.courseSelection }}</p>
       </div>
 
@@ -188,6 +227,14 @@
 <script setup lang="ts">
 import type { SubmitApplicationRequest } from '~/types/form-types';
 import FileUpload from '~/components/forms/FileUpload.vue';
+import {
+  shortCourses,
+  getShortCourseBySlug,
+  getFullCourseBySlug,
+  isValidModuleSelection,
+  composeCourseSelection,
+  type FullCourse
+} from '~/data/courses';
 
 interface FormData extends SubmitApplicationRequest {
   dateOfBirth: string;
@@ -215,6 +262,25 @@ const form = reactive<FormData>({
   courseSelection: '',
   supportingDocuments: []
 });
+
+// Course pre-selection driven by URL query (?course=<slug> or ?bundle=<slug>)
+const route = useRoute();
+const preCourse = getShortCourseBySlug(String(route.query.course ?? ''));
+const preBundle = getFullCourseBySlug(String(route.query.bundle ?? ''));
+const mode = ref<'short' | 'bundle'>(preBundle ? 'bundle' : 'short');
+const bundle = ref<FullCourse | null>(preBundle ?? null);
+const shortSlug = ref<string>(preCourse?.slug ?? '');
+const courseLocked = ref<boolean>(!!preCourse);
+const selectedModules = ref<string[]>(
+  preBundle && preBundle.moduleMode === 'all' ? shortCourses.map((c) => c.slug) : []
+);
+const selectedShortName = computed(() => getShortCourseBySlug(shortSlug.value)?.name ?? '');
+const isModuleDisabled = computed(() => mode.value === 'bundle' && bundle.value?.moduleMode === 'all');
+const courseValid = computed(() =>
+  mode.value === 'bundle' && bundle.value
+    ? isValidModuleSelection(bundle.value, selectedModules.value)
+    : shortSlug.value !== ''
+);
 
 const errors = ref<string[]>([]);
 const successMessage = ref<string>('');
@@ -360,8 +426,13 @@ const validateDateOfBirth = (): boolean => {
   
   calculateAge();
   
-  if (ageYears.value < 16) {
-    fieldErrors.value.dateOfBirth = `You must be at least 16 years old to apply (you are ${ageYears.value})`;
+  if (ageYears.value < 18) {
+    fieldErrors.value.dateOfBirth = `You must be at least 18 years old to apply (you are ${ageYears.value})`;
+    return false;
+  }
+
+  if (ageYears.value > 100) {
+    fieldErrors.value.dateOfBirth = 'Please check your date of birth';
     return false;
   }
   
@@ -388,14 +459,22 @@ const validateAddress = (): boolean => {
   return true;
 };
 
-const validateCourseSelection = (): boolean => {
+const validateCourse = (): boolean => {
   fieldTouched.value.courseSelection = true;
-  
-  if (!form.courseSelection) {
+
+  if (mode.value === 'bundle' && bundle.value) {
+    if (!isValidModuleSelection(bundle.value, selectedModules.value)) {
+      fieldErrors.value.courseSelection =
+        bundle.value.moduleMode === 'all'
+          ? 'All modules are required for this course'
+          : `Please select exactly ${bundle.value.moduleCount} modules`;
+      return false;
+    }
+  } else if (!shortSlug.value) {
     fieldErrors.value.courseSelection = 'Please select a course';
     return false;
   }
-  
+
   fieldErrors.value.courseSelection = '';
   return true;
 };
@@ -419,8 +498,9 @@ const isFormValid = computed(() => {
     form.lastName.trim().length >= 2 &&
     patterns.email.test(form.email.trim()) &&
     form.dateOfBirth !== '' &&
-    ageYears.value >= 16 &&
-    form.courseSelection !== '' &&
+    ageYears.value >= 18 &&
+    ageYears.value <= 100 &&
+    courseValid.value &&
     !fieldErrors.value.firstName &&
     !fieldErrors.value.lastName &&
     !fieldErrors.value.email &&
@@ -480,7 +560,7 @@ const submitApplication = async () => {
     validatePhone(),
     validateDateOfBirth(),
     validateAddress(),
-    validateCourseSelection()
+    validateCourse()
   ];
   
   if (!validations.every(v => v)) {
@@ -492,6 +572,17 @@ const submitApplication = async () => {
     return;
   }
   
+  // Compose the human-readable course selection string sent to the backend.
+  if (mode.value === 'bundle' && bundle.value) {
+    const modules = selectedModules.value
+      .map((s) => getShortCourseBySlug(s))
+      .filter((c): c is NonNullable<typeof c> => !!c);
+    form.courseSelection = composeCourseSelection({ kind: 'full', course: bundle.value, modules });
+  } else {
+    const sc = getShortCourseBySlug(shortSlug.value);
+    form.courseSelection = sc ? composeCourseSelection({ kind: 'short', course: sc }) : '';
+  }
+
   isSubmitting.value = true;
 
   try {
@@ -527,6 +618,10 @@ const submitApplication = async () => {
         courseSelection: '',
         supportingDocuments: []
       });
+      shortSlug.value = '';
+      courseLocked.value = false;
+      selectedModules.value =
+        bundle.value && bundle.value.moduleMode === 'all' ? shortCourses.map((c) => c.slug) : [];
 
       if (fileUploadRef.value) {
         fileUploadRef.value.clearFiles();
