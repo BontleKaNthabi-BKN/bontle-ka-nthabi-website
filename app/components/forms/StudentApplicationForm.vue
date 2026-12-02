@@ -430,6 +430,11 @@ const validateDateOfBirth = (): boolean => {
     fieldErrors.value.dateOfBirth = `You must be at least 18 years old to apply (you are ${ageYears.value})`;
     return false;
   }
+
+  if (ageYears.value > 100) {
+    fieldErrors.value.dateOfBirth = 'Please check your date of birth';
+    return false;
+  }
   
   const today = new Date();
   const birthDate = new Date(form.dateOfBirth);
@@ -494,6 +499,7 @@ const isFormValid = computed(() => {
     patterns.email.test(form.email.trim()) &&
     form.dateOfBirth !== '' &&
     ageYears.value >= 18 &&
+    ageYears.value <= 100 &&
     courseValid.value &&
     !fieldErrors.value.firstName &&
     !fieldErrors.value.lastName &&
