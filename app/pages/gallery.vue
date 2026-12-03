@@ -47,6 +47,19 @@
               Celebrating another cohort of qualified beauty professionals — now working, earning
               and building their own names.
             </p>
+
+            <figure class="mt-8 max-w-xs">
+              <div class="image-frame aspect-[4/5] ring-1 ring-white/15">
+                <img
+                  src="/images/gallery/student-achievements/student-achievements-01.jpg"
+                  alt="BKN Beauty Academy 2025 graduation"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="mt-3 text-[10px] uppercase tracking-wide text-bone/45">
+                2025 graduation · BKN Beauty Academy
+              </figcaption>
+            </figure>
           </div>
 
           <div class="grid gap-4 sm:grid-cols-2">

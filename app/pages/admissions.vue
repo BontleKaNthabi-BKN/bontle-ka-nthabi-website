@@ -119,7 +119,7 @@ const timeline = [
 ];
 
 const support = [
-  { title: 'Registration', body: 'A R500 registration fee secures your place. Course fees are confirmed on application.' },
+  { title: 'Registration', body: 'A R500 registration fee secures your place on short courses and the 3- and 6-month programmes. Registration is included in the full course.' },
   { title: 'Payment plans', body: 'Flexible options are available to make your training affordable. Talk to us about a plan.' },
   { title: 'Uniform', body: 'A uniform is required for studio work and is included in full-course fees.' }
 ];

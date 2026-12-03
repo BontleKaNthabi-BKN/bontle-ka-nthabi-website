@@ -126,7 +126,13 @@
               </div>
               <div class="flex items-start justify-between gap-4">
                 <dt class="text-muted dark:text-sand/70">Registration</dt>
-                <dd class="text-ink dark:text-bone">{{ isShort ? `R${shortCourse.registrationFee}` : 'Included' }}</dd>
+                <dd class="text-ink dark:text-bone">
+                  {{ isShort
+                    ? `R${shortCourse.registrationFee}`
+                    : fullCourse.registrationFee === 0
+                      ? 'Included'
+                      : `R${fullCourse.registrationFee}` }}
+                </dd>
               </div>
               <div class="flex items-start justify-between gap-4">
                 <dt class="text-muted dark:text-sand/70">Duration</dt>

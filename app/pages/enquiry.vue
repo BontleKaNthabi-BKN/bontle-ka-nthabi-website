@@ -96,7 +96,7 @@ const faqs = [
   },
   {
     q: 'Are there payment options?',
-    a: 'Yes. Registration is R500 and flexible payment plans are available. Contact us and we will talk through the options.'
+    a: 'Yes. Registration is R500 for short courses and the 3- and 6-month programmes; it is included in the full course. Flexible payment plans are available — contact us and we will talk through the options.'
   },
   {
     q: 'What are the admission requirements?',

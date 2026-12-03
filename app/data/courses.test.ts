@@ -59,3 +59,45 @@ test('composeCourseSelection formats a full course with chosen modules', () => {
     '6-Month Course (6 months, 4 modules): Makeup, Nail Technology, Facial, Waxing'
   );
 });
+
+test('2027 short-course prices and registration fee match the academy brief', () => {
+  assert.deepEqual(
+    Object.fromEntries(shortCourses.map((c) => [c.slug, c.price])),
+    {
+      makeup: 4000,
+      'nail-technology': 5000,
+      eyelashes: 2500,
+      waxing: 2500,
+      facial: 2500,
+      massage: 2500
+    }
+  );
+  assert.ok(shortCourses.every((c) => c.registrationFee === 500));
+});
+
+test('2027 full-programme prices, durations and modules match the academy brief', () => {
+  const threeMonth = getFullCourseBySlug('3-month')!;
+  const sixMonth = getFullCourseBySlug('6-month')!;
+  const full = getFullCourseBySlug('full-course')!;
+
+  assert.deepEqual(
+    [threeMonth.price, threeMonth.durationMonths, threeMonth.moduleCount],
+    [12000, 3, 3]
+  );
+  assert.deepEqual(
+    [sixMonth.price, sixMonth.durationMonths, sixMonth.moduleCount],
+    [15000, 6, 4]
+  );
+  assert.deepEqual(
+    [full.price, full.durationMonths, full.moduleCount],
+    [24000, 11, 6]
+  );
+});
+
+test('full course includes starter kit, uniform and free registration', () => {
+  const full = getFullCourseBySlug('full-course')!;
+  assert.equal(full.registrationFee, 0);
+  for (const item of ['Starter kit', 'Uniform', 'Free registration']) {
+    assert.ok(full.includes.includes(item));
+  }
+});

@@ -44,8 +44,8 @@ export const galleryCategories: GalleryCategory[] = [
   },
   {
     slug: 'student-achievements',
-    title: 'Student Achievements',
-    description: 'Celebrating the milestones and successes of our graduates.',
+    title: '2025 Graduation & Achievements',
+    description: 'Our 2025 graduates and the milestones they reached at the academy.',
     images: images('student-achievements', 1)
   },
   {

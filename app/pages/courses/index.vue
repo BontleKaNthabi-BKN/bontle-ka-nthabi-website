@@ -16,7 +16,7 @@
             combine them into a full programme and qualify across the studio.
           </p>
           <div class="mt-7 flex flex-wrap gap-x-8 gap-y-3 text-[10px] uppercase tracking-wide text-taupe dark:text-sand/50">
-            <span>Registration R500</span>
+            <span>Registration from R500</span>
             <span>Uniform required</span>
             <span>Certificates on completion</span>
           </div>
@@ -125,10 +125,64 @@
       </div>
     </section>
 
+    <!-- Specialized workshops -->
+    <section class="section">
+      <div class="wrap grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+        <div class="relative">
+          <div class="image-frame aspect-[4/3]">
+            <img
+              src="/images/gallery/workshop-sessions/workshop-sessions-01.jpg"
+              alt="Specialized workshop session at BKN Beauty Academy"
+              loading="lazy"
+            />
+          </div>
+          <p class="mt-4 text-[10px] uppercase tracking-wide text-taupe dark:text-sand/45">
+            Workshop sessions · BKN studio
+          </p>
+        </div>
+
+        <div>
+          <p class="eyebrow">03 · Specialized workshops</p>
+          <h2 class="display-2 mt-5 text-ink dark:text-bone">
+            Sharpen a<br />
+            <span class="italic text-champagne">specialist skill.</span>
+          </h2>
+          <p class="body-copy mt-6">
+            Beyond the six core disciplines, the academy runs specialized workshops for students and
+            working professionals who want to add a technique, refresh a skill or train in a seasonal
+            trend.
+          </p>
+          <ul class="mt-6 grid gap-3 text-sm text-muted dark:text-sand/70 sm:grid-cols-2">
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 text-champagne" aria-hidden="true">✓</span>
+              Advanced and trend-led techniques
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 text-champagne" aria-hidden="true">✓</span>
+              Small-group, hands-on sessions
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 text-champagne" aria-hidden="true">✓</span>
+              Open to students and professionals
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 text-champagne" aria-hidden="true">✓</span>
+              Dates announced through the academy
+            </li>
+          </ul>
+          <p class="mt-6 text-sm leading-relaxed text-muted dark:text-sand/70">
+            For the current workshop calendar and fees, call
+            <a href="tel:+27638429997" class="link-line">+27 63 842 9997</a> or email
+            <a href="mailto:nthabi@bknbeautyacademy.co.za" class="link-line break-all">nthabi@bknbeautyacademy.co.za</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- Accreditation -->
     <section class="section">
       <div class="wrap-narrow text-center">
-        <p class="eyebrow justify-center">Accredited programmes</p>
+        <p class="eyebrow justify-center">04 · Accreditation</p>
         <h2 class="display-2 mt-6 text-ink dark:text-bone">
           Quality training,<br />
           <span class="italic text-champagne">recognised standards.</span>
@@ -165,15 +219,15 @@ const badges = [
 setCustomSeoMeta({
   title: 'Beauty Courses in Rustenburg | Short & Full Courses | BKN Beauty Academy',
   description:
-    'Short courses in Makeup, Nail Technology, Eyelashes, Waxing, Facials and Massage, plus 3-month, 6-month and full programmes. Build the course you want and apply today.',
+    'Short courses in Makeup, Nail Technology, Eyelashes, Waxing, Facials and Massage, plus 3-month, 6-month and full programmes and specialized workshops. Build the course you want and apply today.',
   keywords:
-    'beauty courses south africa, makeup course, nail technology course, eyelash course, waxing course, facial course, massage course, full beauty course, short beauty courses, rustenburg beauty school',
+    'beauty courses south africa, makeup course, nail technology course, eyelash course, waxing course, facial course, massage course, full beauty course, short beauty courses, specialized workshops, beauty workshops, rustenburg beauty school',
   ogTitle: 'Beauty Courses in Rustenburg | BKN Beauty Academy',
   ogDescription:
-    'Short courses and full programmes in makeup, nails, eyelashes, waxing, facials and massage.',
+    'Short courses and full programmes in makeup, nails, eyelashes, waxing, facials and massage, plus specialized workshops.',
   ogImage: '/images/gallery/makeup-artistry/makeup-artistry-01.jpg',
   twitterTitle: 'Beauty Courses in Rustenburg | BKN Beauty Academy',
-  twitterDescription: 'Short courses and full programmes in makeup, nails, eyelashes, waxing, facials and massage.',
+  twitterDescription: 'Short courses, full programmes and specialized workshops in makeup, nails, eyelashes, waxing, facials and massage.',
   twitterImage: '/images/gallery/nail-technology/nail-technology-01.jpg'
 });
 </script>

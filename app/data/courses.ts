@@ -23,6 +23,8 @@ export interface FullCourse {
   name: string;
   /** Course fee in South African Rand. */
   price: number;
+  /** Registration fee in Rand. Zero means registration is included. */
+  registrationFee: number;
   durationMonths: number;
   /** Number of short-course modules the course covers. */
   moduleCount: number;
@@ -105,11 +107,12 @@ export const fullCourses: FullCourse[] = [
     slug: '3-month',
     name: '3-Month Course',
     price: 12000,
+    registrationFee: 500,
     durationMonths: 3,
     moduleCount: 3,
     moduleMode: 'choose',
     blurb: 'A focused programme: choose any three short courses as your modules.',
-    includes: ['3 short-course modules of your choice', 'Uniform', 'Registration'],
+    includes: ['3 short-course modules of your choice'],
     image: '/images/gallery/student-work-showcase/student-work-showcase-04.jpg'
   },
   {
@@ -117,11 +120,12 @@ export const fullCourses: FullCourse[] = [
     slug: '6-month',
     name: '6-Month Course',
     price: 15000,
+    registrationFee: 500,
     durationMonths: 6,
     moduleCount: 4,
     moduleMode: 'choose',
     blurb: 'A broader programme: choose any four short courses as your modules.',
-    includes: ['4 short-course modules of your choice', 'Uniform', 'Registration'],
+    includes: ['4 short-course modules of your choice'],
     image: '/images/gallery/makeup-artistry/makeup-artistry-02.jpg'
   },
   {
@@ -129,6 +133,7 @@ export const fullCourses: FullCourse[] = [
     slug: 'full-course',
     name: 'Full Course',
     price: 24000,
+    registrationFee: 0,
     durationMonths: 11,
     moduleCount: 6,
     moduleMode: 'all',

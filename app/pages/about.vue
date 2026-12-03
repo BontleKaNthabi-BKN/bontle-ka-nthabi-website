@@ -69,8 +69,9 @@
           <p class="body-copy mt-4">
             She started Bontle Ka Nthabi with one vision: to give young women and men in Rustenburg
             and beyond a skill, a certificate and a future. From humble beginnings she built the
-            academy step by step — training students in beauty, nails, make-up and professionalism,
-            and teaching discipline, entrepreneurship and self-love.
+            academy step by step — training students in beauty, nails, make-up, hair and
+            professionalism, and teaching discipline, entrepreneurship and self-love. Many students
+            arrived with nothing but hope and left with a skill, a business and belief in themselves.
           </p>
           <p class="body-copy mt-4">
             Today the academy stands as a beacon of empowerment in Rustenburg — accredited, respected
@@ -131,6 +132,24 @@
             </figcaption>
           </figure>
         </div>
+
+        <div class="card mt-12 grid gap-6 p-6 sm:p-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+          <div>
+            <p class="eyebrow">Faculty qualifications</p>
+            <h3 class="mt-3 font-display text-2xl text-ink dark:text-bone">Trained to teach.</h3>
+          </div>
+          <div>
+            <p class="text-sm leading-relaxed text-muted dark:text-sand/70">
+              Our faculty are practising beauty professionals and academy trainers. Individual
+              qualification certificates are available from the academy on request.
+            </p>
+            <p class="mt-3 text-sm leading-relaxed text-muted dark:text-sand/70">
+              To reach any member of staff, call
+              <a href="tel:+27638429997" class="link-line">+27 63 842 9997</a> or email
+              <a href="mailto:nthabi@bknbeautyacademy.co.za" class="link-line break-all">nthabi@bknbeautyacademy.co.za</a>.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -140,6 +159,9 @@
         <p class="font-display text-3xl leading-snug text-ink dark:text-bone sm:text-4xl">
           "Beauty is more than make-up.<br />
           <span class="italic text-champagne">It is a future you can hold.</span>"
+        </p>
+        <p class="mt-8 text-[10px] uppercase tracking-luxe text-taupe dark:text-sand/45">
+          This is not the end. This is only the beginning.
         </p>
       </div>
     </section>
@@ -198,9 +220,9 @@ const faculty = [
 setCustomSeoMeta({
   title: 'About BKN Beauty Academy | Accredited Beauty School in Rustenburg',
   description:
-    'Learn about BKN Beauty Academy, a leading beauty school in Rustenburg, South Africa. Discover our founder, mission, values and commitment to quality education.',
+    'Learn about BKN Beauty Academy, a leading beauty school in Rustenburg, South Africa. Discover our founder, mission, values, staff qualifications and commitment to quality education.',
   keywords:
-    'about beauty academy, beauty school south africa, accredited beauty courses, beauty education, beauty training, rustenburg',
+    'about beauty academy, beauty school south africa, accredited beauty courses, beauty education, beauty training, beauty staff, staff qualifications, rustenburg',
   ogTitle: 'About BKN Beauty Academy | Accredited Beauty School in Rustenburg',
   ogDescription: 'Our founder, mission and commitment to quality beauty education in Rustenburg.',
   ogImage: '/images/team/nthabiseng-seerane-ceo.jpg',

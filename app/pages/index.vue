@@ -179,8 +179,8 @@
           </h2>
           <p class="body-copy mt-7">
             Nthabiseng Seerane built this academy step by step — training students in beauty, nails,
-            make-up and professionalism while teaching the discipline and self-belief that turn a
-            skill into a livelihood.
+            make-up, hair and professionalism while teaching the discipline and self-belief that turn
+            a skill into a livelihood.
           </p>
           <p class="body-copy mt-4">
             Today she stands as a recognised business leader and mentor, proof that a girl from our
@@ -267,6 +267,12 @@
             </p>
           </NuxtLink>
         </div>
+
+        <p class="mt-12 text-center text-sm leading-relaxed text-muted dark:text-sand/70">
+          Beyond the six disciplines, we run
+          <NuxtLink to="/courses" class="link-line">specialized workshops</NuxtLink>
+          for students and working professionals.
+        </p>
       </div>
     </section>
 
@@ -308,6 +314,13 @@
             </figcaption>
           </figure>
         </div>
+
+        <p class="mx-auto mt-12 max-w-2xl text-center text-sm leading-relaxed text-muted dark:text-sand/70">
+          To reach any member of our faculty, call
+          <a href="tel:+27638429997" class="link-line">+27 63 842 9997</a> or email
+          <a href="mailto:nthabi@bknbeautyacademy.co.za" class="link-line break-all">nthabi@bknbeautyacademy.co.za</a>.
+          Individual qualification details are available on request.
+        </p>
       </div>
     </section>
 
@@ -413,7 +426,8 @@ const marqueeItems = [
   'Eyelashes',
   'Waxing',
   'Facials',
-  'Massage'
+  'Massage',
+  'Specialized Workshops'
 ];
 
 const credentials = [
@@ -433,15 +447,15 @@ const previewImages = [
 setCustomSeoMeta({
   title: 'BKN Beauty Academy | Accredited Beauty Courses in Rustenburg, South Africa',
   description:
-    'Join BKN Beauty Academy in Rustenburg for accredited beauty courses — makeup, nails, eyelashes, waxing, facials and massage. Short courses and full programmes. Enquire today.',
+    'Join BKN Beauty Academy in Rustenburg for accredited beauty courses — makeup, nails, eyelashes, waxing, facials, massage and specialized workshops. Short courses and full programmes. Enquire today.',
   keywords:
-    'beauty academy, beauty courses, beauty school, rustenburg, south africa, accredited courses, makeup course, nail technology, eyelash course, waxing, facial, massage, beauty training',
+    'beauty academy, beauty courses, beauty school, rustenburg, south africa, accredited courses, makeup course, nail technology, eyelash course, waxing, facial, massage, specialized workshops, beauty training',
   ogTitle: 'BKN Beauty Academy | Accredited Beauty Courses in Rustenburg',
   ogDescription:
-    'Short and full beauty courses in makeup, nails, eyelashes, waxing, facials and massage. Crafting careers in beauty.',
+    'Short and full beauty courses in makeup, nails, eyelashes, waxing, facials and massage, plus specialized workshops. Crafting careers in beauty.',
   ogImage: '/images/team/nthabiseng-seerane-ceo.jpg',
   twitterTitle: 'BKN Beauty Academy | Accredited Beauty Courses in Rustenburg',
-  twitterDescription: 'Short and full beauty courses in makeup, nails, eyelashes, waxing, facials and massage.',
+  twitterDescription: 'Short and full beauty courses in makeup, nails, eyelashes, waxing, facials and massage, plus specialized workshops.',
   twitterImage: '/images/gallery/makeup-artistry/makeup-artistry-01.jpg'
 });
 </script>
