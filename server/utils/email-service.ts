@@ -1,9 +1,14 @@
-// Email service for the beauty academy website
+// Email service for the beauty academy website.
+//
+// Templating, applicant confirmation emails and file attachments live here; the
+// actual transport (provider selection, Resend-first/Gmail-SMTP fallback, REST
+// providers, anti-spam and development simulation) is delegated to ./email — the
+// same sending layer used by the sibling Zero11 site.
 
-import nodemailer from 'nodemailer';
 import { promises as fsPromises } from 'fs';
 import { resolve } from 'path';
-import type { EmailConfig, FormSubmissionResult } from '../../app/types/api-types';
+import type { FormSubmissionResult } from '../../app/types/api-types';
+import { sendEmail, type EmailAttachment } from './email';
 import { logger } from './logger';
 
 interface EmailTemplate {
@@ -12,96 +17,85 @@ interface EmailTemplate {
   text: string;
 }
 
-/**
- * Creates a nodemailer transporter using the provided configuration
- * @param config Email configuration
- * @returns Nodemailer transporter
- */
-function createTransporter(config: EmailConfig) {
-  if (!nodemailer || typeof nodemailer.createTransport !== 'function') {
-    throw new Error('Nodemailer is not properly initialized');
+/** A form-notification attachment as the API routes supply it. */
+export interface FormAttachment {
+  buffer: Buffer;
+  name: string;
+}
+
+/** Guess a MIME type from a filename so REST providers label attachments correctly. */
+function mimeTypeFor(name: string): string {
+  const ext = name.split('.').pop()?.toLowerCase() || '';
+  switch (ext) {
+    case 'pdf': return 'application/pdf';
+    case 'jpg':
+    case 'jpeg': return 'image/jpeg';
+    case 'png': return 'image/png';
+    case 'doc': return 'application/msword';
+    case 'docx': return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+    default: return 'application/octet-stream';
   }
-  
-  return nodemailer.createTransport({
-    host: config.host,
-    port: config.port,
-    secure: config.secure, // true for 465, false for other ports
-    auth: config.auth
-  });
+}
+
+function toEmailAttachments(attachments?: FormAttachment[]): EmailAttachment[] | undefined {
+  if (!attachments || attachments.length === 0) return undefined;
+  return attachments.map(a => ({ buffer: a.buffer, name: a.name, type: mimeTypeFor(a.name) }));
 }
 
 /**
- * Sends a form submission notification via email
- * @param config Email configuration
- * @param recipientEmail Email address of the recipient
+ * Compose the "From" header. DEFAULT_EMAIL_FROM (Zero11-style) wins; otherwise the
+ * project's EMAIL_FROM_EMAIL/EMAIL_FROM_NAME pair is used. A value that already
+ * contains "<...>" is passed through unchanged.
+ */
+function resolveFrom(): string | undefined {
+  const configured = process.env.DEFAULT_EMAIL_FROM || process.env.EMAIL_FROM_EMAIL;
+  if (!configured) return undefined;
+  if (configured.includes('<')) return configured;
+  const name = process.env.EMAIL_FROM_NAME || 'BKN Beauty Academy';
+  return `${name} <${configured}>`;
+}
+
+/**
+ * Sends a form submission notification via email.
+ * @param recipientEmail Admin address the notification goes to
  * @param formData Form data to include in the email
  * @param formType Type of form ('application', 'contact', or 'enquiry')
- * @param attachments Optional array of file attachments
- * @returns Promise<FormSubmissionResult> indicating success or failure
+ * @param attachments Optional file attachments (student application documents)
+ * @param spamIdentifier Optional per-sender key for rate limiting (client IP)
  */
 export async function sendFormNotification(
-  config: EmailConfig,
   recipientEmail: string,
   formData: any,
   formType: 'application' | 'contact' | 'enquiry',
-  attachments?: { buffer: Buffer; name: string }[]
+  attachments?: FormAttachment[],
+  spamIdentifier?: string
 ): Promise<FormSubmissionResult> {
   try {
-    let transporter;
-    try {
-      transporter = createTransporter(config);
-    } catch (error: any) {
-      logger.error(`Failed to create email transporter for ${recipientEmail}`, {
-        error: error.message,
-        formType
-      });
-
-      return {
-        success: false,
-        submissionId: '', // Will be set by caller
-        emailSent: false,
-        driveStored: false,
-        errors: [`Email transporter creation failed: ${error.message}`]
-      };
-    }
-
-    // Create email template based on form type
     const template = await createEmailTemplate(formData, formType);
 
-    // Build email attachments array
-    const emailAttachments: any[] = [];
-    if (attachments && attachments.length > 0) {
-      for (const attachment of attachments) {
-        emailAttachments.push({
-          filename: attachment.name,
-          content: attachment.buffer
-        });
-      }
-    }
-
-    // Send mail with defined transport object
-    const info = await transporter.sendMail({
-      from: `"Beauty Academy" <${config.auth.user}>`, // sender address
-      to: recipientEmail, // list of receivers
+    const result = await sendEmail({
+      to: recipientEmail,
       subject: template.subject,
-      text: template.text,
       html: template.html,
-      attachments: emailAttachments.length > 0 ? emailAttachments : undefined
+      text: template.text,
+      from: resolveFrom(),
+      attachments: toEmailAttachments(attachments),
+      spamIdentifier,
     });
 
+    if (!result.success) {
+      logger.error(`Failed to send email to ${recipientEmail}`, { formType });
+      return { success: false, submissionId: '', emailSent: false, driveStored: false, errors: ['Email sending failed'] };
+    }
+
     logger.info(`Email sent successfully to ${recipientEmail}`, {
-      messageId: info.messageId,
+      messageId: result.messageId,
       formType,
       recipient: recipientEmail,
       attachmentsCount: attachments?.length || 0
     });
 
-    return {
-      success: true,
-      submissionId: '', // Will be set by caller
-      emailSent: true,
-      driveStored: false // This will be updated by caller
-    };
+    return { success: true, submissionId: '', emailSent: true, driveStored: false };
   } catch (error: any) {
     logger.error(`Failed to send email to ${recipientEmail}`, {
       error: error.message,
@@ -111,7 +105,7 @@ export async function sendFormNotification(
 
     return {
       success: false,
-      submissionId: '', // Will be set by caller
+      submissionId: '',
       emailSent: false,
       driveStored: false,
       errors: [`Email sending failed: ${error.message}`]
@@ -207,35 +201,22 @@ async function createEmailTemplate(formData: any, formType: 'application' | 'con
 }
 
 /**
- * Sends a confirmation email to the form submitter
- * @param config Email configuration
+ * Sends a confirmation email to the form submitter.
  * @param recipientEmail Email address of the form submitter
  * @param submissionId Unique ID of the submission
  * @param formType Type of form ('application' or 'enquiry')
  * @param fullName Optional full name of the recipient
+ * @param spamIdentifier Optional per-sender key for rate limiting (client IP)
  * @returns Promise<boolean> indicating success or failure
  */
 export async function sendConfirmationEmail(
-  config: EmailConfig,
   recipientEmail: string,
   submissionId: string,
   formType: 'application' | 'enquiry',
-  fullName?: string
+  fullName?: string,
+  spamIdentifier?: string
 ): Promise<boolean> {
   try {
-    let transporter;
-    try {
-      transporter = createTransporter(config);
-    } catch (error: any) {
-      logger.error(`Failed to create email transporter for confirmation email to ${recipientEmail}`, {
-        error: error.message,
-        submissionId,
-        formType
-      });
-
-      return false;
-    }
-
     // Load and fill the confirmation template
     const { html, text } = await loadTemplate('confirmation', {
       formType: formType === 'application' ? 'Application' : 'Enquiry',
@@ -246,16 +227,22 @@ export async function sendConfirmationEmail(
 
     const subject = `Your ${formType === 'application' ? 'Application' : 'Enquiry'} Has Been Received`;
 
-    const info = await transporter.sendMail({
-      from: `"Beauty Academy" <${config.auth.user}>`, // sender address
-      to: recipientEmail, // recipient
-      subject: subject,
-      text: text,
-      html: html
+    const result = await sendEmail({
+      to: recipientEmail,
+      subject,
+      html,
+      text,
+      from: resolveFrom(),
+      spamIdentifier,
     });
 
+    if (!result.success) {
+      logger.error(`Failed to send confirmation email to ${recipientEmail}`, { submissionId, formType });
+      return false;
+    }
+
     logger.info(`Confirmation email sent to ${recipientEmail}`, {
-      messageId: info.messageId,
+      messageId: result.messageId,
       submissionId,
       formType
     });

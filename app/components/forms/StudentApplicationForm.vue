@@ -2,6 +2,12 @@
   <div class="form-container">
     <h2>Student Application Form</h2>
     <form @submit.prevent="submitApplication" enctype="multipart/form-data" novalidate>
+      <!-- Honeypot: off-screen, hidden from real users. Bots that fill it in are dropped server-side. -->
+      <div style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+        <label for="application-website">Website</label>
+        <input id="application-website" v-model="form.website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
       <!-- First Name Field -->
       <div class="form-field">
         <label for="firstName" class="form-label">
@@ -192,6 +198,8 @@ import FileUpload from '~/components/forms/FileUpload.vue';
 interface FormData extends SubmitApplicationRequest {
   dateOfBirth: string;
   recaptchaToken?: string;
+  /** Honeypot — real users leave this blank. */
+  website: string;
 }
 
 interface FieldErrors {
@@ -213,7 +221,8 @@ const form = reactive<FormData>({
   dateOfBirth: '',
   address: '',
   courseSelection: '',
-  supportingDocuments: []
+  supportingDocuments: [],
+  website: ''
 });
 
 const errors = ref<string[]>([]);
@@ -506,6 +515,7 @@ const submitApplication = async () => {
     formDataToSend.append('address', form.address.trim());
     formDataToSend.append('courseSelection', form.courseSelection);
     formDataToSend.append('recaptchaToken', recaptchaToken);
+    formDataToSend.append('website', form.website);
 
     for (const file of selectedFiles.value) {
       formDataToSend.append('attachments', file, file.name);
@@ -525,7 +535,8 @@ const submitApplication = async () => {
         dateOfBirth: '',
         address: '',
         courseSelection: '',
-        supportingDocuments: []
+        supportingDocuments: [],
+        website: ''
       });
 
       if (fileUploadRef.value) {

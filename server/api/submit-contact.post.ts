@@ -14,6 +14,8 @@ interface ContactRequestBody {
   phone?: string;
   message: string;
   recaptchaToken?: string;
+  /** Honeypot — real visitors never fill this in. */
+  website?: string;
 }
 
 export default defineEventHandler(async (event) => {
@@ -51,7 +53,8 @@ export default defineEventHandler(async (event) => {
         email: formFields.email,
         subject: formFields.subject,
         phone: formFields.phone || undefined,
-        message: formFields.message
+        message: formFields.message,
+        website: formFields.website
       };
 
     } else {
@@ -60,8 +63,14 @@ export default defineEventHandler(async (event) => {
       formData = body;
     }
 
-    // Get client IP for any future duplicate checking
+    // Get client IP for duplicate checking and email rate limiting
     const clientIP = getRequestIP(event) || 'unknown';
+
+    // Honeypot: silently accept but drop obvious bots.
+    if (formData?.website) {
+      logger.info('Contact honeypot triggered; dropping submission', { ip: clientIP });
+      return { success: true, message: 'Contact message submitted successfully' } satisfies SubmitResponse;
+    }
 
     // Validate request body
     if (!formData) {
@@ -158,79 +167,49 @@ export default defineEventHandler(async (event) => {
     // Record the submission to prevent duplicates
     await recordSubmission(submissionId, formData.email, clientIP);
 
-    // Process the submission with email integration
+    // Resolve the admin recipient the notification goes to.
     const config = useRuntimeConfig();
+    const adminEmail = config.adminEmail || process.env.ADMIN_EMAIL || process.env.DEFAULT_EMAIL_TO || 'admin@bknbeautyacademy.co.za';
 
-    // Prepare email configuration
-    const emailConfig = {
-      host: config.smtpHost,
-      port: parseInt(config.smtpPort),
-      secure: config.smtpSecure === 'true',
-      auth: {
-        user: config.smtpUser,
-        pass: config.smtpPass
-      }
-    };
-
-    // Store form data in Google Drive (only if credentials are provided)
-    // Note: Google Drive storage is disabled for now
-    let driveResult = { success: false, driveStored: false };
-
-    // Send notification email with attachment if present
+    // Send notification email with attachment if present. The transport layer
+    // (./email) picks the provider, enforces anti-spam limits, and in development
+    // simulates a successful send when no provider is configured.
     let emailResult = { success: false, emailSent: false };
-    if (emailConfig.auth.user && emailConfig.auth.pass) {
-      try {
-        // Include file attachment and submission details in email
-        const attachments = fileBuffer ? [{ buffer: fileBuffer, name: fileName || 'attachment' }] : undefined;
-        
-        // Add submission ID and enquiry type to form data for email
-        const formDataWithEmail = {
-          ...formData,
-          submissionId,
-          enquiryType: formData.subject || 'General',
-          attachment: fileName || 'None'
-        };
+    try {
+      const attachments = fileBuffer ? [{ buffer: fileBuffer, name: fileName || 'attachment' }] : undefined;
 
-        emailResult = await sendFormNotification(
-          emailConfig,
-          config.adminEmail || 'admin@bknbeautyacademy.co.za',
-          formDataWithEmail,
-          'contact',
-          attachments
-        );
-      } catch (error: any) {
-        logger.error('Failed to send notification email', {
-          error: error.message,
-          submissionId,
-          email: formData.email
-        });
-        emailResult = { success: false, emailSent: false };
-      }
-    } else {
-      logger.warn('Email credentials not configured, skipping email notification', {
+      const formDataWithEmail = {
+        ...formData,
+        submissionId,
+        enquiryType: formData.subject || 'General',
+        attachment: fileName || 'None'
+      };
+
+      emailResult = await sendFormNotification(
+        adminEmail,
+        formDataWithEmail,
+        'contact',
+        attachments,
+        clientIP
+      );
+    } catch (error: any) {
+      logger.error('Failed to send notification email', {
+        error: error.message,
         submissionId,
         email: formData.email
       });
+      emailResult = { success: false, emailSent: false };
     }
 
-    // Send confirmation email to the user
-    let confirmationSent = false;
-    if (emailConfig.auth.user && emailConfig.auth.pass) {
-      try {
-        confirmationSent = await sendConfirmationEmail(
-          emailConfig,
-          formData.email,
-          submissionId,
-          'enquiry',
-          formData.fullName
-        );
-      } catch (error: any) {
-        logger.error('Failed to send confirmation email', {
-          error: error.message,
-          submissionId,
-          email: formData.email
-        });
-      }
+    // Send confirmation email to the user (best effort — never blocks success).
+    try {
+      await sendConfirmationEmail(formData.email, submissionId, 'enquiry', formData.fullName, clientIP);
+    } catch (error: any) {
+      logger.error('Failed to send confirmation email', {
+        error: error.message,
+        submissionId,
+        email: formData.email
+      });
     }
 
     // Determine overall success based on email results

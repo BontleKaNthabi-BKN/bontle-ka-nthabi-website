@@ -134,9 +134,12 @@ function isValidEmail(email: string): boolean {
  * @returns True if valid, false otherwise
  */
 function isValidPhone(phone: string): boolean {
-  // Simple validation for international format
-  const phoneRegex = /^\+?[1-9]\d{1,14}$/;
-  return phoneRegex.test(phone.replace(/[\s\-\(\)]/g, ''));
+  // Strip spaces, dashes and parentheses, then accept either an international
+  // number (+27…, or a leading non-zero digit) or a local number written with a
+  // leading zero as South African visitors naturally type it (e.g. 064 058 6323).
+  const cleaned = phone.replace(/[\s\-\(\)]/g, '');
+  const phoneRegex = /^(\+?[1-9]\d{6,14}|0\d{8,9})$/;
+  return phoneRegex.test(cleaned);
 }
 
 /**

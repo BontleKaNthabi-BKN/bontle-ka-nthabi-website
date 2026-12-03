@@ -11,6 +11,8 @@ import type { SubmitApplicationRequest, SubmitResponse } from '~/app/types/form-
 interface ApplicationWithFiles extends SubmitApplicationRequest {
   recaptchaToken?: string;
   dateOfBirth?: string;
+  /** Honeypot — real visitors never fill this in. */
+  website?: string;
 }
 
 export default defineEventHandler(async (event) => {
@@ -53,7 +55,8 @@ export default defineEventHandler(async (event) => {
         address: formFields.address || '',
         courseSelection: formFields.courseSelection,
         supportingDocuments: [],
-        recaptchaToken: formFields.recaptchaToken
+        recaptchaToken: formFields.recaptchaToken,
+        website: formFields.website
       };
 
     } else {
@@ -62,8 +65,14 @@ export default defineEventHandler(async (event) => {
       formData = body;
     }
 
-    // Get client IP for duplicate checking
+    // Get client IP for duplicate checking and email rate limiting
     const clientIP = getRequestIP(event) || 'unknown';
+
+    // Honeypot: silently accept but drop obvious bots.
+    if (formData?.website) {
+      logger.info('Application honeypot triggered; dropping submission', { ip: clientIP });
+      return { success: true, message: 'Application submitted successfully' } satisfies SubmitResponse;
+    }
 
     // Validate request body
     if (!formData) {
@@ -160,73 +169,48 @@ export default defineEventHandler(async (event) => {
     // Record the submission to prevent duplicates
     await recordSubmission(submissionId, formData.email, clientIP);
 
-    // Process the submission with email integration
+    // Resolve the admin recipient the notification goes to.
     const config = useRuntimeConfig();
+    const adminEmail = config.adminEmail || process.env.ADMIN_EMAIL || process.env.DEFAULT_EMAIL_TO || 'admin@bknbeautyacademy.co.za';
 
-    // Prepare email configuration
-    const emailConfig = {
-      host: config.smtpHost,
-      port: parseInt(config.smtpPort),
-      secure: config.smtpSecure === 'true',
-      auth: {
-        user: config.smtpUser,
-        pass: config.smtpPass
-      }
-    };
-
-    // Send notification email with attachments
+    // Send notification email with the applicant's uploaded documents attached.
+    // The transport layer (./email) picks the provider, enforces anti-spam limits,
+    // and in development simulates a successful send when none is configured.
     let emailResult = { success: false, emailSent: false };
-    if (emailConfig.auth.user && emailConfig.auth.pass) {
-      try {
-        // Include file information and submission ID in the form data for the email
-        const formDataWithFiles = {
-          ...formData,
-          submissionId,
-          attachments: files.map(f => f.name).join(', ') || 'None',
-          attachmentCount: files.length
-        };
+    try {
+      const formDataWithFiles = {
+        ...formData,
+        submissionId,
+        attachments: files.map(f => f.name).join(', ') || 'None',
+        attachmentCount: files.length
+      };
 
-        emailResult = await sendFormNotification(
-          emailConfig,
-          config.adminEmail || 'admin@bknbeautyacademy.co.za',
-          formDataWithFiles,
-          'application',
-          files // Pass actual file buffers for email attachment
-        );
-      } catch (error: any) {
-        logger.error('Failed to send notification email', {
-          error: error.message,
-          submissionId,
-          email: formData.email
-        });
-        emailResult = { success: false, emailSent: false };
-      }
-    } else {
-      logger.warn('Email credentials not configured, skipping email notification', {
+      emailResult = await sendFormNotification(
+        adminEmail,
+        formDataWithFiles,
+        'application',
+        files, // actual file buffers for email attachment
+        clientIP
+      );
+    } catch (error: any) {
+      logger.error('Failed to send notification email', {
+        error: error.message,
         submissionId,
         email: formData.email
       });
+      emailResult = { success: false, emailSent: false };
     }
 
-    // Send confirmation email to the user
-    let confirmationSent = false;
-    if (emailConfig.auth.user && emailConfig.auth.pass) {
-      try {
-        const fullName = `${formData.firstName} ${formData.lastName}`;
-        confirmationSent = await sendConfirmationEmail(
-          emailConfig,
-          formData.email,
-          submissionId,
-          'application',
-          fullName
-        );
-      } catch (error: any) {
-        logger.error('Failed to send confirmation email', {
-          error: error.message,
-          submissionId,
-          email: formData.email
-        });
-      }
+    // Send confirmation email to the applicant (best effort — never blocks success).
+    try {
+      const fullName = `${formData.firstName} ${formData.lastName}`;
+      await sendConfirmationEmail(formData.email, submissionId, 'application', fullName, clientIP);
+    } catch (error: any) {
+      logger.error('Failed to send confirmation email', {
+        error: error.message,
+        submissionId,
+        email: formData.email
+      });
     }
 
     // Determine overall success based on email results

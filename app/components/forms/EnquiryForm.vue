@@ -2,6 +2,12 @@
   <div class="form-container">
     <h2>General Enquiry Form</h2>
     <form @submit.prevent="submitEnquiry" novalidate>
+      <!-- Honeypot: off-screen, hidden from real users. Bots that fill it in are dropped server-side. -->
+      <div style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+        <label for="enquiry-website">Website</label>
+        <input id="enquiry-website" v-model="form.website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
       <!-- Full Name Field -->
       <div class="form-field">
         <label for="fullName" class="form-label">
@@ -135,6 +141,8 @@ import type { SubmitEnquiryRequest } from '~/types/form-types';
 interface FormData extends SubmitEnquiryRequest {
   enquiryType: string;
   recaptchaToken?: string;
+  /** Honeypot — real users leave this blank. */
+  website: string;
 }
 
 interface FieldErrors {
@@ -150,7 +158,8 @@ const form = reactive<FormData>({
   email: '',
   phone: '',
   enquiryType: '',
-  message: ''
+  message: '',
+  website: ''
 });
 
 const errors = ref<string[]>([]);
@@ -372,7 +381,8 @@ const submitEnquiry = async () => {
         phone: form.phone.trim(),
         enquiryType: form.enquiryType,
         message: form.message.trim(),
-        recaptchaToken
+        recaptchaToken,
+        website: form.website
       }
     });
 
@@ -382,7 +392,8 @@ const submitEnquiry = async () => {
         email: '',
         phone: '',
         enquiryType: '',
-        message: ''
+        message: '',
+        website: ''
       });
 
       fieldTouched.value = {
