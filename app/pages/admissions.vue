@@ -52,7 +52,7 @@
     </section>
 
     <!-- Intake timeline -->
-    <section class="border-y border-white/10 bg-[linear-gradient(120deg,#1A0E22_0%,#32173E_55%,#4A1B48_100%)] py-20 text-bone sm:py-24">
+    <section class="band-ink border-y border-white/10 py-20 sm:py-24">
       <div class="wrap">
         <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>

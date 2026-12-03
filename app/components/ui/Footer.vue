@@ -1,8 +1,9 @@
 <template>
   <footer
-    class="relative mt-6 overflow-hidden rounded-t-[2.5rem] border-t border-white/15 bg-[radial-gradient(90rem_50rem_at_15%_-10%,#4A1B48_0%,transparent_55%),radial-gradient(70rem_40rem_at_95%_10%,#3A1650_0%,transparent_50%),linear-gradient(180deg,#1C0E26_0%,#140A1D_100%)] text-bone sm:mt-10 sm:rounded-t-[3rem]"
+    class="relative mt-6 overflow-hidden rounded-t-[2.5rem] border-t border-white/15 bg-[radial-gradient(90rem_50rem_at_15%_-10%,#5A1450_0%,transparent_55%),radial-gradient(70rem_40rem_at_95%_10%,#3A1650_0%,transparent_50%),linear-gradient(180deg,#1D0C27_0%,#120715_100%)] text-bone sm:mt-10 sm:rounded-t-[3rem]"
   >
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,61,139,0.8),rgba(177,77,255,0.8),transparent)]" aria-hidden="true" />
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,45,126,0.9),rgba(123,43,255,0.9),rgba(255,122,69,0.9),transparent)]" aria-hidden="true" />
+    <div class="pointer-events-none absolute -top-40 left-1/4 h-80 w-80 rounded-full bg-rose/20 blur-3xl" aria-hidden="true" />
     <div class="wrap relative">
       <!-- Statement -->
       <div class="grid gap-10 border-b border-white/10 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:py-20">
@@ -52,7 +53,7 @@
           <ul class="mt-5 space-y-3 text-sm">
             <li v-for="link in exploreLinks" :key="link.to">
               <NuxtLink :to="link.to" class="group inline-flex items-center gap-2 text-bone/60 transition-colors duration-300 hover:text-bone">
-                <span class="h-px w-0 bg-[linear-gradient(90deg,#FF3D8B,#FFB86B)] transition-all duration-500 ease-luxe group-hover:w-4" aria-hidden="true" />
+                <span class="h-px w-0 bg-[linear-gradient(90deg,#FF2D7E,#FF7A45)] transition-all duration-500 ease-luxe group-hover:w-4" aria-hidden="true" />
                 {{ link.label }}
               </NuxtLink>
             </li>
@@ -67,7 +68,7 @@
                 :to="`/courses/${course.slug}`"
                 class="group inline-flex items-center gap-2 text-bone/60 transition-colors duration-300 hover:text-bone"
               >
-                <span class="h-px w-0 bg-[linear-gradient(90deg,#FF3D8B,#FFB86B)] transition-all duration-500 ease-luxe group-hover:w-4" aria-hidden="true" />
+                <span class="h-px w-0 bg-[linear-gradient(90deg,#FF2D7E,#FF7A45)] transition-all duration-500 ease-luxe group-hover:w-4" aria-hidden="true" />
                 {{ course.name }}
               </NuxtLink>
             </li>

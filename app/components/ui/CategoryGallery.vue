@@ -20,7 +20,7 @@
           v-for="(src, i) in images"
           :key="src"
           type="button"
-          class="group relative block aspect-square overflow-hidden rounded-2xl bg-sand focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne dark:bg-cocoa"
+          class="group relative block aspect-square overflow-hidden rounded-[1.25rem] bg-sand ring-1 ring-white/60 transition-all duration-500 hover:shadow-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne dark:bg-cocoa dark:ring-white/10"
           :aria-label="`View ${title} image ${i + 1} of ${images.length}`"
           @click="open(i)"
         >

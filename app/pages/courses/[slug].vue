@@ -8,7 +8,7 @@
         class="absolute inset-0 h-full w-full object-cover object-center"
         fetchpriority="high"
       />
-      <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(22,10,31,0.3)_0%,rgba(22,10,31,0.62)_55%,#160A1F_100%)]" aria-hidden="true" />
+      <div class="absolute inset-0 bg-[radial-gradient(60rem_40rem_at_85%_0%,rgba(123,43,255,0.35),transparent_60%),radial-gradient(50rem_36rem_at_10%_100%,rgba(255,45,126,0.28),transparent_62%),linear-gradient(180deg,rgba(20,8,25,0.28)_0%,rgba(20,8,25,0.66)_55%,#140819_100%)]" aria-hidden="true" />
       <div class="wrap relative flex min-h-[52vh] flex-col justify-end pb-12 pt-28 sm:pb-16">
         <NuxtLink to="/courses" class="mb-6 inline-flex items-center gap-2 text-[10px] uppercase tracking-luxe text-bone/70 transition-colors hover:text-gold">
           ← All courses
@@ -20,8 +20,8 @@
         </p>
         <div class="mt-4 flex flex-wrap items-end justify-between gap-6">
           <h1 class="display-1 max-w-2xl text-bone">{{ course.name }}</h1>
-          <div class="text-right">
-            <p class="text-[9px] uppercase tracking-luxe text-bone/55">Course fee</p>
+          <div class="rounded-2xl border border-white/20 bg-white/10 px-5 py-3 text-right shadow-gloss backdrop-blur-md">
+            <p class="text-[9px] uppercase tracking-luxe text-bone/60">Course fee</p>
             <p class="mt-1 font-display text-3xl text-gold sm:text-4xl">R{{ formatPrice(course.price) }}</p>
           </div>
         </div>

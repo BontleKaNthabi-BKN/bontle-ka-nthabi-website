@@ -29,7 +29,7 @@
             <NuxtLink to="/enquiry" class="btn-outline">Ask a question</NuxtLink>
           </div>
 
-          <dl class="mt-12 grid max-w-lg grid-cols-3 gap-4 rounded-3xl border border-white/60 bg-white/45 p-5 backdrop-blur-md dark:border-white/10 dark:bg-white/[0.05]">
+          <dl class="card mt-12 grid max-w-lg grid-cols-3 gap-4 p-5">
             <div>
               <dt class="text-[9px] uppercase tracking-luxe text-taupe dark:text-sand/45">Disciplines</dt>
               <dd class="mt-2 font-display text-2xl font-semibold text-ink dark:text-bone">06</dd>
@@ -52,7 +52,9 @@
             Directed by Nthabiseng J. Seerane
           </p>
 
-          <div class="arch image-frame relative z-10 aspect-[4/5] w-[78%] shadow-lift">
+          <div class="pointer-events-none absolute left-1/2 top-1/2 h-[95%] w-[95%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[conic-gradient(from_120deg_at_50%_50%,#FF2D7E,#7B2BFF,#FF7A45,#FF2D7E)] opacity-40 blur-3xl" aria-hidden="true" />
+
+          <div class="arch image-frame relative z-10 aspect-[4/5] w-[78%] ring-1 ring-white/60 dark:ring-white/10" style="box-shadow: 0 50px 110px -46px rgba(123, 43, 255, 0.55), 0 30px 70px -40px rgba(255, 45, 126, 0.5), inset 0 1px 0 rgba(255,255,255,0.6);">
             <img
               src="/images/team/nthabiseng-seerane-ceo.jpg"
               alt="Nthabiseng Seerane, Director and CEO of BKN Beauty Academy"
@@ -61,7 +63,7 @@
             />
           </div>
 
-          <div class="absolute -bottom-6 right-0 z-20 w-[46%] overflow-hidden rounded-3xl border-[6px] border-white/80 shadow-soft dark:border-espresso">
+          <div class="absolute -bottom-8 right-0 z-20 w-[46%] overflow-hidden rounded-[1.75rem] border-[5px] border-white/85 shadow-lift dark:border-[#2A1038]">
             <div class="image-frame aspect-[3/4]">
               <img
                 src="/images/gallery/makeup-artistry/makeup-artistry-03.jpg"
@@ -71,9 +73,13 @@
             </div>
           </div>
 
-          <div class="absolute -right-3 top-6 z-20 hidden rounded-2xl bg-[linear-gradient(135deg,#FF3D8B,#B14DFF)] px-4 py-3 text-white shadow-gloss sm:block">
-            <p class="font-display text-lg font-semibold leading-none">Est.</p>
+          <div class="absolute -right-2 top-8 z-20 hidden rounded-2xl bg-[linear-gradient(135deg,#FF2D7E,#7B2BFF)] px-4 py-3 text-white shadow-gloss ring-1 ring-white/40 sm:block">
+            <p class="font-display text-lg font-bold leading-none">Est.</p>
             <p class="mt-1 text-[9px] uppercase tracking-luxe text-white/80">Rustenburg</p>
+          </div>
+
+          <div class="absolute -left-4 bottom-10 z-20 hidden rounded-full border border-white/50 bg-white/85 px-4 py-2 text-[9px] font-semibold uppercase tracking-luxe text-ink shadow-soft backdrop-blur-md dark:border-white/15 dark:bg-white/10 dark:text-bone sm:block">
+            2027 intake open
           </div>
         </div>
       </div>
@@ -128,7 +134,7 @@
               class="object-top"
             />
           </div>
-          <div class="absolute -bottom-5 left-8 right-8 rounded-2xl bg-[linear-gradient(135deg,#1A0E22,#32173E_60%,#4A1B48)] px-6 py-4 text-bone shadow-lift sm:left-16 sm:right-16">
+          <div class="absolute -bottom-5 left-8 right-8 rounded-2xl bg-[linear-gradient(135deg,#1B0A25,#3A1247_60%,#5A1450)] px-6 py-4 text-bone shadow-lift ring-1 ring-white/10 sm:left-16 sm:right-16">
             <p class="font-display text-sm italic">"One More Time, Let's Work!"</p>
             <p class="mt-1 text-[9px] uppercase tracking-luxe opacity-70">Nthabiseng J. Seerane · CEO</p>
           </div>
@@ -220,11 +226,11 @@
             :to="`/courses/${course.slug}`"
             class="group block"
           >
-            <div class="image-frame aspect-square rounded-full">
+            <div class="image-frame aspect-square rounded-full ring-1 ring-white/70 dark:ring-white/10">
               <img :src="course.image" :alt="course.name" loading="lazy" />
-              <span class="absolute inset-0 bg-espresso/20 transition-opacity duration-500 group-hover:opacity-0" aria-hidden="true" />
+              <span class="absolute inset-0 bg-gradient-to-t from-espresso/45 via-espresso/5 to-transparent transition-opacity duration-500 group-hover:opacity-40" aria-hidden="true" />
             </div>
-            <h3 class="mt-4 text-center font-display text-lg text-ink dark:text-bone">{{ course.name }}</h3>
+            <h3 class="mt-4 text-center font-display text-lg text-ink transition-colors duration-300 group-hover:text-champagne dark:text-bone dark:group-hover:text-rose">{{ course.name }}</h3>
             <p class="mt-1 text-center text-[10px] uppercase tracking-wide text-taupe dark:text-sand/45">
               R{{ formatPrice(course.price) }}
             </p>
@@ -234,12 +240,13 @@
     </section>
 
     <!-- Credentials band -->
-    <section class="bg-[linear-gradient(120deg,#1A0E22_0%,#32173E_55%,#4A1B48_100%)] py-16 text-bone">
-      <div class="wrap grid gap-10 sm:grid-cols-3">
-        <div v-for="(item, i) in credentials" :key="item.title" class="sm:border-l sm:border-white/10 sm:pl-8 sm:first:border-l-0 sm:first:pl-0">
-          <p class="font-display text-xs italic text-gold">{{ String(i + 1).padStart(2, '0') }}</p>
-          <h3 class="mt-3 font-display text-2xl">{{ item.title }}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-bone/55">{{ item.body }}</p>
+    <section class="relative overflow-hidden bg-[radial-gradient(70rem_40rem_at_12%_-20%,#5A1450_0%,transparent_55%),radial-gradient(60rem_36rem_at_92%_10%,#3A1650_0%,transparent_52%),linear-gradient(155deg,#1B0A25_0%,#140819_100%)] py-20 text-bone">
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,45,126,0.9),rgba(123,43,255,0.9),rgba(255,122,69,0.9),transparent)]" aria-hidden="true" />
+      <div class="wrap grid gap-12 sm:grid-cols-3">
+        <div v-for="(item, i) in credentials" :key="item.title" class="sm:border-l sm:border-white/10 sm:pl-10 sm:first:border-l-0 sm:first:pl-0">
+          <p class="font-display text-sm italic text-gold">{{ String(i + 1).padStart(2, '0') }}</p>
+          <h3 class="mt-4 font-display text-3xl">{{ item.title }}</h3>
+          <p class="mt-3 max-w-xs text-sm leading-relaxed text-bone/60">{{ item.body }}</p>
         </div>
       </div>
     </section>
@@ -284,18 +291,18 @@
           <NuxtLink to="/gallery" class="link-arrow">Enter the gallery</NuxtLink>
         </div>
 
-        <div class="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <div class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
           <NuxtLink
             v-for="(src, i) in previewImages"
             :key="src"
             to="/gallery"
-            class="group relative overflow-hidden"
+            class="group relative overflow-hidden rounded-[1.75rem] ring-1 ring-white/50 transition-shadow duration-500 hover:shadow-lift dark:ring-white/10"
             :class="i === 0 ? 'col-span-2 row-span-2' : ''"
           >
             <div class="image-frame h-full w-full" :class="i === 0 ? 'aspect-square sm:aspect-auto sm:h-full' : 'aspect-square'">
               <img :src="src" alt="Student work at BKN Beauty Academy" loading="lazy" />
             </div>
-            <span class="absolute inset-0 rounded-[1.5rem] bg-espresso/0 transition-colors duration-500 group-hover:bg-espresso/15" aria-hidden="true" />
+            <span class="absolute inset-0 rounded-[1.75rem] bg-espresso/0 transition-colors duration-500 group-hover:bg-espresso/15" aria-hidden="true" />
           </NuxtLink>
         </div>
       </div>

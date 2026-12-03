@@ -34,7 +34,7 @@
     </section>
 
     <!-- Graduates -->
-    <section class="border-t border-white/10 bg-[linear-gradient(120deg,#1A0E22_0%,#32173E_55%,#4A1B48_100%)] py-20 text-bone sm:py-24">
+    <section class="band-ink border-t border-white/10 py-20 sm:py-24">
       <div class="wrap">
         <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>

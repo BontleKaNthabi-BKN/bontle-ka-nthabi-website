@@ -1,7 +1,8 @@
 /* ============================================================
-   BKN Beauty Academy — "Luminous" design system
-   Pearl canvas, plum ink and a glossy rose → violet → peach
-   light. Contemporary grotesque type with a serif accent.
+   BKN Beauty Academy — "Luminous 2.0" design system
+   Pearl canvas, plum ink, and a high-gloss rose → violet → peach
+   light. Oversized grotesque display type, editorial serif accents,
+   dimensional glass surfaces and cinematic imagery.
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Manrope:wght@300..800&family=Instrument+Serif:ital@0;1&display=swap');
@@ -14,15 +15,16 @@
 
 @layer base {
   :root {
-    --pearl: #fff8fc;
-    --ink: #1a0e22;
-    --espresso: #160a1f;
-    --rose: #ff3d8b;
-    --violet: #b14dff;
-    --peach: #ff8a5c;
-    --champagne: #c81e72;
-    --muted: #6b5169;
-    --line: #f0dce8;
+    --pearl: #fff7fc;
+    --ink: #170a1f;
+    --espresso: #140819;
+    --rose: #ff2d7e;
+    --violet: #7b2bff;
+    --fuchsia: #a83bff;
+    --peach: #ff7a45;
+    --champagne: #c2186b;
+    --muted: #6a4c68;
+    --line: #f2d8e7;
   }
 
   html {
@@ -34,22 +36,25 @@
     @apply bg-pearl font-sans text-ink antialiased;
     font-feature-settings: 'kern' 1, 'liga' 1, 'ss01' 1;
     background-image:
-      radial-gradient(55rem 42rem at 92% -8%, rgba(255, 61, 139, 0.2), transparent 62%),
-      radial-gradient(48rem 40rem at -8% 12%, rgba(177, 77, 255, 0.16), transparent 58%),
-      radial-gradient(52rem 38rem at 50% 112%, rgba(255, 138, 92, 0.14), transparent 62%);
+      radial-gradient(62rem 46rem at 92% -10%, rgba(255, 45, 126, 0.28), transparent 60%),
+      radial-gradient(54rem 44rem at -10% 10%, rgba(123, 43, 255, 0.22), transparent 56%),
+      radial-gradient(58rem 42rem at 54% 114%, rgba(255, 122, 69, 0.2), transparent 60%),
+      linear-gradient(180deg, #fff8fd 0%, #fff5fb 48%, #fff2fa 100%);
     background-attachment: fixed;
   }
 
   html.dark body {
     @apply bg-espresso text-bone;
     background-image:
-      radial-gradient(55rem 42rem at 92% -8%, rgba(255, 61, 139, 0.16), transparent 62%),
-      radial-gradient(48rem 40rem at -8% 12%, rgba(177, 77, 255, 0.15), transparent 58%),
-      radial-gradient(52rem 38rem at 50% 112%, rgba(255, 138, 92, 0.08), transparent 62%);
+      radial-gradient(62rem 46rem at 92% -10%, rgba(255, 45, 126, 0.24), transparent 60%),
+      radial-gradient(54rem 44rem at -10% 10%, rgba(123, 43, 255, 0.26), transparent 56%),
+      radial-gradient(58rem 42rem at 54% 114%, rgba(255, 122, 69, 0.12), transparent 60%),
+      linear-gradient(180deg, #170a1f 0%, #140819 55%, #110611 100%);
   }
 
   h1, h2, h3, h4, h5 {
     @apply font-display font-semibold;
+    font-optical-sizing: auto;
     text-wrap: balance;
   }
 
@@ -73,12 +78,12 @@
     inset: 0;
     z-index: 9999;
     pointer-events: none;
-    opacity: 0.018;
+    opacity: 0.02;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   html.dark body::after {
-    opacity: 0.04;
+    opacity: 0.045;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -108,52 +113,52 @@
 .orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(90px);
-  opacity: 0.55;
+  filter: blur(100px);
+  opacity: 0.68;
   will-change: transform;
 }
 
 .orb-1 {
-  top: -14rem;
-  right: -12rem;
-  width: 40rem;
-  height: 40rem;
-  background: radial-gradient(circle at 30% 30%, rgba(255, 61, 139, 0.5), rgba(255, 61, 139, 0) 66%);
+  top: -16rem;
+  right: -14rem;
+  width: 48rem;
+  height: 48rem;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 45, 126, 0.62), rgba(255, 45, 126, 0) 66%);
   animation: float 22s ease-in-out infinite;
 }
 
 .orb-2 {
-  top: 18%;
-  left: -16rem;
-  width: 36rem;
-  height: 36rem;
-  background: radial-gradient(circle at 40% 40%, rgba(177, 77, 255, 0.42), rgba(177, 77, 255, 0) 68%);
+  top: 16%;
+  left: -18rem;
+  width: 42rem;
+  height: 42rem;
+  background: radial-gradient(circle at 40% 40%, rgba(123, 43, 255, 0.55), rgba(123, 43, 255, 0) 68%);
   animation: drift 28s ease-in-out infinite;
 }
 
 .orb-3 {
-  bottom: -16rem;
-  left: 32%;
-  width: 38rem;
-  height: 38rem;
-  background: radial-gradient(circle at 50% 50%, rgba(255, 138, 92, 0.34), rgba(255, 138, 92, 0) 68%);
+  bottom: -18rem;
+  left: 30%;
+  width: 44rem;
+  height: 44rem;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 122, 69, 0.45), rgba(255, 122, 69, 0) 68%);
   animation: float 26s ease-in-out infinite reverse;
 }
 
 html.dark .orb {
-  opacity: 0.32;
+  opacity: 0.42;
 }
 
 html.dark .orb-1 {
-  background: radial-gradient(circle at 30% 30%, rgba(255, 61, 139, 0.6), rgba(255, 61, 139, 0) 66%);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 45, 126, 0.7), rgba(255, 45, 126, 0) 66%);
 }
 
 html.dark .orb-2 {
-  background: radial-gradient(circle at 40% 40%, rgba(177, 77, 255, 0.6), rgba(177, 77, 255, 0) 68%);
+  background: radial-gradient(circle at 40% 40%, rgba(123, 43, 255, 0.7), rgba(123, 43, 255, 0) 68%);
 }
 
 html.dark .orb-3 {
-  background: radial-gradient(circle at 50% 50%, rgba(255, 138, 92, 0.4), rgba(255, 138, 92, 0) 68%);
+  background: radial-gradient(circle at 50% 50%, rgba(255, 122, 69, 0.45), rgba(255, 122, 69, 0) 68%);
 }
 
 /* ---------- Layout & type ---------- */
@@ -168,11 +173,17 @@ html.dark .orb-3 {
   }
 
   .section {
-    @apply py-20 sm:py-24 lg:py-32;
+    @apply py-24 sm:py-28 lg:py-36;
   }
 
   .page-hero {
-    @apply relative overflow-hidden border-b border-white/60 bg-white/30 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.03];
+    @apply relative overflow-hidden border-b border-white/60;
+    background-image:
+      radial-gradient(60rem 30rem at 88% -30%, rgba(255, 45, 126, 0.18), transparent 60%),
+      radial-gradient(46rem 26rem at 6% 120%, rgba(123, 43, 255, 0.14), transparent 62%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.16) 100%);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
   }
 
   .eyebrow {
@@ -180,31 +191,31 @@ html.dark .orb-3 {
   }
 
   .eyebrow-muted {
-    @apply inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-luxe text-muted dark:text-sand/70 sm:text-[11px];
+    @apply inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-luxe text-muted sm:text-[11px];
   }
 
   .display-1 {
-    @apply font-display text-[2.9rem] font-semibold leading-[0.92] tracking-[-0.045em] sm:text-6xl lg:text-[5.6rem];
+    @apply font-display text-[3.15rem] font-bold leading-[0.88] tracking-[-0.05em] sm:text-[4.6rem] lg:text-[6.4rem] xl:text-[7rem];
   }
 
   .display-2 {
-    @apply font-display text-4xl font-semibold leading-[0.98] tracking-[-0.035em] sm:text-5xl lg:text-[4.1rem];
+    @apply font-display text-[2.55rem] font-bold leading-[0.94] tracking-[-0.04em] sm:text-[3.5rem] lg:text-[4.7rem];
   }
 
   .display-3 {
-    @apply font-display text-3xl font-semibold leading-[1.02] tracking-[-0.025em] sm:text-4xl lg:text-5xl;
+    @apply font-display text-[2rem] font-semibold leading-[1] tracking-[-0.03em] sm:text-[2.6rem] lg:text-[3.4rem];
   }
 
   .lead {
-    @apply text-base leading-relaxed text-muted dark:text-sand/75 sm:text-lg;
+    @apply text-base leading-relaxed text-muted sm:text-lg;
   }
 
   .body-copy {
-    @apply text-[15px] leading-[1.85] text-muted dark:text-sand/75;
+    @apply text-[15px] leading-[1.9] text-muted;
   }
 
   .hairline {
-    @apply border-t border-line dark:border-line-dark;
+    @apply border-t border-line;
   }
 
   .rule-gold {
@@ -224,13 +235,13 @@ html.dark .orb-3 {
     font-style: italic;
     font-weight: 400;
     letter-spacing: -0.005em;
-    background-image: linear-gradient(100deg, #ff3d8b 0%, #b14dff 52%, #ff8a5c 100%);
+    background-image: linear-gradient(102deg, #ff2d7e 0%, #7b2bff 54%, #ff7a45 100%);
     background-size: 200% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
-    padding-right: 0.04em;
+    padding-right: 0.05em;
   }
 
   html.dark .display-1 .italic,
@@ -240,7 +251,7 @@ html.dark .orb-3 {
   html.dark h1 .italic,
   html.dark h2 .italic,
   html.dark h3 .italic {
-    background-image: linear-gradient(100deg, #ff7ab1 0%, #c98bff 52%, #ffb08e 100%);
+    background-image: linear-gradient(102deg, #ff7ab1 0%, #b98bff 54%, #ffb08e 100%);
   }
 
   .font-display.italic {
@@ -251,7 +262,7 @@ html.dark .orb-3 {
   .accent {
     font-family: 'Instrument Serif', Georgia, serif;
     font-style: italic;
-    background-image: linear-gradient(100deg, #ff3d8b, #b14dff 52%, #ff8a5c);
+    background-image: linear-gradient(102deg, #ff2d7e, #7b2bff 54%, #ff7a45);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -261,25 +272,50 @@ html.dark .orb-3 {
   /* ---------- Buttons & links ---------- */
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[13px] font-semibold tracking-[-0.01em] transition-all duration-500 ease-luxe disabled:cursor-not-allowed disabled:opacity-45;
+    @apply relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full px-8 py-4 text-[13px] font-semibold tracking-[-0.01em] transition-all duration-500 ease-luxe disabled:cursor-not-allowed disabled:opacity-45;
   }
 
   .btn-dark {
     @apply btn text-white;
-    background-image: linear-gradient(115deg, #ff3d8b 0%, #b14dff 52%, #ff8a5c 100%);
-    background-size: 180% 180%;
+    background-image: linear-gradient(115deg, #ff2d7e 0%, #a83bff 48%, #ff7a45 100%);
+    background-size: 190% 190%;
     background-position: 0% 50%;
     box-shadow:
-      0 14px 32px -12px rgba(200, 30, 114, 0.6),
-      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      0 18px 40px -14px rgba(255, 45, 126, 0.62),
+      0 8px 18px -10px rgba(123, 43, 255, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -1px 0 rgba(80, 0, 40, 0.25);
+  }
+
+  .btn-dark::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 28%,
+      rgba(255, 255, 255, 0.55) 48%,
+      rgba(255, 255, 255, 0.2) 56%,
+      transparent 74%
+    );
+    transform: translateX(-130%) skewX(-16deg);
+    opacity: 0;
+    pointer-events: none;
   }
 
   .btn-dark:hover {
     background-position: 100% 50%;
     transform: translateY(-2px);
     box-shadow:
-      0 20px 44px -14px rgba(200, 30, 114, 0.65),
-      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      0 26px 56px -16px rgba(255, 45, 126, 0.68),
+      0 12px 26px -12px rgba(123, 43, 255, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65),
+      inset 0 -1px 0 rgba(80, 0, 40, 0.25);
+  }
+
+  .btn-dark:hover::after {
+    opacity: 1;
+    animation: sheen 0.95s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .btn-dark:active {
@@ -287,30 +323,32 @@ html.dark .orb-3 {
   }
 
   .btn-gold {
-    @apply btn border border-white/70 bg-white/90 text-ink backdrop-blur-md;
+    @apply btn border border-white/80 text-ink backdrop-blur-md;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.98), rgba(255, 244, 250, 0.9));
     box-shadow:
-      0 12px 30px -14px rgba(26, 14, 34, 0.4),
-      inset 0 1px 0 #ffffff;
+      0 18px 40px -18px rgba(23, 10, 31, 0.55),
+      inset 0 1px 0 #ffffff,
+      inset 0 -8px 18px -12px rgba(255, 45, 126, 0.28);
   }
 
   .btn-gold:hover {
-    @apply bg-white;
     transform: translateY(-2px);
     box-shadow:
-      0 18px 40px -16px rgba(26, 14, 34, 0.45),
-      inset 0 1px 0 #ffffff;
+      0 26px 52px -20px rgba(23, 10, 31, 0.55),
+      inset 0 1px 0 #ffffff,
+      inset 0 -8px 18px -10px rgba(255, 45, 126, 0.38);
   }
 
   .btn-outline {
-    @apply btn border border-ink/15 bg-white/45 text-ink backdrop-blur-md hover:border-champagne/50 hover:bg-white/80 dark:border-white/20 dark:bg-white/5 dark:text-bone dark:hover:border-rose/60 dark:hover:bg-white/10;
+    @apply btn border border-ink/15 bg-white/45 text-ink backdrop-blur-md hover:border-champagne/50 hover:bg-white/85;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center gap-2 text-[12px] font-semibold text-ink transition-colors duration-300 hover:text-champagne dark:text-bone dark:hover:text-rose;
+    @apply inline-flex items-center gap-2 text-[12px] font-semibold text-ink transition-colors duration-300 hover:text-champagne;
   }
 
   .link-arrow {
-    @apply inline-flex items-center gap-2 text-[12px] font-semibold text-ink transition-colors duration-300 hover:text-champagne dark:text-bone dark:hover:text-rose;
+    @apply inline-flex items-center gap-2 text-[12px] font-semibold text-ink transition-colors duration-300 hover:text-champagne;
   }
 
   .link-arrow::after {
@@ -329,18 +367,18 @@ html.dark .orb-3 {
   /* ---------- Surfaces ---------- */
 
   .card {
-    @apply relative rounded-[1.75rem] border border-white/70 bg-white/65 dark:border-white/10 dark:bg-white/[0.06];
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    @apply relative rounded-[2rem] border border-white/80;
+    background-color: rgba(255, 255, 255, 0.56);
+    background-image:
+      radial-gradient(135% 100% at 10% -12%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 58%),
+      linear-gradient(155deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.5) 100%);
+    backdrop-filter: blur(24px) saturate(1.15);
+    -webkit-backdrop-filter: blur(24px) saturate(1.15);
     box-shadow:
-      0 28px 60px -40px rgba(88, 17, 65, 0.55),
-      inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  }
-
-  html.dark .card {
-    box-shadow:
-      0 30px 70px -40px rgba(0, 0, 0, 0.8),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      0 34px 70px -40px rgba(88, 17, 65, 0.6),
+      0 2px 6px -2px rgba(88, 17, 65, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.35);
   }
 
   .surface {
@@ -348,51 +386,82 @@ html.dark .orb-3 {
   }
 
   .surface-dark {
-    @apply relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-espresso text-bone;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  }
-
-  .arch {
-    border-radius: 2.5rem;
-  }
-
-  .arch-sm {
-    border-radius: 2rem;
+    @apply relative overflow-hidden rounded-[2rem] border border-white/10 bg-espresso text-bone;
+    background-image:
+      radial-gradient(90% 80% at 12% -10%, rgba(255, 45, 126, 0.18), transparent 60%),
+      radial-gradient(80% 70% at 92% 8%, rgba(123, 43, 255, 0.2), transparent 60%),
+      linear-gradient(160deg, #1d0c27 0%, #140819 100%);
+    box-shadow:
+      0 34px 70px -40px rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 
   .card-lift {
     @apply transition-all duration-700 ease-luxe;
   }
 
-  .card-lift:hover {
-    @apply -translate-y-1.5 shadow-lift;
+  .band-ink {
+    @apply relative overflow-hidden text-bone;
+    background-image:
+      radial-gradient(70rem 40rem at 12% -20%, rgba(90, 20, 80, 0.9) 0%, transparent 55%),
+      radial-gradient(60rem 36rem at 92% 10%, rgba(58, 22, 80, 0.95) 0%, transparent 52%),
+      linear-gradient(155deg, #1b0a25 0%, #140819 100%);
   }
 
+  .card-lift:hover {
+    @apply -translate-y-2;
+    box-shadow:
+      0 60px 120px -50px rgba(88, 17, 65, 0.62),
+      0 4px 10px -2px rgba(88, 17, 65, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  /* ---------- Imagery ---------- */
+
   .image-frame {
-    @apply relative overflow-hidden rounded-[1.5rem] bg-sand dark:bg-cocoa;
+    @apply relative overflow-hidden rounded-[1.75rem] bg-sand;
+    box-shadow:
+      0 30px 60px -38px rgba(88, 17, 65, 0.6),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.45);
   }
 
   .image-frame::before {
     content: '';
     position: absolute;
     inset: 0;
-    z-index: 0;
+    z-index: 1;
     pointer-events: none;
-    background: linear-gradient(
-      138deg,
-      rgba(255, 255, 255, 0.42) 0%,
-      rgba(255, 255, 255, 0) 36%,
-      rgba(255, 255, 255, 0) 70%,
-      rgba(255, 61, 139, 0.12) 100%
-    );
+    background:
+      linear-gradient(
+        138deg,
+        rgba(255, 255, 255, 0.5) 0%,
+        rgba(255, 255, 255, 0.08) 28%,
+        rgba(255, 255, 255, 0) 52%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(23, 10, 31, 0) 58%,
+        rgba(23, 10, 31, 0.34) 100%
+      ),
+      linear-gradient(300deg, rgba(255, 45, 126, 0.14) 0%, rgba(255, 45, 126, 0) 42%);
   }
 
   .image-frame img {
-    @apply relative h-full w-full object-cover object-center transition-transform duration-[1.4s] ease-luxe;
+    @apply relative h-full w-full object-cover object-center transition-all duration-[1.4s] ease-luxe;
   }
 
   .image-frame:hover img {
-    @apply scale-[1.04];
+    @apply scale-[1.06];
+    filter: saturate(1.06) contrast(1.02);
+  }
+
+  /* True arches for portraits */
+  .arch {
+    border-radius: clamp(7rem, 13vw, 15rem) clamp(7rem, 13vw, 15rem) 1.75rem 1.75rem;
+  }
+
+  .arch-sm {
+    border-radius: clamp(5rem, 9vw, 9rem) clamp(5rem, 9vw, 9rem) 1.5rem 1.5rem;
   }
 
   /* ---------- Marquee ---------- */
@@ -416,11 +485,12 @@ html.dark .orb-3 {
   }
 
   .form-label {
-    @apply mb-2 block text-[10px] font-semibold uppercase tracking-wide text-muted dark:text-sand/70 sm:text-[11px];
+    @apply mb-2 block text-[10px] font-semibold uppercase tracking-wide text-muted sm:text-[11px];
   }
 
   .form-input {
-    @apply w-full rounded-2xl border border-line bg-white/70 px-4 py-3.5 text-[15px] text-ink placeholder:text-taupe/70 backdrop-blur-sm focus:border-champagne focus:bg-white focus:outline-none focus:ring-4 focus:ring-champagne/15 dark:border-white/10 dark:bg-white/[0.06] dark:text-bone dark:placeholder:text-sand/35;
+    @apply w-full rounded-2xl border border-line bg-white/70 px-4 py-3.5 text-[15px] text-ink placeholder:text-taupe/70 backdrop-blur-sm focus:border-champagne focus:bg-white focus:outline-none focus:ring-4 focus:ring-champagne/15;
+    box-shadow: inset 0 1px 2px rgba(88, 17, 65, 0.05);
     transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
   }
 
@@ -459,7 +529,7 @@ html.dark .orb-3 {
 
   .age-hint,
   .char-count {
-    @apply text-[10px] font-normal uppercase tracking-wide text-taupe dark:text-sand/50;
+    @apply text-[10px] font-normal uppercase tracking-wide text-taupe;
   }
 
   .age-hint {
@@ -475,7 +545,7 @@ html.dark .orb-3 {
   }
 
   .form-input-file {
-    @apply w-full text-xs text-muted file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-ink file:px-5 file:py-2.5 file:text-[10px] file:font-semibold file:uppercase file:tracking-wide file:text-porcelain hover:file:bg-plum dark:text-sand/70 dark:file:bg-rose dark:file:text-white;
+    @apply w-full text-xs text-muted file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-ink file:px-5 file:py-2.5 file:text-[10px] file:font-semibold file:uppercase file:tracking-wide file:text-porcelain hover:file:bg-plum;
   }
 
   /* ---------- Editorial helpers ---------- */
@@ -491,27 +561,27 @@ html.dark .orb-3 {
 
   .text-outline {
     color: transparent;
-    -webkit-text-stroke: 1px rgba(200, 30, 114, 0.5);
+    -webkit-text-stroke: 1px rgba(194, 24, 107, 0.5);
   }
 
   .legal {
-    @apply text-[15px] leading-[1.85];
+    @apply text-[15px] leading-[1.9];
   }
 
   .legal h2 {
-    @apply mt-12 mb-4 font-display text-3xl font-semibold text-ink dark:text-bone;
+    @apply mt-12 mb-4 font-display text-3xl font-semibold text-ink;
   }
 
   .legal h3 {
-    @apply mt-8 mb-3 font-display text-2xl font-semibold text-ink dark:text-bone;
+    @apply mt-8 mb-3 font-display text-2xl font-semibold text-ink;
   }
 
   .legal p {
-    @apply mb-4 text-muted dark:text-sand/75;
+    @apply mb-4 text-muted;
   }
 
   .legal ul {
-    @apply mb-5 list-disc space-y-2 pl-6 text-muted dark:text-sand/75;
+    @apply mb-5 list-disc space-y-2 pl-6 text-muted;
   }
 
   .legal a {
@@ -519,7 +589,7 @@ html.dark .orb-3 {
   }
 
   .legal strong {
-    @apply font-semibold text-ink dark:text-bone;
+    @apply font-semibold text-ink;
   }
 }
 
@@ -529,7 +599,10 @@ html.dark .orb-3 {
 
 html.dark .page-hero {
   border-color: rgba(255, 255, 255, 0.1);
-  background-color: rgba(255, 255, 255, 0.03);
+  background-image:
+    radial-gradient(60rem 30rem at 88% -30%, rgba(255, 45, 126, 0.24), transparent 60%),
+    radial-gradient(46rem 26rem at 6% 120%, rgba(123, 43, 255, 0.22), transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
 }
 
 html.dark .eyebrow-muted,
@@ -552,23 +625,41 @@ html.dark .btn-outline {
 }
 
 html.dark .btn-outline:hover {
-  border-color: rgba(255, 61, 139, 0.6);
+  border-color: rgba(255, 45, 126, 0.6);
   background-color: rgba(255, 255, 255, 0.1);
 }
 
-html.dark .card {
+html.dark .card,
+html.dark .form-container {
   border-color: rgba(255, 255, 255, 0.1);
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: rgba(255, 255, 255, 0.04);
+  background-image:
+    radial-gradient(135% 100% at 10% -12%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.025) 100%);
+  box-shadow:
+    0 34px 80px -44px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+html.dark .card-lift:hover {
+  box-shadow:
+    0 60px 130px -56px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 html.dark .image-frame {
   background-color: #26122f;
+  box-shadow:
+    0 30px 60px -34px rgba(0, 0, 0, 0.8),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 html.dark .form-input {
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.12);
   background-color: rgba(255, 255, 255, 0.06);
   color: #fff6fb;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 html.dark .form-input::placeholder {
@@ -576,16 +667,17 @@ html.dark .form-input::placeholder {
 }
 
 html.dark .form-input:focus {
-  border-color: #c81e72;
+  border-color: #ff2d7e;
   background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 4px rgba(255, 45, 126, 0.16);
 }
 
 html.dark .form-input.input-error {
-  border-color: #ff3d8b;
+  border-color: #ff2d7e;
 }
 
 html.dark .form-input.input-success {
-  border-color: #c81e72;
+  border-color: #ff8ac0;
 }
 
 html.dark .age-hint,
@@ -598,7 +690,7 @@ html.dark .form-input-file {
 }
 
 html.dark .form-input-file::file-selector-button {
-  background-color: #ff3d8b;
+  background-color: #ff2d7e;
   color: #ffffff;
 }
 
@@ -621,8 +713,9 @@ html.dark .link-arrow {
 
 html.dark .btn-ghost:hover,
 html.dark .link-arrow:hover {
-  color: #ff3d8b;
+  color: #ff2d7e;
 }
+
 /* Champagne is a deep magenta that loses contrast on the dark canvas. */
 html.dark .text-champagne {
   color: #ff8ac0;
