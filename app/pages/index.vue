@@ -24,11 +24,6 @@
             nail technicians and skin therapists to build real skills, real confidence and real careers.
           </p>
 
-          <div class="mt-9 flex flex-wrap items-center gap-3">
-            <NuxtLink to="/courses" class="btn-dark">Explore programmes</NuxtLink>
-            <NuxtLink to="/enquiry" class="btn-outline">Ask a question</NuxtLink>
-          </div>
-
           <dl class="card mt-12 grid max-w-lg grid-cols-3 gap-4 p-5">
             <div>
               <dt class="text-[9px] uppercase tracking-luxe text-taupe dark:text-sand/45">Disciplines</dt>
@@ -125,18 +120,54 @@
     <!-- CEO feature -->
     <section class="relative border-y border-white/50 bg-white/40 py-20 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.04] sm:py-24">
       <div class="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-        <div class="relative order-2 lg:order-1">
-          <div class="arch-sm image-frame aspect-[4/5] max-w-sm shadow-lift">
-            <img
-              src="/images/team/nthabiseng-seerane-ceo.jpg"
-              alt="Nthabiseng Seerane, founder of BKN Beauty Academy"
-              loading="lazy"
-              class="object-top"
+        <div class="relative order-2 lg:order-1 lg:pl-8">
+          <div
+            class="pointer-events-none absolute -left-4 top-8 hidden h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.3),rgba(212,175,55,0))] blur-2xl sm:block"
+            aria-hidden="true"
+          />
+
+          <div class="relative mx-auto w-full max-w-sm pb-12">
+            <!-- Offset gold hairline arch -->
+            <div
+              class="arch-sm pointer-events-none absolute inset-x-0 top-0 aspect-[4/5] translate-x-3 translate-y-3 border border-gold/50 sm:translate-x-4 sm:translate-y-4"
+              aria-hidden="true"
             />
-          </div>
-          <div class="absolute -bottom-5 left-8 right-8 rounded-2xl bg-[linear-gradient(135deg,#14251D,#1B3A2B_60%,#3A2F12)] px-6 py-4 text-bone shadow-lift ring-1 ring-white/10 sm:left-16 sm:right-16">
-            <p class="font-display text-sm italic">"One More Time, Let's Work!"</p>
-            <p class="mt-1 text-[9px] uppercase tracking-luxe opacity-70">Nthabiseng J. Seerane · CEO</p>
+
+            <div class="arch-sm image-frame relative aspect-[4/5]">
+              <img
+                src="/images/team/nthabiseng-seerane-ceo.jpg"
+                alt="Nthabiseng Seerane, founder of BKN Beauty Academy"
+                loading="lazy"
+                class="object-top"
+              />
+            </div>
+
+            <!-- Vertical rail -->
+            <p
+              class="absolute -left-7 top-12 hidden text-[9px] uppercase tracking-luxe text-taupe [writing-mode:vertical-rl] dark:text-sand/40 sm:block"
+            >
+              Founder &amp; CEO
+            </p>
+
+            <!-- Monogram seal -->
+            <div
+              class="absolute right-3 top-5 grid h-12 w-12 place-items-center rounded-full border border-gold/40 bg-[linear-gradient(140deg,#1B3A2B,#14251D_55%,#3A2F12)] shadow-lift ring-4 ring-[#FBF7EE] dark:ring-espresso sm:-right-5 sm:top-8 sm:h-16 sm:w-16"
+            >
+              <span class="font-display text-sm italic tracking-tight text-gold sm:text-base">NS</span>
+            </div>
+
+            <!-- Quote card -->
+            <figure
+              class="absolute inset-x-4 bottom-0 rounded-2xl border border-gold/25 bg-[linear-gradient(135deg,#14251D,#1B3A2B_60%,#3A2F12)] px-6 py-5 text-bone shadow-lift"
+            >
+              <blockquote class="font-display text-base italic leading-snug">
+                "One More Time, Let's Work!"
+              </blockquote>
+              <figcaption class="mt-2 flex items-center gap-2 text-[9px] uppercase tracking-luxe text-gold/80">
+                <span class="h-px w-5 bg-gold/60" aria-hidden="true" />
+                Nthabiseng J. Seerane
+              </figcaption>
+            </figure>
           </div>
         </div>
 
@@ -342,7 +373,6 @@
               <dd class="text-ink dark:text-bone">Closed</dd>
             </div>
           </dl>
-          <NuxtLink to="/contact" class="btn-outline mt-7 w-full">Contact the academy</NuxtLink>
         </div>
       </div>
     </section>

@@ -21,15 +21,34 @@
     <section class="section">
       <div class="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div class="relative">
-          <div class="arch-sm image-frame aspect-[4/5] max-w-sm shadow-lift">
-            <img
-              src="/images/team/nthabiseng-seerane-ceo.jpg"
-              alt="Nthabiseng Seerane, Director and CEO"
-              loading="lazy"
-              class="object-top"
+          <div
+            class="pointer-events-none absolute -left-3 top-10 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.24),rgba(212,175,55,0))] blur-2xl"
+            aria-hidden="true"
+          />
+
+          <div class="relative max-w-sm">
+            <div
+              class="arch-sm pointer-events-none absolute inset-0 translate-x-3 translate-y-3 border border-gold/45"
+              aria-hidden="true"
             />
+
+            <div class="arch-sm image-frame relative aspect-[4/5]">
+              <img
+                src="/images/team/nthabiseng-seerane-ceo.jpg"
+                alt="Nthabiseng Seerane, Director and CEO"
+                loading="lazy"
+                class="object-top"
+              />
+            </div>
+
+            <div
+              class="absolute right-3 top-5 grid h-12 w-12 place-items-center rounded-full border border-gold/40 bg-[linear-gradient(140deg,#1B3A2B,#14251D_55%,#3A2F12)] shadow-lift ring-4 ring-[#FBF7EE] dark:ring-espresso sm:-right-4 sm:top-6 sm:h-14 sm:w-14"
+            >
+              <span class="font-display text-sm italic tracking-tight text-gold">NS</span>
+            </div>
           </div>
-          <div class="mt-6 max-w-sm">
+
+          <div class="mt-8 max-w-sm border-t border-line pt-5 dark:border-line-dark">
             <p class="font-display text-xl text-ink dark:text-bone">Nthabiseng Seerane</p>
             <p class="mt-1 text-[10px] uppercase tracking-luxe text-champagne">Director &amp; CEO</p>
           </div>
@@ -122,10 +141,6 @@
           "Beauty is more than make-up.<br />
           <span class="italic text-champagne">It is a future you can hold.</span>"
         </p>
-        <div class="mt-9 flex flex-wrap justify-center gap-4">
-          <NuxtLink to="/courses" class="btn-dark">Explore courses</NuxtLink>
-          <NuxtLink to="/contact" class="btn-outline">Visit the academy</NuxtLink>
-        </div>
       </div>
     </section>
   </div>

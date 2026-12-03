@@ -146,7 +146,6 @@
             {{ badge }}
           </span>
         </div>
-        <NuxtLink to="/enquiry" class="btn-dark mt-10">Speak to admissions</NuxtLink>
       </div>
     </section>
   </div>

@@ -62,8 +62,6 @@
               </dd>
             </div>
           </dl>
-
-          <NuxtLink to="/contact" class="btn-dark mt-8">Contact the academy</NuxtLink>
         </div>
 
         <div>

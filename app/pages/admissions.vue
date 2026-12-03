@@ -46,7 +46,6 @@
               </div>
             </li>
           </ol>
-          <NuxtLink to="/application" class="btn-dark mt-7">Start your application</NuxtLink>
         </div>
       </div>
     </section>
@@ -88,16 +87,6 @@
             <h3 class="mt-4 font-display text-2xl text-ink dark:text-bone">{{ item.title }}</h3>
             <p class="mt-3 text-sm leading-relaxed text-muted dark:text-sand/70">{{ item.body }}</p>
           </div>
-        </div>
-
-        <div class="card mt-10 flex flex-col items-start gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <div>
-            <h3 class="font-display text-2xl text-ink dark:text-bone">Not sure where to start?</h3>
-            <p class="mt-2 text-sm text-muted dark:text-sand/70">
-              Send an enquiry and we'll help you choose the right course and payment plan.
-            </p>
-          </div>
-          <NuxtLink to="/enquiry" class="btn-outline shrink-0">Ask a question</NuxtLink>
         </div>
       </div>
     </section>

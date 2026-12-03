@@ -19,7 +19,6 @@
             Accredited training in makeup, nails, lashes, waxing, facials and massage — taught in the
             heart of Rustenburg for the next generation of beauty professionals.
           </p>
-          <NuxtLink to="/enquiry" class="btn-gold mt-6">Start an enquiry</NuxtLink>
         </div>
       </div>
 

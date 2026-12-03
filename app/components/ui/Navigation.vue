@@ -58,9 +58,6 @@
         </div>
 
         <div class="flex items-center gap-1.5 sm:gap-3">
-          <NuxtLink to="/application" class="btn-dark hidden !px-5 !py-2.5 text-[11px] xl:inline-flex">
-            Apply now
-          </NuxtLink>
           <NuxtLink to="/enquiry" class="hidden btn-ghost xl:inline-flex">
             Enquire
           </NuxtLink>
@@ -112,9 +109,6 @@
           </NuxtLink>
 
           <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-            <NuxtLink to="/application" class="btn-dark w-full sm:w-auto" @click="mobileMenuOpen = false">
-              Apply now
-            </NuxtLink>
             <NuxtLink to="/enquiry" class="btn-outline w-full sm:w-auto" @click="mobileMenuOpen = false">
               Ask a question
             </NuxtLink>
