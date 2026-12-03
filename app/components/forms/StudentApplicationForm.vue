@@ -130,7 +130,7 @@
               :key="sc.slug"
               class="flex items-center gap-3 rounded-2xl border border-line bg-white/50 px-3 py-2.5 text-sm backdrop-blur-sm transition-colors dark:border-white/10 dark:bg-white/5"
               :class="[
-                selectedModules.includes(sc.slug) ? 'border-champagne bg-champagne/10 dark:border-rose dark:bg-rose/10' : 'hover:border-champagne/60',
+                selectedModules.includes(sc.slug) ? 'border-champagne bg-champagne/10 dark:border-gold dark:bg-gold/10' : 'hover:border-champagne/60',
                 { 'cursor-not-allowed opacity-50': isModuleDisabled }
               ]"
             >
@@ -211,7 +211,7 @@
       </div>
 
       <!-- General Error messages -->
-      <div v-if="errors.length" class="mt-5 border-l-2 border-rose bg-rose/10 px-4 py-3 text-rose" role="alert">
+      <div v-if="errors.length" class="mt-5 border-l-2 border-danger bg-danger/10 px-4 py-3 text-danger" role="alert">
         <p class="text-[10px] font-medium uppercase tracking-wide">Submission error</p>
         <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
           <li v-for="(error, index) in errors" :key="index">{{ error }}</li>

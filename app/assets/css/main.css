@@ -1,8 +1,8 @@
 /* ============================================================
-   BKN Beauty Academy — "Luminous 2.0" design system
-   Pearl canvas, plum ink, and a high-gloss rose → violet → peach
-   light. Oversized grotesque display type, editorial serif accents,
-   dimensional glass surfaces and cinematic imagery.
+   BKN Beauty Academy — "Luminous Emerald"
+   The original brand palette, re-lit: forest green and gold on
+   warm beige, with high-gloss glass, oversized grotesque display
+   type and editorial serif accents.
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Manrope:wght@300..800&family=Instrument+Serif:ital@0;1&display=swap');
@@ -15,16 +15,15 @@
 
 @layer base {
   :root {
-    --pearl: #fff7fc;
-    --ink: #170a1f;
-    --espresso: #140819;
-    --rose: #ff2d7e;
-    --violet: #7b2bff;
-    --fuchsia: #a83bff;
-    --peach: #ff7a45;
-    --champagne: #c2186b;
-    --muted: #6a4c68;
-    --line: #f2d8e7;
+    --pearl: #fbf7ee;
+    --ink: #15211b;
+    --espresso: #0d1713;
+    --forest: #2d4a3b;
+    --jade: #2f7a5a;
+    --gold: #d4af37;
+    --champagne: #96721a;
+    --muted: #57645b;
+    --line: #e7dfcf;
   }
 
   html {
@@ -36,20 +35,20 @@
     @apply bg-pearl font-sans text-ink antialiased;
     font-feature-settings: 'kern' 1, 'liga' 1, 'ss01' 1;
     background-image:
-      radial-gradient(62rem 46rem at 92% -10%, rgba(255, 45, 126, 0.28), transparent 60%),
-      radial-gradient(54rem 44rem at -10% 10%, rgba(123, 43, 255, 0.22), transparent 56%),
-      radial-gradient(58rem 42rem at 54% 114%, rgba(255, 122, 69, 0.2), transparent 60%),
-      linear-gradient(180deg, #fff8fd 0%, #fff5fb 48%, #fff2fa 100%);
+      radial-gradient(62rem 46rem at 92% -10%, rgba(212, 175, 55, 0.24), transparent 60%),
+      radial-gradient(54rem 44rem at -10% 10%, rgba(45, 74, 59, 0.16), transparent 56%),
+      radial-gradient(58rem 42rem at 54% 114%, rgba(62, 140, 104, 0.16), transparent 60%),
+      linear-gradient(180deg, #fcf9f1 0%, #fbf7ee 48%, #f8f3e6 100%);
     background-attachment: fixed;
   }
 
   html.dark body {
     @apply bg-espresso text-bone;
     background-image:
-      radial-gradient(62rem 46rem at 92% -10%, rgba(255, 45, 126, 0.24), transparent 60%),
-      radial-gradient(54rem 44rem at -10% 10%, rgba(123, 43, 255, 0.26), transparent 56%),
-      radial-gradient(58rem 42rem at 54% 114%, rgba(255, 122, 69, 0.12), transparent 60%),
-      linear-gradient(180deg, #170a1f 0%, #140819 55%, #110611 100%);
+      radial-gradient(62rem 46rem at 92% -10%, rgba(212, 175, 55, 0.18), transparent 60%),
+      radial-gradient(54rem 44rem at -10% 10%, rgba(45, 122, 85, 0.26), transparent 56%),
+      radial-gradient(58rem 42rem at 54% 114%, rgba(62, 140, 104, 0.14), transparent 60%),
+      linear-gradient(180deg, #12201a 0%, #0d1713 55%, #0b120f 100%);
   }
 
   h1, h2, h3, h4, h5 {
@@ -63,7 +62,7 @@
   }
 
   ::selection {
-    @apply bg-rose text-white;
+    @apply bg-gold text-ink;
   }
 
   :focus-visible {
@@ -114,7 +113,7 @@
   position: absolute;
   border-radius: 9999px;
   filter: blur(100px);
-  opacity: 0.68;
+  opacity: 0.6;
   will-change: transform;
 }
 
@@ -123,7 +122,7 @@
   right: -14rem;
   width: 48rem;
   height: 48rem;
-  background: radial-gradient(circle at 30% 30%, rgba(255, 45, 126, 0.62), rgba(255, 45, 126, 0) 66%);
+  background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.52), rgba(212, 175, 55, 0) 66%);
   animation: float 22s ease-in-out infinite;
 }
 
@@ -132,7 +131,7 @@
   left: -18rem;
   width: 42rem;
   height: 42rem;
-  background: radial-gradient(circle at 40% 40%, rgba(123, 43, 255, 0.55), rgba(123, 43, 255, 0) 68%);
+  background: radial-gradient(circle at 40% 40%, rgba(45, 122, 85, 0.48), rgba(45, 122, 85, 0) 68%);
   animation: drift 28s ease-in-out infinite;
 }
 
@@ -141,24 +140,24 @@
   left: 30%;
   width: 44rem;
   height: 44rem;
-  background: radial-gradient(circle at 50% 50%, rgba(255, 122, 69, 0.45), rgba(255, 122, 69, 0) 68%);
+  background: radial-gradient(circle at 50% 50%, rgba(62, 140, 104, 0.42), rgba(62, 140, 104, 0) 68%);
   animation: float 26s ease-in-out infinite reverse;
 }
 
 html.dark .orb {
-  opacity: 0.42;
+  opacity: 0.38;
 }
 
 html.dark .orb-1 {
-  background: radial-gradient(circle at 30% 30%, rgba(255, 45, 126, 0.7), rgba(255, 45, 126, 0) 66%);
+  background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.55), rgba(212, 175, 55, 0) 66%);
 }
 
 html.dark .orb-2 {
-  background: radial-gradient(circle at 40% 40%, rgba(123, 43, 255, 0.7), rgba(123, 43, 255, 0) 68%);
+  background: radial-gradient(circle at 40% 40%, rgba(45, 122, 85, 0.6), rgba(45, 122, 85, 0) 68%);
 }
 
 html.dark .orb-3 {
-  background: radial-gradient(circle at 50% 50%, rgba(255, 122, 69, 0.45), rgba(255, 122, 69, 0) 68%);
+  background: radial-gradient(circle at 50% 50%, rgba(62, 140, 104, 0.42), rgba(62, 140, 104, 0) 68%);
 }
 
 /* ---------- Layout & type ---------- */
@@ -177,11 +176,11 @@ html.dark .orb-3 {
   }
 
   .page-hero {
-    @apply relative overflow-hidden border-b border-white/60;
+    @apply relative overflow-hidden border-b border-white/70;
     background-image:
-      radial-gradient(60rem 30rem at 88% -30%, rgba(255, 45, 126, 0.18), transparent 60%),
-      radial-gradient(46rem 26rem at 6% 120%, rgba(123, 43, 255, 0.14), transparent 62%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.16) 100%);
+      radial-gradient(60rem 30rem at 88% -30%, rgba(212, 175, 55, 0.24), transparent 60%),
+      radial-gradient(46rem 26rem at 6% 120%, rgba(45, 74, 59, 0.16), transparent 62%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.2) 100%);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
   }
@@ -235,7 +234,7 @@ html.dark .orb-3 {
     font-style: italic;
     font-weight: 400;
     letter-spacing: -0.005em;
-    background-image: linear-gradient(102deg, #ff2d7e 0%, #7b2bff 54%, #ff7a45 100%);
+    background-image: linear-gradient(102deg, #1f5c42 0%, #2f7a5a 46%, #a67c1a 100%);
     background-size: 200% 100%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -251,7 +250,7 @@ html.dark .orb-3 {
   html.dark h1 .italic,
   html.dark h2 .italic,
   html.dark h3 .italic {
-    background-image: linear-gradient(102deg, #ff7ab1 0%, #b98bff 54%, #ffb08e 100%);
+    background-image: linear-gradient(102deg, #8fe3b4 0%, #c9e8b8 42%, #e5c158 100%);
   }
 
   .font-display.italic {
@@ -262,7 +261,7 @@ html.dark .orb-3 {
   .accent {
     font-family: 'Instrument Serif', Georgia, serif;
     font-style: italic;
-    background-image: linear-gradient(102deg, #ff2d7e, #7b2bff 54%, #ff7a45);
+    background-image: linear-gradient(102deg, #1f5c42, #2f7a5a 46%, #a67c1a);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -277,14 +276,14 @@ html.dark .orb-3 {
 
   .btn-dark {
     @apply btn text-white;
-    background-image: linear-gradient(115deg, #ff2d7e 0%, #a83bff 48%, #ff7a45 100%);
+    background-image: linear-gradient(115deg, #163a2b 0%, #2d6b4f 52%, #3e8c68 100%);
     background-size: 190% 190%;
     background-position: 0% 50%;
     box-shadow:
-      0 18px 40px -14px rgba(255, 45, 126, 0.62),
-      0 8px 18px -10px rgba(123, 43, 255, 0.5),
-      inset 0 1px 0 rgba(255, 255, 255, 0.55),
-      inset 0 -1px 0 rgba(80, 0, 40, 0.25);
+      0 18px 40px -14px rgba(31, 92, 66, 0.6),
+      0 8px 18px -10px rgba(212, 175, 55, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -1px 0 rgba(8, 28, 18, 0.35);
   }
 
   .btn-dark::after {
@@ -294,8 +293,8 @@ html.dark .orb-3 {
     background: linear-gradient(
       105deg,
       transparent 28%,
-      rgba(255, 255, 255, 0.55) 48%,
-      rgba(255, 255, 255, 0.2) 56%,
+      rgba(255, 242, 196, 0.6) 48%,
+      rgba(255, 242, 196, 0.24) 56%,
       transparent 74%
     );
     transform: translateX(-130%) skewX(-16deg);
@@ -307,10 +306,10 @@ html.dark .orb-3 {
     background-position: 100% 50%;
     transform: translateY(-2px);
     box-shadow:
-      0 26px 56px -16px rgba(255, 45, 126, 0.68),
-      0 12px 26px -12px rgba(123, 43, 255, 0.55),
-      inset 0 1px 0 rgba(255, 255, 255, 0.65),
-      inset 0 -1px 0 rgba(80, 0, 40, 0.25);
+      0 26px 56px -16px rgba(31, 92, 66, 0.66),
+      0 12px 26px -12px rgba(212, 175, 55, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      inset 0 -1px 0 rgba(8, 28, 18, 0.35);
   }
 
   .btn-dark:hover::after {
@@ -323,20 +322,20 @@ html.dark .orb-3 {
   }
 
   .btn-gold {
-    @apply btn border border-white/80 text-ink backdrop-blur-md;
-    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.98), rgba(255, 244, 250, 0.9));
+    @apply btn border border-white/60 text-ink backdrop-blur-md;
+    background-image: linear-gradient(150deg, #f4df92 0%, #d4af37 58%, #c19a27 100%);
     box-shadow:
-      0 18px 40px -18px rgba(23, 10, 31, 0.55),
-      inset 0 1px 0 #ffffff,
-      inset 0 -8px 18px -12px rgba(255, 45, 126, 0.28);
+      0 18px 40px -18px rgba(120, 88, 8, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.75),
+      inset 0 -8px 18px -12px rgba(120, 88, 8, 0.45);
   }
 
   .btn-gold:hover {
     transform: translateY(-2px);
     box-shadow:
-      0 26px 52px -20px rgba(23, 10, 31, 0.55),
-      inset 0 1px 0 #ffffff,
-      inset 0 -8px 18px -10px rgba(255, 45, 126, 0.38);
+      0 26px 52px -20px rgba(120, 88, 8, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      inset 0 -8px 18px -10px rgba(120, 88, 8, 0.5);
   }
 
   .btn-outline {
@@ -371,12 +370,12 @@ html.dark .orb-3 {
     background-color: rgba(255, 255, 255, 0.56);
     background-image:
       radial-gradient(135% 100% at 10% -12%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 58%),
-      linear-gradient(155deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.5) 100%);
-    backdrop-filter: blur(24px) saturate(1.15);
-    -webkit-backdrop-filter: blur(24px) saturate(1.15);
+      linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(252, 247, 236, 0.55) 100%);
+    backdrop-filter: blur(24px) saturate(1.12);
+    -webkit-backdrop-filter: blur(24px) saturate(1.12);
     box-shadow:
-      0 34px 70px -40px rgba(88, 17, 65, 0.6),
-      0 2px 6px -2px rgba(88, 17, 65, 0.12),
+      0 34px 70px -40px rgba(45, 74, 59, 0.45),
+      0 2px 6px -2px rgba(45, 74, 59, 0.1),
       inset 0 1px 0 rgba(255, 255, 255, 0.95),
       inset 0 0 0 1px rgba(255, 255, 255, 0.35);
   }
@@ -388,11 +387,11 @@ html.dark .orb-3 {
   .surface-dark {
     @apply relative overflow-hidden rounded-[2rem] border border-white/10 bg-espresso text-bone;
     background-image:
-      radial-gradient(90% 80% at 12% -10%, rgba(255, 45, 126, 0.18), transparent 60%),
-      radial-gradient(80% 70% at 92% 8%, rgba(123, 43, 255, 0.2), transparent 60%),
-      linear-gradient(160deg, #1d0c27 0%, #140819 100%);
+      radial-gradient(90% 80% at 12% -10%, rgba(45, 122, 85, 0.24), transparent 60%),
+      radial-gradient(80% 70% at 92% 8%, rgba(212, 175, 55, 0.16), transparent 60%),
+      linear-gradient(160deg, #14251d 0%, #0d1713 100%);
     box-shadow:
-      0 34px 70px -40px rgba(0, 0, 0, 0.8),
+      0 34px 70px -40px rgba(0, 0, 0, 0.75),
       inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 
@@ -400,20 +399,20 @@ html.dark .orb-3 {
     @apply transition-all duration-700 ease-luxe;
   }
 
-  .band-ink {
-    @apply relative overflow-hidden text-bone;
-    background-image:
-      radial-gradient(70rem 40rem at 12% -20%, rgba(90, 20, 80, 0.9) 0%, transparent 55%),
-      radial-gradient(60rem 36rem at 92% 10%, rgba(58, 22, 80, 0.95) 0%, transparent 52%),
-      linear-gradient(155deg, #1b0a25 0%, #140819 100%);
-  }
-
   .card-lift:hover {
     @apply -translate-y-2;
     box-shadow:
-      0 60px 120px -50px rgba(88, 17, 65, 0.62),
-      0 4px 10px -2px rgba(88, 17, 65, 0.12),
+      0 60px 120px -50px rgba(45, 74, 59, 0.5),
+      0 4px 10px -2px rgba(45, 74, 59, 0.1),
       inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  .band-ink {
+    @apply relative overflow-hidden text-bone;
+    background-image:
+      radial-gradient(70rem 40rem at 12% -20%, rgba(31, 92, 66, 0.9) 0%, transparent 55%),
+      radial-gradient(60rem 36rem at 92% 10%, rgba(90, 70, 20, 0.75) 0%, transparent 52%),
+      linear-gradient(155deg, #14251d 0%, #0d1713 100%);
   }
 
   /* ---------- Imagery ---------- */
@@ -421,7 +420,7 @@ html.dark .orb-3 {
   .image-frame {
     @apply relative overflow-hidden rounded-[1.75rem] bg-sand;
     box-shadow:
-      0 30px 60px -38px rgba(88, 17, 65, 0.6),
+      0 30px 60px -38px rgba(45, 74, 59, 0.5),
       inset 0 0 0 1px rgba(255, 255, 255, 0.45);
   }
 
@@ -440,10 +439,10 @@ html.dark .orb-3 {
       ),
       linear-gradient(
         180deg,
-        rgba(23, 10, 31, 0) 58%,
-        rgba(23, 10, 31, 0.34) 100%
+        rgba(13, 23, 19, 0) 58%,
+        rgba(13, 23, 19, 0.36) 100%
       ),
-      linear-gradient(300deg, rgba(255, 45, 126, 0.14) 0%, rgba(255, 45, 126, 0) 42%);
+      linear-gradient(300deg, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0) 42%);
   }
 
   .image-frame img {
@@ -490,7 +489,7 @@ html.dark .orb-3 {
 
   .form-input {
     @apply w-full rounded-2xl border border-line bg-white/70 px-4 py-3.5 text-[15px] text-ink placeholder:text-taupe/70 backdrop-blur-sm focus:border-champagne focus:bg-white focus:outline-none focus:ring-4 focus:ring-champagne/15;
-    box-shadow: inset 0 1px 2px rgba(88, 17, 65, 0.05);
+    box-shadow: inset 0 1px 2px rgba(45, 74, 59, 0.05);
     transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
   }
 
@@ -503,7 +502,7 @@ html.dark .orb-3 {
   }
 
   .form-input.input-error {
-    @apply border-rose ring-4 ring-rose/10;
+    @apply border-danger ring-4 ring-danger/10;
   }
 
   .form-input.input-success {
@@ -515,16 +514,16 @@ html.dark .orb-3 {
   }
 
   .field-error {
-    @apply mt-2 flex items-center gap-1.5 text-xs text-rose;
+    @apply mt-2 flex items-center gap-1.5 text-xs text-danger;
   }
 
   .field-error::before {
     content: '!';
-    @apply flex h-4 w-4 items-center justify-center rounded-full border border-rose text-[9px] leading-none;
+    @apply flex h-4 w-4 items-center justify-center rounded-full border border-danger text-[9px] leading-none;
   }
 
   .required {
-    @apply text-rose;
+    @apply text-danger;
   }
 
   .age-hint,
@@ -561,7 +560,7 @@ html.dark .orb-3 {
 
   .text-outline {
     color: transparent;
-    -webkit-text-stroke: 1px rgba(194, 24, 107, 0.5);
+    -webkit-text-stroke: 1px rgba(150, 114, 26, 0.5);
   }
 
   .legal {
@@ -600,8 +599,8 @@ html.dark .orb-3 {
 html.dark .page-hero {
   border-color: rgba(255, 255, 255, 0.1);
   background-image:
-    radial-gradient(60rem 30rem at 88% -30%, rgba(255, 45, 126, 0.24), transparent 60%),
-    radial-gradient(46rem 26rem at 6% 120%, rgba(123, 43, 255, 0.22), transparent 62%),
+    radial-gradient(60rem 30rem at 88% -30%, rgba(212, 175, 55, 0.2), transparent 60%),
+    radial-gradient(46rem 26rem at 6% 120%, rgba(45, 122, 85, 0.24), transparent 62%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
 }
 
@@ -611,21 +610,21 @@ html.dark .lead,
 html.dark .body-copy,
 html.dark .legal p,
 html.dark .legal ul {
-  color: rgba(246, 230, 240, 0.72);
+  color: rgba(232, 239, 232, 0.72);
 }
 
 html.dark .hairline {
-  border-color: #3b2447;
+  border-color: #2c3b32;
 }
 
 html.dark .btn-outline {
   border-color: rgba(255, 255, 255, 0.2);
   background-color: rgba(255, 255, 255, 0.05);
-  color: #fff6fb;
+  color: #fcfaf4;
 }
 
 html.dark .btn-outline:hover {
-  border-color: rgba(255, 45, 126, 0.6);
+  border-color: rgba(212, 175, 55, 0.65);
   background-color: rgba(255, 255, 255, 0.1);
 }
 
@@ -649,7 +648,7 @@ html.dark .card-lift:hover {
 }
 
 html.dark .image-frame {
-  background-color: #26122f;
+  background-color: #16241d;
   box-shadow:
     0 30px 60px -34px rgba(0, 0, 0, 0.8),
     inset 0 0 0 1px rgba(255, 255, 255, 0.08);
@@ -658,69 +657,69 @@ html.dark .image-frame {
 html.dark .form-input {
   border-color: rgba(255, 255, 255, 0.12);
   background-color: rgba(255, 255, 255, 0.06);
-  color: #fff6fb;
+  color: #fcfaf4;
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 html.dark .form-input::placeholder {
-  color: rgba(246, 230, 240, 0.35);
+  color: rgba(232, 239, 232, 0.35);
 }
 
 html.dark .form-input:focus {
-  border-color: #ff2d7e;
+  border-color: rgba(212, 175, 55, 0.8);
   background-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 0 0 4px rgba(255, 45, 126, 0.16);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.18);
 }
 
 html.dark .form-input.input-error {
-  border-color: #ff2d7e;
+  border-color: #ff8a7a;
 }
 
 html.dark .form-input.input-success {
-  border-color: #ff8ac0;
+  border-color: #e5c158;
 }
 
 html.dark .age-hint,
 html.dark .char-count {
-  color: rgba(246, 230, 240, 0.5);
+  color: rgba(232, 239, 232, 0.5);
 }
 
 html.dark .form-input-file {
-  color: rgba(246, 230, 240, 0.7);
+  color: rgba(232, 239, 232, 0.7);
 }
 
 html.dark .form-input-file::file-selector-button {
-  background-color: #ff2d7e;
-  color: #ffffff;
+  background-color: #d4af37;
+  color: #15211b;
 }
 
 html.dark .legal h2,
 html.dark .legal h3,
 html.dark .legal strong {
-  color: #fff6fb;
+  color: #fcfaf4;
 }
 html.dark .eyebrow,
 html.dark .numeral,
 html.dark .file-selected,
 html.dark .legal a {
-  color: #ff7ab1;
+  color: #e5c158;
 }
 
 html.dark .btn-ghost,
 html.dark .link-arrow {
-  color: #fff6fb;
+  color: #fcfaf4;
 }
 
 html.dark .btn-ghost:hover,
 html.dark .link-arrow:hover {
-  color: #ff2d7e;
+  color: #e5c158;
 }
 
-/* Champagne is a deep magenta that loses contrast on the dark canvas. */
+/* Deep gold loses contrast on the dark canvas. */
 html.dark .text-champagne {
-  color: #ff8ac0;
+  color: #e5c158;
 }
 
 html.dark .hover\:text-champagne:hover {
-  color: #ff8ac0;
+  color: #e5c158;
 }

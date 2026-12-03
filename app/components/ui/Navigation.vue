@@ -1,10 +1,10 @@
 <template>
   <div class="relative">
     <!-- Micro bar -->
-    <div class="hidden bg-[radial-gradient(40rem_20rem_at_10%_-40%,#5A1450_0%,transparent_60%),linear-gradient(90deg,#170A1F_0%,#2E1140_55%,#47164E_100%)] text-bone/70 md:block">
+    <div class="hidden bg-[radial-gradient(40rem_20rem_at_10%_-40%,#1F4A36_0%,transparent_60%),linear-gradient(90deg,#0F1D16_0%,#173024_55%,#332A12_100%)] text-bone/70 md:block">
       <div class="wrap flex h-9 items-center justify-between text-[9px] uppercase tracking-luxe">
         <p class="flex items-center gap-2">
-          <span class="inline-block h-1.5 w-1.5 rounded-full bg-rose shadow-[0_0_12px_rgba(255,45,126,0.95)]" aria-hidden="true" />
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_12px_rgba(212,175,55,0.95)]" aria-hidden="true" />
           Rustenburg · North West
         </p>
         <div class="flex items-center gap-7">
@@ -18,7 +18,7 @@
 
     <!-- Main navigation -->
     <nav
-      class="relative border-b border-white/60 bg-pearl/75 shadow-[0_1px_0_rgba(255,45,126,0.08)] backdrop-blur-2xl dark:border-white/10 dark:bg-espresso/80"
+      class="relative border-b border-white/60 bg-pearl/75 shadow-[0_1px_0_rgba(212,175,55,0.12)] backdrop-blur-2xl dark:border-white/10 dark:bg-espresso/80"
       aria-label="Primary"
     >
       <div class="wrap flex h-[76px] items-center justify-between gap-6 lg:h-20">
@@ -44,7 +44,7 @@
           >
             {{ link.label }}
             <span
-              class="absolute inset-x-4 bottom-1 h-0.5 rounded-full bg-[linear-gradient(90deg,#FF2D7E,#7B2BFF,#FF7A45)] shadow-[0_0_10px_rgba(255,45,126,0.6)] transition-transform duration-500 ease-luxe"
+              class="absolute inset-x-4 bottom-1 h-0.5 rounded-full bg-[linear-gradient(90deg,#2D4A3B,#2F7A5A,#D4AF37)] shadow-[0_0_10px_rgba(212,175,55,0.6)] transition-transform duration-500 ease-luxe"
               :class="isActive(link.to) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'"
               aria-hidden="true"
             />

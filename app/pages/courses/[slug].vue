@@ -8,7 +8,7 @@
         class="absolute inset-0 h-full w-full object-cover object-center"
         fetchpriority="high"
       />
-      <div class="absolute inset-0 bg-[radial-gradient(60rem_40rem_at_85%_0%,rgba(123,43,255,0.35),transparent_60%),radial-gradient(50rem_36rem_at_10%_100%,rgba(255,45,126,0.28),transparent_62%),linear-gradient(180deg,rgba(20,8,25,0.28)_0%,rgba(20,8,25,0.66)_55%,#140819_100%)]" aria-hidden="true" />
+      <div class="absolute inset-0 bg-[radial-gradient(60rem_40rem_at_85%_0%,rgba(45,122,85,0.32),transparent_60%),radial-gradient(50rem_36rem_at_10%_100%,rgba(212,175,55,0.24),transparent_62%),linear-gradient(180deg,rgba(13,23,19,0.28)_0%,rgba(13,23,19,0.68)_55%,#0D1713_100%)]" aria-hidden="true" />
       <div class="wrap relative flex min-h-[52vh] flex-col justify-end pb-12 pt-28 sm:pb-16">
         <NuxtLink to="/courses" class="mb-6 inline-flex items-center gap-2 text-[10px] uppercase tracking-luxe text-bone/70 transition-colors hover:text-gold">
           ← All courses

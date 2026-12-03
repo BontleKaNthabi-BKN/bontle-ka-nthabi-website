@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <div
-      class="cursor-pointer rounded-3xl border border-dashed border-line bg-white/40 p-8 text-center backdrop-blur-sm transition-all duration-500 ease-luxe hover:border-champagne hover:bg-white/70 dark:border-white/15 dark:bg-white/[0.03] dark:hover:border-rose/60 dark:hover:bg-white/[0.06]"
+      class="cursor-pointer rounded-3xl border border-dashed border-line bg-white/40 p-8 text-center backdrop-blur-sm transition-all duration-500 ease-luxe hover:border-champagne hover:bg-white/70 dark:border-white/15 dark:bg-white/[0.03] dark:hover:border-gold/60 dark:hover:bg-white/[0.06]"
       :class="{
         'border-champagne bg-champagne/5': isDragOver,
         'cursor-not-allowed opacity-50': disabled
@@ -81,7 +81,7 @@
           </div>
           <button
             type="button"
-            class="ml-3 shrink-0 text-rose transition-colors hover:text-rose/70"
+            class="ml-3 shrink-0 text-danger transition-colors hover:text-danger/70"
             aria-label="Remove file"
             @click="removeFile(index)"
           >
@@ -99,7 +99,7 @@
 
     <!-- Error messages -->
     <div v-if="errors.length" class="mt-4">
-      <div class="rounded-2xl border border-rose/30 bg-rose/10 px-4 py-3 text-rose">
+      <div class="rounded-2xl border border-danger/30 bg-danger/10 px-4 py-3 text-danger">
         <ul class="list-disc space-y-1 pl-5 text-sm">
           <li v-for="(error, index) in errors" :key="index">{{ error }}</li>
         </ul>

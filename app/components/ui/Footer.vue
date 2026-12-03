@@ -1,9 +1,9 @@
 <template>
   <footer
-    class="relative mt-6 overflow-hidden rounded-t-[2.5rem] border-t border-white/15 bg-[radial-gradient(90rem_50rem_at_15%_-10%,#5A1450_0%,transparent_55%),radial-gradient(70rem_40rem_at_95%_10%,#3A1650_0%,transparent_50%),linear-gradient(180deg,#1D0C27_0%,#120715_100%)] text-bone sm:mt-10 sm:rounded-t-[3rem]"
+    class="relative mt-6 overflow-hidden rounded-t-[2.5rem] border-t border-white/15 bg-[radial-gradient(90rem_50rem_at_15%_-10%,#1F4A36_0%,transparent_55%),radial-gradient(70rem_40rem_at_95%_10%,#3A2F12_0%,transparent_50%),linear-gradient(180deg,#12201A_0%,#0A120E_100%)] text-bone sm:mt-10 sm:rounded-t-[3rem]"
   >
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,45,126,0.9),rgba(123,43,255,0.9),rgba(255,122,69,0.9),transparent)]" aria-hidden="true" />
-    <div class="pointer-events-none absolute -top-40 left-1/4 h-80 w-80 rounded-full bg-rose/20 blur-3xl" aria-hidden="true" />
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(45,122,85,0.9),rgba(212,175,55,0.9),rgba(62,140,104,0.9),transparent)]" aria-hidden="true" />
+    <div class="pointer-events-none absolute -top-40 left-1/4 h-80 w-80 rounded-full bg-gold/15 blur-3xl" aria-hidden="true" />
     <div class="wrap relative">
       <!-- Statement -->
       <div class="grid gap-10 border-b border-white/10 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:py-20">
@@ -53,7 +53,7 @@
           <ul class="mt-5 space-y-3 text-sm">
             <li v-for="link in exploreLinks" :key="link.to">
               <NuxtLink :to="link.to" class="group inline-flex items-center gap-2 text-bone/60 transition-colors duration-300 hover:text-bone">
-                <span class="h-px w-0 bg-[linear-gradient(90deg,#FF2D7E,#FF7A45)] transition-all duration-500 ease-luxe group-hover:w-4" aria-hidden="true" />
+                <span class="h-px w-0 bg-[linear-gradient(90deg,#D4AF37,#2F7A5A)] transition-all duration-500 ease-luxe group-hover:w-4" aria-hidden="true" />
                 {{ link.label }}
               </NuxtLink>
             </li>
@@ -68,7 +68,7 @@
                 :to="`/courses/${course.slug}`"
                 class="group inline-flex items-center gap-2 text-bone/60 transition-colors duration-300 hover:text-bone"
               >
-                <span class="h-px w-0 bg-[linear-gradient(90deg,#FF2D7E,#FF7A45)] transition-all duration-500 ease-luxe group-hover:w-4" aria-hidden="true" />
+                <span class="h-px w-0 bg-[linear-gradient(90deg,#D4AF37,#2F7A5A)] transition-all duration-500 ease-luxe group-hover:w-4" aria-hidden="true" />
                 {{ course.name }}
               </NuxtLink>
             </li>
@@ -80,11 +80,11 @@
           <address class="mt-5 space-y-4 text-sm not-italic text-bone/60">
             <p>121 Kerk Street<br />Rustenburg, 2999<br />North West, South Africa</p>
             <p class="space-y-1">
-              <a href="tel:+27638429997" class="block transition-colors hover:text-rose">+27 63 842 9997</a>
-              <a href="tel:+27640586323" class="block transition-colors hover:text-rose">064 058 6323</a>
+              <a href="tel:+27638429997" class="block transition-colors hover:text-gold">+27 63 842 9997</a>
+              <a href="tel:+27640586323" class="block transition-colors hover:text-gold">064 058 6323</a>
             </p>
             <p>
-              <a href="mailto:nthabi@bknbeautyacademy.co.za" class="block break-all text-xs lowercase tracking-normal transition-colors hover:text-rose">
+              <a href="mailto:nthabi@bknbeautyacademy.co.za" class="block break-all text-xs lowercase tracking-normal transition-colors hover:text-gold">
                 nthabi@bknbeautyacademy.co.za
               </a>
             </p>
@@ -99,9 +99,9 @@
       <div class="flex flex-col gap-4 border-t border-white/10 py-7 text-[10px] uppercase tracking-wide text-bone/40 md:flex-row md:items-center md:justify-between">
         <p>&copy; {{ new Date().getFullYear() }} Bontle Ka Nthabi (Pty) Ltd t/a BKN Beauty Academy</p>
         <div class="flex flex-wrap gap-x-6 gap-y-2">
-          <NuxtLink to="/privacy-policy" class="transition-colors hover:text-rose">Privacy Policy</NuxtLink>
-          <NuxtLink to="/terms-and-conditions" class="transition-colors hover:text-rose">Terms &amp; Conditions</NuxtLink>
-          <NuxtLink to="/location" class="transition-colors hover:text-rose">Location</NuxtLink>
+          <NuxtLink to="/privacy-policy" class="transition-colors hover:text-gold">Privacy Policy</NuxtLink>
+          <NuxtLink to="/terms-and-conditions" class="transition-colors hover:text-gold">Terms &amp; Conditions</NuxtLink>
+          <NuxtLink to="/location" class="transition-colors hover:text-gold">Location</NuxtLink>
         </div>
       </div>
     </div>

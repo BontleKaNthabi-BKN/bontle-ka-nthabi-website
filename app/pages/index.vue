@@ -52,9 +52,9 @@
             Directed by Nthabiseng J. Seerane
           </p>
 
-          <div class="pointer-events-none absolute left-1/2 top-1/2 h-[95%] w-[95%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[conic-gradient(from_120deg_at_50%_50%,#FF2D7E,#7B2BFF,#FF7A45,#FF2D7E)] opacity-40 blur-3xl" aria-hidden="true" />
+          <div class="pointer-events-none absolute left-1/2 top-1/2 h-[95%] w-[95%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[conic-gradient(from_120deg_at_50%_50%,#D4AF37,#2F7A5A,#1F5C42,#D4AF37)] opacity-40 blur-3xl" aria-hidden="true" />
 
-          <div class="arch image-frame relative z-10 aspect-[4/5] w-[78%] ring-1 ring-white/60 dark:ring-white/10" style="box-shadow: 0 50px 110px -46px rgba(123, 43, 255, 0.55), 0 30px 70px -40px rgba(255, 45, 126, 0.5), inset 0 1px 0 rgba(255,255,255,0.6);">
+          <div class="arch image-frame relative z-10 aspect-[4/5] w-[78%] ring-1 ring-white/60 dark:ring-white/10" style="box-shadow: 0 50px 110px -46px rgba(45, 122, 85, 0.5), 0 30px 70px -40px rgba(212, 175, 55, 0.45), inset 0 1px 0 rgba(255,255,255,0.6);">
             <img
               src="/images/team/nthabiseng-seerane-ceo.jpg"
               alt="Nthabiseng Seerane, Director and CEO of BKN Beauty Academy"
@@ -63,7 +63,7 @@
             />
           </div>
 
-          <div class="absolute -bottom-8 right-0 z-20 w-[46%] overflow-hidden rounded-[1.75rem] border-[5px] border-white/85 shadow-lift dark:border-[#2A1038]">
+          <div class="absolute -bottom-8 right-0 z-20 w-[46%] overflow-hidden rounded-[1.75rem] border-[5px] border-white/85 shadow-lift dark:border-[#1B3A2B]">
             <div class="image-frame aspect-[3/4]">
               <img
                 src="/images/gallery/makeup-artistry/makeup-artistry-03.jpg"
@@ -73,7 +73,7 @@
             </div>
           </div>
 
-          <div class="absolute -right-2 top-8 z-20 hidden rounded-2xl bg-[linear-gradient(135deg,#FF2D7E,#7B2BFF)] px-4 py-3 text-white shadow-gloss ring-1 ring-white/40 sm:block">
+          <div class="absolute -right-2 top-8 z-20 hidden rounded-2xl bg-[linear-gradient(135deg,#1B3A2B,#2D6B4F)] px-4 py-3 text-white shadow-gloss ring-1 ring-gold/40 sm:block">
             <p class="font-display text-lg font-bold leading-none">Est.</p>
             <p class="mt-1 text-[9px] uppercase tracking-luxe text-white/80">Rustenburg</p>
           </div>
@@ -134,7 +134,7 @@
               class="object-top"
             />
           </div>
-          <div class="absolute -bottom-5 left-8 right-8 rounded-2xl bg-[linear-gradient(135deg,#1B0A25,#3A1247_60%,#5A1450)] px-6 py-4 text-bone shadow-lift ring-1 ring-white/10 sm:left-16 sm:right-16">
+          <div class="absolute -bottom-5 left-8 right-8 rounded-2xl bg-[linear-gradient(135deg,#14251D,#1B3A2B_60%,#3A2F12)] px-6 py-4 text-bone shadow-lift ring-1 ring-white/10 sm:left-16 sm:right-16">
             <p class="font-display text-sm italic">"One More Time, Let's Work!"</p>
             <p class="mt-1 text-[9px] uppercase tracking-luxe opacity-70">Nthabiseng J. Seerane · CEO</p>
           </div>
@@ -230,7 +230,7 @@
               <img :src="course.image" :alt="course.name" loading="lazy" />
               <span class="absolute inset-0 bg-gradient-to-t from-espresso/45 via-espresso/5 to-transparent transition-opacity duration-500 group-hover:opacity-40" aria-hidden="true" />
             </div>
-            <h3 class="mt-4 text-center font-display text-lg text-ink transition-colors duration-300 group-hover:text-champagne dark:text-bone dark:group-hover:text-rose">{{ course.name }}</h3>
+            <h3 class="mt-4 text-center font-display text-lg text-ink transition-colors duration-300 group-hover:text-champagne dark:text-bone dark:group-hover:text-gold">{{ course.name }}</h3>
             <p class="mt-1 text-center text-[10px] uppercase tracking-wide text-taupe dark:text-sand/45">
               R{{ formatPrice(course.price) }}
             </p>
@@ -240,8 +240,8 @@
     </section>
 
     <!-- Credentials band -->
-    <section class="relative overflow-hidden bg-[radial-gradient(70rem_40rem_at_12%_-20%,#5A1450_0%,transparent_55%),radial-gradient(60rem_36rem_at_92%_10%,#3A1650_0%,transparent_52%),linear-gradient(155deg,#1B0A25_0%,#140819_100%)] py-20 text-bone">
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,45,126,0.9),rgba(123,43,255,0.9),rgba(255,122,69,0.9),transparent)]" aria-hidden="true" />
+    <section class="band-ink border-y border-white/10 py-20">
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(45,122,85,0.9),rgba(212,175,55,0.9),rgba(62,140,104,0.9),transparent)]" aria-hidden="true" />
       <div class="wrap grid gap-12 sm:grid-cols-3">
         <div v-for="(item, i) in credentials" :key="item.title" class="sm:border-l sm:border-white/10 sm:pl-10 sm:first:border-l-0 sm:first:pl-0">
           <p class="font-display text-sm italic text-gold">{{ String(i + 1).padStart(2, '0') }}</p>

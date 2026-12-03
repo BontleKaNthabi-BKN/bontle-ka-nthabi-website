@@ -34,10 +34,10 @@
       </div>
 
       <div v-else-if="showError" class="w-full max-w-md card p-8 text-center sm:p-10">
-        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-rose">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-danger">
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            class="h-8 w-8 text-rose"
+            class="h-8 w-8 text-danger"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
