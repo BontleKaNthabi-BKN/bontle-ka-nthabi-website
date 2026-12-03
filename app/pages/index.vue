@@ -191,6 +191,42 @@
       </div>
     </section>
 
+    <!-- Team -->
+    <section class="section">
+      <div class="wrap">
+        <div class="text-center">
+          <p class="eyebrow justify-center">The people</p>
+          <h2 class="display-2 mt-5 text-ink dark:text-bone">Learn from practitioners.</h2>
+          <p class="lead mx-auto mt-5 max-w-xl">
+            Working beauty professionals who teach the standards of the industry — and the heart behind them.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-10 sm:grid-cols-3">
+          <figure v-for="member in team" :key="member.name" class="group text-center">
+            <div class="arch-sm image-frame mx-auto aspect-[3/4] max-w-[260px] bg-sand dark:bg-cocoa">
+              <img v-if="member.image" :src="member.image" :alt="`${member.name}, ${member.role}`" loading="lazy" />
+              <div v-else class="flex h-full items-center justify-center bg-blush dark:bg-cocoa">
+                <span class="font-display text-5xl italic text-espresso/50 dark:text-gold/60">{{ member.initials }}</span>
+              </div>
+            </div>
+            <figcaption>
+              <h3 class="mt-5 font-display text-xl text-ink dark:text-bone">{{ member.name }}</h3>
+              <p class="mt-1 text-[10px] uppercase tracking-luxe text-champagne">{{ member.role }}</p>
+              <p class="mt-2 text-sm text-muted dark:text-sand/60">{{ member.field }}</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="mx-auto mt-12 max-w-2xl text-center text-sm leading-relaxed text-muted dark:text-sand/70">
+          To reach any member of our faculty, call
+          <a href="tel:+27638429997" class="link-line">+27 63 842 9997</a> or email
+          <a href="mailto:nthabi@bknbeautyacademy.co.za" class="link-line break-all">nthabi@bknbeautyacademy.co.za</a>.
+          Individual qualification details are available on request.
+        </p>
+      </div>
+    </section>
+
     <!-- Full courses -->
     <section class="section">
       <div class="wrap">
@@ -285,42 +321,6 @@
           <h3 class="mt-4 font-display text-3xl">{{ item.title }}</h3>
           <p class="mt-3 max-w-xs text-sm leading-relaxed text-bone/60">{{ item.body }}</p>
         </div>
-      </div>
-    </section>
-
-    <!-- Team -->
-    <section class="section">
-      <div class="wrap">
-        <div class="text-center">
-          <p class="eyebrow justify-center">The people</p>
-          <h2 class="display-2 mt-5 text-ink dark:text-bone">Learn from practitioners.</h2>
-          <p class="lead mx-auto mt-5 max-w-xl">
-            Working beauty professionals who teach the standards of the industry — and the heart behind them.
-          </p>
-        </div>
-
-        <div class="mt-14 grid gap-10 sm:grid-cols-3">
-          <figure v-for="member in team" :key="member.name" class="group text-center">
-            <div class="arch-sm image-frame mx-auto aspect-[3/4] max-w-[260px] bg-sand dark:bg-cocoa">
-              <img v-if="member.image" :src="member.image" :alt="`${member.name}, ${member.role}`" loading="lazy" />
-              <div v-else class="flex h-full items-center justify-center bg-blush dark:bg-cocoa">
-                <span class="font-display text-5xl italic text-espresso/50 dark:text-gold/60">{{ member.initials }}</span>
-              </div>
-            </div>
-            <figcaption>
-              <h3 class="mt-5 font-display text-xl text-ink dark:text-bone">{{ member.name }}</h3>
-              <p class="mt-1 text-[10px] uppercase tracking-luxe text-champagne">{{ member.role }}</p>
-              <p class="mt-2 text-sm text-muted dark:text-sand/60">{{ member.field }}</p>
-            </figcaption>
-          </figure>
-        </div>
-
-        <p class="mx-auto mt-12 max-w-2xl text-center text-sm leading-relaxed text-muted dark:text-sand/70">
-          To reach any member of our faculty, call
-          <a href="tel:+27638429997" class="link-line">+27 63 842 9997</a> or email
-          <a href="mailto:nthabi@bknbeautyacademy.co.za" class="link-line break-all">nthabi@bknbeautyacademy.co.za</a>.
-          Individual qualification details are available on request.
-        </p>
       </div>
     </section>
 

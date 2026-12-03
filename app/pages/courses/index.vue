@@ -24,12 +24,50 @@
       </div>
     </section>
 
-    <!-- Full programmes -->
+    <!-- Short courses -->
     <section class="section">
+      <div class="wrap">
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="eyebrow">01 · Short courses</p>
+            <h2 class="display-2 mt-5 text-ink dark:text-bone">One skill at a time.</h2>
+          </div>
+          <p class="max-w-sm text-sm leading-relaxed text-muted dark:text-sand/70">
+            Each short course stands alone — and each one counts as a module toward a full programme.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <NuxtLink
+            v-for="(course, i) in shortCourses"
+            :key="course.slug"
+            :to="`/courses/${course.slug}`"
+            class="group"
+          >
+            <div class="image-frame aspect-[4/5]">
+              <img :src="course.image" :alt="course.name" loading="lazy" />
+              <span class="absolute inset-0 bg-gradient-to-t from-espresso/60 via-transparent to-transparent" aria-hidden="true" />
+              <span class="absolute left-4 top-4 font-display text-sm italic text-bone/80">
+                {{ String(i + 1).padStart(2, '0') }}
+              </span>
+              <span class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                <span class="font-display text-2xl text-bone">{{ course.name }}</span>
+                <span class="text-[10px] uppercase tracking-wide text-gold">R{{ formatPrice(course.price) }}</span>
+              </span>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-muted dark:text-sand/70">{{ course.blurb }}</p>
+            <span class="link-arrow mt-4 inline-flex">View course</span>
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full programmes -->
+    <section class="border-y border-white/50 bg-white/35 py-20 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.03] sm:py-24">
       <div class="wrap">
         <div class="flex items-end justify-between gap-6">
           <div>
-            <p class="eyebrow">01 · Full programmes</p>
+            <p class="eyebrow">02 · Full programmes</p>
             <h2 class="display-2 mt-5 text-ink dark:text-bone">Go all the way.</h2>
           </div>
         </div>
@@ -82,44 +120,6 @@
                 <span class="link-arrow ml-auto">View course</span>
               </div>
             </div>
-          </NuxtLink>
-        </div>
-      </div>
-    </section>
-
-    <!-- Short courses -->
-    <section class="border-y border-white/50 bg-white/35 py-20 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.03] sm:py-24">
-      <div class="wrap">
-        <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p class="eyebrow">02 · Short courses</p>
-            <h2 class="display-2 mt-5 text-ink dark:text-bone">One skill at a time.</h2>
-          </div>
-          <p class="max-w-sm text-sm leading-relaxed text-muted dark:text-sand/70">
-            Each short course stands alone — and each one counts as a module toward a full programme.
-          </p>
-        </div>
-
-        <div class="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          <NuxtLink
-            v-for="(course, i) in shortCourses"
-            :key="course.slug"
-            :to="`/courses/${course.slug}`"
-            class="group"
-          >
-            <div class="image-frame aspect-[4/5]">
-              <img :src="course.image" :alt="course.name" loading="lazy" />
-              <span class="absolute inset-0 bg-gradient-to-t from-espresso/60 via-transparent to-transparent" aria-hidden="true" />
-              <span class="absolute left-4 top-4 font-display text-sm italic text-bone/80">
-                {{ String(i + 1).padStart(2, '0') }}
-              </span>
-              <span class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
-                <span class="font-display text-2xl text-bone">{{ course.name }}</span>
-                <span class="text-[10px] uppercase tracking-wide text-gold">R{{ formatPrice(course.price) }}</span>
-              </span>
-            </div>
-            <p class="mt-4 text-sm leading-relaxed text-muted dark:text-sand/70">{{ course.blurb }}</p>
-            <span class="link-arrow mt-4 inline-flex">View course</span>
           </NuxtLink>
         </div>
       </div>
