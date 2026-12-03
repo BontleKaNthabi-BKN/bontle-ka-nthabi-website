@@ -1,6 +1,12 @@
 <template>
   <div class="form-container">
     <form @submit.prevent="submitContact" novalidate>
+      <!-- Honeypot: off-screen, hidden from real users. Bots that fill it in are dropped server-side. -->
+      <div style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+        <label for="contact-website">Website</label>
+        <input id="contact-website" v-model="form.website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
       <!-- Full Name Field -->
       <div class="form-field">
         <label for="fullName" class="form-label">
@@ -154,6 +160,8 @@ interface ContactFormData {
   subject: string;
   phone: string;
   message: string;
+  /** Honeypot — real users leave this blank. */
+  website: string;
 }
 
 interface FieldErrors {
@@ -170,7 +178,8 @@ const form = reactive<ContactFormData>({
   email: '',
   subject: '',
   phone: '',
-  message: ''
+  message: '',
+  website: ''
 });
 
 const errors = ref<string[]>([]);
@@ -433,6 +442,7 @@ const submitContact = async () => {
     formDataToSend.append('phone', form.phone.trim());
     formDataToSend.append('message', form.message.trim());
     formDataToSend.append('recaptchaToken', recaptchaToken);
+    formDataToSend.append('website', form.website);
 
     if (fileData.value) {
       formDataToSend.append('attachment', fileData.value, fileData.value.name);
@@ -450,7 +460,8 @@ const submitContact = async () => {
         email: '',
         subject: '',
         phone: '',
-        message: ''
+        message: '',
+        website: ''
       });
       fieldTouched.value = {
         fullName: false,

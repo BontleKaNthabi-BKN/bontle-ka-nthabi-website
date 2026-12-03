@@ -1,13 +1,14 @@
-// Email service for the beauty academy website
+// Email service for the beauty academy website.
+//
+// Templating, applicant confirmation emails and file attachments live here; the
+// actual transport (provider selection, Resend-first/Gmail-SMTP fallback, REST
+// providers, anti-spam and development simulation) is delegated to ./email — the
+// same sending layer used by the sibling Zero11 site.
 
 import { promises as fsPromises } from 'fs';
 import { resolve } from 'path';
-import type { EmailConfig, FormSubmissionResult } from '../../app/types/api-types';
-import type { EmailMessage, EmailSendResult } from './email-providers/types';
-import { sendViaMailerSend } from './email-providers/mailersend';
-import { sendViaMailgun } from './email-providers/mailgun';
-import { sendViaSendGrid } from './email-providers/sendgrid';
-import { sendViaSes } from './email-providers/ses';
+import type { FormSubmissionResult } from '../../app/types/api-types';
+import { sendEmail, type EmailAttachment } from './email';
 import { logger } from './logger';
 
 interface EmailTemplate {
@@ -16,121 +17,85 @@ interface EmailTemplate {
   text: string;
 }
 
-const KNOWN_PROVIDERS = ['mailersend', 'mailgun', 'sendgrid', 'ses'] as const;
-
-/**
- * Validates a raw provider string, falling back to MailerSend (with a warning) if unrecognized.
- * @param rawProvider The raw EMAIL_PROVIDER config value
- * @returns A validated provider name
- */
-export function resolveEmailProvider(rawProvider: string): EmailConfig['provider'] {
-  if ((KNOWN_PROVIDERS as readonly string[]).includes(rawProvider)) {
-    return rawProvider as EmailConfig['provider'];
-  }
-  logger.warn(`Unrecognized EMAIL_PROVIDER "${rawProvider}", falling back to mailersend`, { rawProvider });
-  return 'mailersend';
+/** A form-notification attachment as the API routes supply it. */
+export interface FormAttachment {
+  buffer: Buffer;
+  name: string;
 }
 
-/**
- * Checks whether the configured provider has the credentials it needs to send.
- * @param config Email configuration
- * @returns True if the active provider's required fields are present
- */
-export function hasEmailCredentials(config: EmailConfig): boolean {
-  switch (config.provider) {
-    case 'mailgun':
-      return !!(config.mailgun.apiKey && config.mailgun.domain);
-    case 'sendgrid':
-      return !!config.sendgrid.apiKey;
-    case 'ses':
-      return !!(config.ses.accessKeyId && config.ses.secretAccessKey && config.ses.region);
-    case 'mailersend':
-    default:
-      return !!config.mailersend.apiKey;
+/** Guess a MIME type from a filename so REST providers label attachments correctly. */
+function mimeTypeFor(name: string): string {
+  const ext = name.split('.').pop()?.toLowerCase() || '';
+  switch (ext) {
+    case 'pdf': return 'application/pdf';
+    case 'jpg':
+    case 'jpeg': return 'image/jpeg';
+    case 'png': return 'image/png';
+    case 'doc': return 'application/msword';
+    case 'docx': return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+    default: return 'application/octet-stream';
   }
 }
 
-/**
- * Sends an email via the configured provider.
- * @param config Email configuration (selects the provider and holds its credentials)
- * @param message Provider-agnostic email content
- * @returns Promise<EmailSendResult> indicating success or failure
- */
-async function dispatchEmail(config: EmailConfig, message: EmailMessage): Promise<EmailSendResult> {
-  switch (config.provider) {
-    case 'mailgun':
-      return sendViaMailgun(message, config.mailgun.apiKey, config.mailgun.domain);
-    case 'sendgrid':
-      return sendViaSendGrid(message, config.sendgrid.apiKey);
-    case 'ses':
-      return sendViaSes(message, config.ses);
-    case 'mailersend':
-    default:
-      return sendViaMailerSend(message, config.mailersend.apiKey);
-  }
+function toEmailAttachments(attachments?: FormAttachment[]): EmailAttachment[] | undefined {
+  if (!attachments || attachments.length === 0) return undefined;
+  return attachments.map(a => ({ buffer: a.buffer, name: a.name, type: mimeTypeFor(a.name) }));
 }
 
 /**
- * Sends a form submission notification via email
- * @param config Email configuration
- * @param recipientEmail Email address of the recipient
+ * Compose the "From" header. DEFAULT_EMAIL_FROM (Zero11-style) wins; otherwise the
+ * project's EMAIL_FROM_EMAIL/EMAIL_FROM_NAME pair is used. A value that already
+ * contains "<...>" is passed through unchanged.
+ */
+function resolveFrom(): string | undefined {
+  const configured = process.env.DEFAULT_EMAIL_FROM || process.env.EMAIL_FROM_EMAIL;
+  if (!configured) return undefined;
+  if (configured.includes('<')) return configured;
+  const name = process.env.EMAIL_FROM_NAME || 'BKN Beauty Academy';
+  return `${name} <${configured}>`;
+}
+
+/**
+ * Sends a form submission notification via email.
+ * @param recipientEmail Admin address the notification goes to
  * @param formData Form data to include in the email
  * @param formType Type of form ('application', 'contact', or 'enquiry')
- * @param attachments Optional array of file attachments
- * @returns Promise<FormSubmissionResult> indicating success or failure
+ * @param attachments Optional file attachments (student application documents)
+ * @param spamIdentifier Optional per-sender key for rate limiting (client IP)
  */
 export async function sendFormNotification(
-  config: EmailConfig,
   recipientEmail: string,
   formData: any,
   formType: 'application' | 'contact' | 'enquiry',
-  attachments?: { buffer: Buffer; name: string }[]
+  attachments?: FormAttachment[],
+  spamIdentifier?: string
 ): Promise<FormSubmissionResult> {
   try {
     const template = await createEmailTemplate(formData, formType);
 
-    const message: EmailMessage = {
+    const result = await sendEmail({
       to: recipientEmail,
       subject: template.subject,
       html: template.html,
       text: template.text,
-      fromEmail: config.fromEmail,
-      fromName: config.fromName,
-      attachments
-    };
-
-    const result = await dispatchEmail(config, message);
+      from: resolveFrom(),
+      attachments: toEmailAttachments(attachments),
+      spamIdentifier,
+    });
 
     if (!result.success) {
-      logger.error(`Failed to send email to ${recipientEmail}`, {
-        error: result.error,
-        formType,
-        provider: config.provider
-      });
-
-      return {
-        success: false,
-        submissionId: '', // Will be set by caller
-        emailSent: false,
-        driveStored: false,
-        errors: [`Email sending failed: ${result.error}`]
-      };
+      logger.error(`Failed to send email to ${recipientEmail}`, { formType });
+      return { success: false, submissionId: '', emailSent: false, driveStored: false, errors: ['Email sending failed'] };
     }
 
     logger.info(`Email sent successfully to ${recipientEmail}`, {
       messageId: result.messageId,
       formType,
-      provider: config.provider,
       recipient: recipientEmail,
       attachmentsCount: attachments?.length || 0
     });
 
-    return {
-      success: true,
-      submissionId: '', // Will be set by caller
-      emailSent: true,
-      driveStored: false // This will be updated by caller
-    };
+    return { success: true, submissionId: '', emailSent: true, driveStored: false };
   } catch (error: any) {
     logger.error(`Failed to send email to ${recipientEmail}`, {
       error: error.message,
@@ -140,7 +105,7 @@ export async function sendFormNotification(
 
     return {
       success: false,
-      submissionId: '', // Will be set by caller
+      submissionId: '',
       emailSent: false,
       driveStored: false,
       errors: [`Email sending failed: ${error.message}`]
@@ -236,20 +201,20 @@ async function createEmailTemplate(formData: any, formType: 'application' | 'con
 }
 
 /**
- * Sends a confirmation email to the form submitter
- * @param config Email configuration
+ * Sends a confirmation email to the form submitter.
  * @param recipientEmail Email address of the form submitter
  * @param submissionId Unique ID of the submission
  * @param formType Type of form ('application' or 'enquiry')
  * @param fullName Optional full name of the recipient
+ * @param spamIdentifier Optional per-sender key for rate limiting (client IP)
  * @returns Promise<boolean> indicating success or failure
  */
 export async function sendConfirmationEmail(
-  config: EmailConfig,
   recipientEmail: string,
   submissionId: string,
   formType: 'application' | 'enquiry',
-  fullName?: string
+  fullName?: string,
+  spamIdentifier?: string
 ): Promise<boolean> {
   try {
     // Load and fill the confirmation template
@@ -262,33 +227,24 @@ export async function sendConfirmationEmail(
 
     const subject = `Your ${formType === 'application' ? 'Application' : 'Enquiry'} Has Been Received`;
 
-    const message: EmailMessage = {
+    const result = await sendEmail({
       to: recipientEmail,
       subject,
       html,
       text,
-      fromEmail: config.fromEmail,
-      fromName: config.fromName
-    };
-
-    const result = await dispatchEmail(config, message);
+      from: resolveFrom(),
+      spamIdentifier,
+    });
 
     if (!result.success) {
-      logger.error(`Failed to send confirmation email to ${recipientEmail}`, {
-        error: result.error,
-        submissionId,
-        formType,
-        provider: config.provider
-      });
-
+      logger.error(`Failed to send confirmation email to ${recipientEmail}`, { submissionId, formType });
       return false;
     }
 
     logger.info(`Confirmation email sent to ${recipientEmail}`, {
       messageId: result.messageId,
       submissionId,
-      formType,
-      provider: config.provider
+      formType
     });
 
     return true;

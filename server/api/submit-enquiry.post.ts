@@ -4,16 +4,22 @@ import { validateEnquiry } from '../utils/form-validator';
 import { isDuplicateSubmission, recordSubmission } from '../utils/duplicate-checker';
 import { logger } from '../utils/logger';
 import { verifyRecaptcha } from '../utils/recaptcha';
-import { sendFormNotification, sendConfirmationEmail, hasEmailCredentials, resolveEmailProvider } from '../utils/email-service';
+import { sendFormNotification, sendConfirmationEmail } from '../utils/email-service';
 import type { SubmitEnquiryRequest, SubmitResponse } from '~/app/types/form-types';
 
 export default defineEventHandler(async (event) => {
   try {
     // Get request body
-    const body = await readBody(event) as SubmitEnquiryRequest;
+    const body = await readBody(event) as SubmitEnquiryRequest & { website?: string };
 
-    // Get client IP for duplicate checking
+    // Get client IP for duplicate checking and email rate limiting
     const clientIP = getRequestIP(event) || 'unknown';
+
+    // Honeypot: silently accept but drop obvious bots.
+    if (body?.website) {
+      logger.info('Enquiry honeypot triggered; dropping submission', { ip: clientIP });
+      return { success: true, message: 'Enquiry submitted successfully' } satisfies SubmitResponse;
+    }
 
     // Validate request body
     if (!body) {
@@ -110,73 +116,35 @@ export default defineEventHandler(async (event) => {
     // Record the submission to prevent duplicates
     await recordSubmission(submissionId, body.email, clientIP);
 
-    // Process the submission with email integration
+    // Resolve the admin recipient the notification goes to.
     const config = useRuntimeConfig();
+    const adminEmail = config.adminEmail || process.env.ADMIN_EMAIL || process.env.DEFAULT_EMAIL_TO || 'admin@bknbeautyacademy.co.za';
 
-    // Prepare email configuration
-    const emailConfig = {
-      provider: resolveEmailProvider(config.emailProvider),
-      fromEmail: config.emailFromEmail,
-      fromName: config.emailFromName,
-      mailersend: { apiKey: config.mailersendApiKey },
-      mailgun: { apiKey: config.mailgunApiKey, domain: config.mailgunDomain },
-      sendgrid: { apiKey: config.sendgridApiKey },
-      ses: {
-        accessKeyId: config.awsSesAccessKeyId,
-        secretAccessKey: config.awsSesSecretAccessKey,
-        region: config.awsSesRegion
-      }
-    };
-
-    // Send notification email
+    // Send notification email. The transport layer (./email) picks the provider,
+    // enforces anti-spam limits, and in development simulates a successful send
+    // when no provider is configured.
     let emailResult = { success: false, emailSent: false };
-    if (hasEmailCredentials(emailConfig)) {
-      try {
-        // Add submission ID to form data for email
-        const formDataWithEmail = {
-          ...body,
-          submissionId
-        };
-
-        emailResult = await sendFormNotification(
-          emailConfig,
-          config.adminEmail || 'admin@bknbeautyacademy.co.za',
-          formDataWithEmail,
-          'enquiry'
-        );
-      } catch (error: any) {
-        logger.error('Failed to send notification email', {
-          error: error.message,
-          submissionId,
-          email: body.email
-        });
-        emailResult = { success: false, emailSent: false };
-      }
-    } else {
-      logger.warn('Email credentials not configured, skipping email notification', {
+    try {
+      const formDataWithEmail = { ...body, submissionId };
+      emailResult = await sendFormNotification(adminEmail, formDataWithEmail, 'enquiry', undefined, clientIP);
+    } catch (error: any) {
+      logger.error('Failed to send notification email', {
+        error: error.message,
         submissionId,
         email: body.email
       });
+      emailResult = { success: false, emailSent: false };
     }
 
-    // Send confirmation email to the user
-    let confirmationSent = false;
-    if (hasEmailCredentials(emailConfig)) {
-      try {
-        confirmationSent = await sendConfirmationEmail(
-          emailConfig,
-          body.email,
-          submissionId,
-          'enquiry',
-          body.fullName
-        );
-      } catch (error: any) {
-        logger.error('Failed to send confirmation email', {
-          error: error.message,
-          submissionId,
-          email: body.email
-        });
-      }
+    // Send confirmation email to the user (best effort — never blocks success).
+    try {
+      await sendConfirmationEmail(body.email, submissionId, 'enquiry', body.fullName, clientIP);
+    } catch (error: any) {
+      logger.error('Failed to send confirmation email', {
+        error: error.message,
+        submissionId,
+        email: body.email
+      });
     }
 
     // Determine overall success based on email results
