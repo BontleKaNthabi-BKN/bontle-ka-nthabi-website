@@ -24,13 +24,19 @@
       <div class="wrap flex h-[76px] items-center justify-between gap-6 lg:h-20">
         <NuxtLink
           to="/"
-          class="group flex shrink-0 items-center rounded-2xl bg-white/90 px-3 py-2 shadow-[0_12px_30px_-18px_rgba(88,17,65,0.65)] ring-1 ring-black/5 backdrop-blur-md transition-transform duration-700 ease-luxe hover:-translate-y-0.5"
+          class="group relative flex shrink-0 items-center py-1.5"
           aria-label="BKN Beauty Academy home"
         >
+          <span
+            class="logo-aura pointer-events-none absolute left-1/2 top-1/2 h-[170%] w-[130%] -translate-x-1/2 -translate-y-1/2"
+            aria-hidden="true"
+          />
           <img
-            src="/images/logo.png"
+            src="/images/brand/logo-mark-sm.png"
             alt="BKN Beauty Academy"
-            class="h-11 w-auto object-contain transition-transform duration-700 ease-luxe group-hover:scale-[1.03] sm:h-12"
+            width="331"
+            height="180"
+            class="logo-lockup relative h-12 w-auto max-w-none object-contain transition-transform duration-700 ease-luxe group-hover:scale-[1.04] sm:h-14"
           />
         </NuxtLink>
 

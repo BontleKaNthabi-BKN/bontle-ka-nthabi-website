@@ -463,6 +463,33 @@ html.dark .orb-3 {
     border-radius: clamp(5rem, 9vw, 9rem) clamp(5rem, 9vw, 9rem) 1.5rem 1.5rem;
   }
 
+  /* ---------- Logo lockup ----------
+     The mark is a transparent PNG, so it sits directly on the surface.
+     A soft aura and edge glow carry it on dark backgrounds instead of a
+     white chip. */
+
+  .logo-lockup {
+    filter: drop-shadow(0 10px 20px rgba(45, 74, 59, 0.18));
+  }
+
+  html.dark .logo-lockup {
+    filter:
+      drop-shadow(0 0 1px rgba(252, 250, 244, 0.4))
+      drop-shadow(0 0 18px rgba(212, 175, 55, 0.32))
+      brightness(1.1)
+      saturate(1.06);
+  }
+
+  .logo-aura {
+    background: radial-gradient(closest-side, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0));
+    opacity: 0.9;
+  }
+
+  html.dark .logo-aura {
+    background: radial-gradient(closest-side, rgba(212, 175, 55, 0.34), rgba(212, 175, 55, 0));
+    opacity: 1;
+  }
+
   /* ---------- Marquee ---------- */
 
   .marquee {
