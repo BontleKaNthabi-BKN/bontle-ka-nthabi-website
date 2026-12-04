@@ -50,9 +50,9 @@
               <span class="absolute left-4 top-4 font-display text-sm italic text-bone/80">
                 {{ String(i + 1).padStart(2, '0') }}
               </span>
-              <span class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+              <span class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
                 <span class="font-display text-2xl text-bone">{{ course.name }}</span>
-                <span class="text-[10px] uppercase tracking-wide text-gold">R{{ formatPrice(course.price) }}</span>
+                <span class="shrink-0 rounded-full bg-espresso/80 px-3 py-1 font-display text-sm font-semibold tracking-wide text-gold shadow-sm backdrop-blur-sm">R{{ formatPrice(course.price) }}</span>
               </span>
             </div>
             <p class="mt-4 text-sm leading-relaxed text-muted dark:text-sand/70">{{ course.blurb }}</p>
