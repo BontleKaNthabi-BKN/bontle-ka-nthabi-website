@@ -53,6 +53,9 @@ coverage
 .output
 .dist
 
+# Netlify (Nitro netlify preset output + local Netlify CLI state)
+.netlify
+
 # Temporary files
 tmp/
 temp/
