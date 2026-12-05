@@ -18,4 +18,5 @@
   # exists in Node 22+. On Node 20 the build dies with
   # "TypeError: trustedFunctions.difference is not a function".
   NODE_VERSION = "22"
-  PNPM_VERSION = "10"
+  # pnpm version is pinned via package.json "packageManager" (Corepack); Netlify
+  # has no PNPM_VERSION variable.
