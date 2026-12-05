@@ -344,7 +344,14 @@
             :class="i === 0 ? 'col-span-2 row-span-2' : ''"
           >
             <div class="image-frame h-full w-full" :class="i === 0 ? 'aspect-square sm:aspect-auto sm:h-full' : 'aspect-square'">
-              <img :src="src" alt="Student work at BKN Beauty Academy" loading="lazy" />
+              <img
+                :src="`${src.slice(0, -5)}-sm.webp`"
+                :srcset="`${src.slice(0, -5)}-sm.webp 640w, ${src} 1280w`"
+                :sizes="i === 0 ? '(min-width: 640px) 50vw, 90vw' : '(min-width: 640px) 25vw, 45vw'"
+                alt="Student work at BKN Beauty Academy"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <span class="absolute inset-0 rounded-[1.75rem] bg-espresso/0 transition-colors duration-500 group-hover:bg-espresso/15" aria-hidden="true" />
           </NuxtLink>

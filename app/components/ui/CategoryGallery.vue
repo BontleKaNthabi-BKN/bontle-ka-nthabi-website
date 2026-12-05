@@ -24,10 +24,10 @@
           :aria-label="`View ${title} image ${i + 1} of ${images.length}`"
           @click="open(i)"
         >
+          <!-- Thumbnails always load the small 640w variant (~38KB). The full
+               image is only fetched by the lightbox below, on click. -->
           <img
-            :src="src"
-            :srcset="`${src.slice(0, -5)}-sm.webp 640w, ${src} 1280w`"
-            sizes="(min-width: 1024px) 360px, (min-width: 640px) 30vw, 45vw"
+            :src="`${src.slice(0, -5)}-sm.webp`"
             :alt="`${title} — student work ${i + 1}`"
             loading="lazy"
             decoding="async"
