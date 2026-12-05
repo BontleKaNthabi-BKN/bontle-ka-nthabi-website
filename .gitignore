@@ -56,6 +56,9 @@ coverage
 # Netlify (Nitro netlify preset output + local Netlify CLI state)
 .netlify
 
+# Local static bundle for manual drag-and-drop deploys
+netlify-static
+
 # Temporary files
 tmp/
 temp/
