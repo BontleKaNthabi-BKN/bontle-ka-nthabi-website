@@ -26,6 +26,8 @@
         >
           <img
             :src="src"
+            :srcset="`${src.slice(0, -5)}-sm.webp 640w, ${src} 1280w`"
+            sizes="(min-width: 1024px) 360px, (min-width: 640px) 30vw, 45vw"
             :alt="`${title} — student work ${i + 1}`"
             loading="lazy"
             decoding="async"

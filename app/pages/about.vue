@@ -34,7 +34,7 @@
 
             <div class="arch-sm image-frame relative aspect-[4/5]">
               <img
-                src="/images/team/nthabiseng-seerane-ceo.jpg"
+                src="/images/team/nthabiseng-seerane-ceo.webp"
                 alt="Nthabiseng Seerane, Director and CEO"
                 loading="lazy"
                 class="object-top"
@@ -191,21 +191,21 @@ const faculty = [
     name: 'Nthabiseng Seerane',
     role: 'Director & CEO',
     field: 'Founder & facilitator',
-    image: '/images/team/nthabiseng-seerane-ceo.jpg',
+    image: '/images/team/nthabiseng-seerane-ceo.webp',
     initials: 'NS'
   },
   {
     name: 'Koketso Berries',
     role: 'Makeup Artistry',
     field: 'Makeup artist & trainer',
-    image: '/images/team/koketso-berries-makeup.jpg',
+    image: '/images/team/koketso-berries-makeup.webp',
     initials: 'KB'
   },
   {
     name: 'Shudufhadzo Rothodi',
     role: 'Nail Technology',
     field: 'Nail technician & trainer',
-    image: '/images/team/shudufhadzo-rothodi-nail.png',
+    image: '/images/team/shudufhadzo-rothodi-nail.webp',
     initials: 'SR'
   },
   {

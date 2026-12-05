@@ -51,7 +51,7 @@
             <figure class="mt-8 max-w-xs">
               <div class="image-frame aspect-[4/5] ring-1 ring-white/15">
                 <img
-                  src="/images/gallery/student-achievements/student-achievements-01.jpg"
+                  src="/images/gallery/student-achievements/student-achievements-01.webp"
                   alt="BKN Beauty Academy 2025 graduation"
                   loading="lazy"
                 />

@@ -13,7 +13,7 @@ export interface GalleryCategory {
 function images(slug: string, count: number): string[] {
   return Array.from({ length: count }, (_, i) => {
     const n = String(i + 1).padStart(2, '0');
-    return `/images/gallery/${slug}/${slug}-${n}.jpg`;
+    return `/images/gallery/${slug}/${slug}-${n}.webp`;
   });
 }
 

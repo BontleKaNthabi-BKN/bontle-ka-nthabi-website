@@ -131,7 +131,7 @@
         <div class="relative">
           <div class="image-frame aspect-[4/3]">
             <img
-              src="/images/gallery/workshop-sessions/workshop-sessions-01.jpg"
+              src="/images/gallery/workshop-sessions/workshop-sessions-01.webp"
               alt="Specialized workshop session at BKN Beauty Academy"
               loading="lazy"
             />

@@ -51,7 +51,7 @@
 
           <div class="arch image-frame relative z-10 aspect-[4/5] w-[78%] ring-1 ring-white/60 dark:ring-white/10" style="box-shadow: 0 50px 110px -46px rgba(45, 122, 85, 0.5), 0 30px 70px -40px rgba(212, 175, 55, 0.45), inset 0 1px 0 rgba(255,255,255,0.6);">
             <img
-              src="/images/team/nthabiseng-seerane-ceo.jpg"
+              src="/images/team/nthabiseng-seerane-ceo.webp"
               alt="Nthabiseng Seerane, Director and CEO of BKN Beauty Academy"
               class="object-top"
               fetchpriority="high"
@@ -61,7 +61,7 @@
           <div class="absolute -bottom-8 right-0 z-20 w-[46%] overflow-hidden rounded-[1.75rem] border-[5px] border-white/85 shadow-lift dark:border-[#1B3A2B]">
             <div class="image-frame aspect-[3/4]">
               <img
-                src="/images/gallery/makeup-artistry/makeup-artistry-03.jpg"
+                src="/images/gallery/makeup-artistry/makeup-artistry-03.webp"
                 alt="Makeup artistry by a BKN student"
                 loading="lazy"
               />
@@ -135,7 +135,7 @@
 
             <div class="arch-sm image-frame relative aspect-[4/5]">
               <img
-                src="/images/team/nthabiseng-seerane-ceo.jpg"
+                src="/images/team/nthabiseng-seerane-ceo.webp"
                 alt="Nthabiseng Seerane, founder of BKN Beauty Academy"
                 loading="lazy"
                 class="object-top"
@@ -401,14 +401,14 @@ const team = [
     name: 'Koketso Berries',
     role: 'Makeup Artistry',
     field: 'Makeup artist & trainer',
-    image: '/images/team/koketso-berries-makeup.jpg',
+    image: '/images/team/koketso-berries-makeup.webp',
     initials: 'KB'
   },
   {
     name: 'Shudufhadzo Rothodi',
     role: 'Nail Technology',
     field: 'Nail technician & trainer',
-    image: '/images/team/shudufhadzo-rothodi-nail.png',
+    image: '/images/team/shudufhadzo-rothodi-nail.webp',
     initials: 'SR'
   },
   {
@@ -437,11 +437,11 @@ const credentials = [
 ];
 
 const previewImages = [
-  '/images/gallery/makeup-artistry/makeup-artistry-03.jpg',
-  '/images/gallery/nail-technology/nail-technology-03.jpg',
-  '/images/gallery/student-work-showcase/student-work-showcase-05.jpg',
-  '/images/gallery/workshop-sessions/workshop-sessions-01.jpg',
-  '/images/gallery/makeup-artistry/makeup-artistry-07.jpg'
+  '/images/gallery/makeup-artistry/makeup-artistry-03.webp',
+  '/images/gallery/nail-technology/nail-technology-03.webp',
+  '/images/gallery/student-work-showcase/student-work-showcase-05.webp',
+  '/images/gallery/workshop-sessions/workshop-sessions-01.webp',
+  '/images/gallery/makeup-artistry/makeup-artistry-07.webp'
 ];
 
 setCustomSeoMeta({

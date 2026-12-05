@@ -47,7 +47,7 @@ export const shortCourses: ShortCourse[] = [
     registrationFee: 500,
     icon: '💄',
     blurb: 'Professional makeup application for bridal, fashion, photographic and everyday looks.',
-    image: '/images/gallery/makeup-artistry/makeup-artistry-01.jpg'
+    image: '/images/gallery/makeup-artistry/makeup-artistry-01.webp'
   },
   {
     id: 'nail-technology',
@@ -57,7 +57,7 @@ export const shortCourses: ShortCourse[] = [
     registrationFee: 500,
     icon: '💅',
     blurb: 'Manicure, pedicure, gel and acrylic techniques, plus creative nail art designs.',
-    image: '/images/gallery/nail-technology/nail-technology-01.jpg'
+    image: '/images/gallery/nail-technology/nail-technology-01.webp'
   },
   {
     id: 'eyelashes',
@@ -67,7 +67,7 @@ export const shortCourses: ShortCourse[] = [
     registrationFee: 500,
     icon: '👁️',
     blurb: 'Classic and volume eyelash extension application, care and removal.',
-    image: '/images/gallery/makeup-artistry/makeup-artistry-05.jpg'
+    image: '/images/gallery/makeup-artistry/makeup-artistry-05.webp'
   },
   {
     id: 'waxing',
@@ -77,7 +77,7 @@ export const shortCourses: ShortCourse[] = [
     registrationFee: 500,
     icon: '🪒',
     blurb: 'Safe, professional hair-removal techniques for face and body.',
-    image: '/images/gallery/student-work-showcase/student-work-showcase-01.jpg'
+    image: '/images/gallery/student-work-showcase/student-work-showcase-01.webp'
   },
   {
     id: 'facial',
@@ -87,7 +87,7 @@ export const shortCourses: ShortCourse[] = [
     registrationFee: 500,
     icon: '🧖',
     blurb: 'Skin analysis, cleansing, exfoliation and facial treatment routines.',
-    image: '/images/gallery/student-work-showcase/student-work-showcase-02.jpg'
+    image: '/images/gallery/student-work-showcase/student-work-showcase-02.webp'
   },
   {
     id: 'massage',
@@ -97,7 +97,7 @@ export const shortCourses: ShortCourse[] = [
     registrationFee: 500,
     icon: '💆',
     blurb: 'Relaxation and therapeutic massage fundamentals and practice.',
-    image: '/images/gallery/student-work-showcase/student-work-showcase-03.jpg'
+    image: '/images/gallery/student-work-showcase/student-work-showcase-03.webp'
   }
 ];
 
@@ -113,7 +113,7 @@ export const fullCourses: FullCourse[] = [
     moduleMode: 'choose',
     blurb: 'A focused programme: choose any three short courses as your modules.',
     includes: ['3 short-course modules of your choice'],
-    image: '/images/gallery/student-work-showcase/student-work-showcase-04.jpg'
+    image: '/images/gallery/student-work-showcase/student-work-showcase-04.webp'
   },
   {
     id: '6-month',
@@ -126,7 +126,7 @@ export const fullCourses: FullCourse[] = [
     moduleMode: 'choose',
     blurb: 'A broader programme: choose any four short courses as your modules.',
     includes: ['4 short-course modules of your choice'],
-    image: '/images/gallery/makeup-artistry/makeup-artistry-02.jpg'
+    image: '/images/gallery/makeup-artistry/makeup-artistry-02.webp'
   },
   {
     id: 'full-course',
@@ -139,7 +139,7 @@ export const fullCourses: FullCourse[] = [
     moduleMode: 'all',
     blurb: 'The complete programme covering all six disciplines over eleven months.',
     includes: ['All six short courses', 'Starter kit', 'Uniform', 'Free registration'],
-    image: '/images/gallery/nail-technology/nail-technology-02.jpg'
+    image: '/images/gallery/nail-technology/nail-technology-02.webp'
   }
 ];
 
