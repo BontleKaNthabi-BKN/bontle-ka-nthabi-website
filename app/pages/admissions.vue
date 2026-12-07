@@ -18,7 +18,7 @@
     </section>
 
     <!-- Requirements & process -->
-    <section class="section">
+    <section class="section pt-16 pb-16 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
       <div class="wrap grid gap-14 lg:grid-cols-2 lg:gap-20">
         <div>
           <p class="eyebrow">01 · Requirements</p>
@@ -74,7 +74,7 @@
     </section>
 
     <!-- Fees & support -->
-    <section class="section">
+    <section class="section pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
       <div class="wrap">
         <div class="max-w-xl">
           <p class="eyebrow">04 · Fees &amp; support</p>

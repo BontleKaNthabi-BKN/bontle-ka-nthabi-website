@@ -82,7 +82,7 @@
             <div class="image-frame order-2 aspect-[16/10] !rounded-none md:order-1 md:aspect-auto md:min-h-[300px]">
               <img :src="course.image" :alt="course.name" loading="lazy" />
             </div>
-            <div class="order-1 flex flex-col p-6 sm:p-9 md:order-2">
+            <div class="order-1 flex flex-col justify-center p-6 sm:p-9 md:order-2">
               <div class="flex items-start justify-between gap-4">
                 <div>
                   <p class="font-display text-sm italic text-champagne">
@@ -110,7 +110,7 @@
                 </li>
               </ul>
 
-              <div class="mt-auto flex items-end justify-between gap-4 pt-8">
+              <div class="mt-8 flex items-end justify-between gap-4">
                 <p class="sm:hidden">
                   <span class="block text-[9px] uppercase tracking-luxe text-taupe dark:text-sand/45">Course fee</span>
                   <span class="mt-1 block font-display text-2xl text-ink dark:text-bone">
@@ -126,7 +126,7 @@
     </section>
 
     <!-- Specialized workshops -->
-    <section class="section">
+    <section class="section pt-16 pb-14 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20">
       <div class="wrap grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         <div class="relative">
           <div class="image-frame aspect-[4/3]">
@@ -180,7 +180,7 @@
     </section>
 
     <!-- Accreditation -->
-    <section class="section">
+    <section class="section pt-6 pb-20 sm:pt-8 sm:pb-24 lg:pt-10 lg:pb-28">
       <div class="wrap-narrow text-center">
         <p class="eyebrow justify-center">04 · Accreditation</p>
         <h2 class="display-2 mt-6 text-ink dark:text-bone">

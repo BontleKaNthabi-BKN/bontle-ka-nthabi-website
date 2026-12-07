@@ -17,76 +17,28 @@
       </div>
     </section>
 
-    <!-- Founder story -->
-    <section class="section">
+    <!-- About our company -->
+    <section class="section pt-16 pb-16 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
       <div class="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        <div class="relative">
-          <div
-            class="pointer-events-none absolute -left-3 top-10 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.24),rgba(212,175,55,0))] blur-2xl"
-            aria-hidden="true"
-          />
-
-          <div class="relative max-w-sm">
-            <div
-              class="arch-sm pointer-events-none absolute inset-0 translate-x-3 translate-y-3 border border-gold/45"
-              aria-hidden="true"
-            />
-
-            <div class="arch-sm image-frame relative aspect-[4/5]">
-              <img
-                src="/images/team/nthabiseng-seerane-ceo.webp"
-                alt="Nthabiseng Seerane, Director and CEO"
-                loading="lazy"
-                class="object-top"
-              />
-            </div>
-
-            <div
-              class="absolute right-3 top-5 grid h-12 w-12 place-items-center rounded-full border border-gold/40 bg-[linear-gradient(140deg,#1B3A2B,#14251D_55%,#3A2F12)] shadow-lift ring-4 ring-[#FBF7EE] dark:ring-espresso sm:-right-4 sm:top-6 sm:h-14 sm:w-14"
-            >
-              <span class="font-display text-sm italic tracking-tight text-gold">NS</span>
-            </div>
-          </div>
-
-          <div class="mt-8 max-w-sm border-t border-line pt-5 dark:border-line-dark">
-            <p class="font-display text-xl text-ink dark:text-bone">Nthabiseng Seerane</p>
-            <p class="mt-1 text-[10px] uppercase tracking-luxe text-champagne">Director &amp; CEO</p>
-          </div>
-        </div>
-
         <div>
-          <p class="eyebrow">The founder</p>
+          <p class="eyebrow">About our company</p>
           <h2 class="display-2 mt-6 text-ink dark:text-bone">
-            A dream with<br />
-            <span class="italic text-champagne">work in its hands.</span>
+            More than a course.<br />
+            <span class="italic text-champagne">A way forward.</span>
           </h2>
-
-          <p class="body-copy mt-7">
-            Nthabiseng Seerane grew up knowing that beauty is more than make-up — beauty is dignity,
-            confidence, and a woman who can feed her family with her own hands. Where others saw
-            unemployment, she saw talent.
+        </div>
+        <div class="lg:pt-4">
+          <p class="body-copy text-base sm:text-lg">
+            Bontle Ka Nthabi Beauty Academy was born from struggle, faith and a mother's love.
+            What began with one vision — to give young people in Rustenburg a skill, a certificate
+            and a future — has grown into a respected academy where discipline, entrepreneurship
+            and self-love are taught alongside technique.
           </p>
-          <p class="body-copy mt-4">
-            She started Bontle Ka Nthabi with one vision: to give young women and men in Rustenburg
-            and beyond a skill, a certificate and a future. From humble beginnings she built the
-            academy step by step — training students in beauty, nails, make-up, hair and
-            professionalism, and teaching discipline, entrepreneurship and self-love. Many students
-            arrived with nothing but hope and left with a skill, a business and belief in themselves.
+          <p class="body-copy mt-5">
+            Every student learns by doing: real tools, real clients and real standards. Whether you
+            take one short course or the complete programme, you leave ready to work — and ready to
+            build something of your own.
           </p>
-          <p class="body-copy mt-4">
-            Today the academy stands as a beacon of empowerment in Rustenburg — accredited, respected
-            and loved by its community — and its founder as a Modern Day CEO of the Year. Her story is
-            proof that a girl from our community can become a leader, a mentor and a winner.
-          </p>
-
-          <blockquote class="mt-9 border-l-2 border-champagne pl-6">
-            <p class="font-display text-2xl italic leading-snug text-ink dark:text-bone sm:text-3xl">
-              "One More Time, Let's Work!"
-            </p>
-            <cite class="mt-3 block text-[10px] uppercase not-italic tracking-luxe text-taupe dark:text-sand/45">
-              Nthabiseng J. Seerane
-            </cite>
-          </blockquote>
         </div>
       </div>
     </section>
@@ -110,7 +62,7 @@
     </section>
 
     <!-- Faculty -->
-    <section class="section">
+    <section class="section pt-16 pb-16 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
       <div class="wrap">
         <div class="max-w-xl">
           <p class="eyebrow">Staff &amp; faculty</p>

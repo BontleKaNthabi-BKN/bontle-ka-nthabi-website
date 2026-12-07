@@ -51,26 +51,11 @@
 
           <div class="arch image-frame relative z-10 aspect-[4/5] w-[78%] ring-1 ring-white/60 dark:ring-white/10" style="box-shadow: 0 50px 110px -46px rgba(45, 122, 85, 0.5), 0 30px 70px -40px rgba(212, 175, 55, 0.45), inset 0 1px 0 rgba(255,255,255,0.6);">
             <img
-              src="/images/team/nthabiseng-seerane-ceo.webp"
-              alt="Nthabiseng Seerane, Director and CEO of BKN Beauty Academy"
-              class="object-top"
+              src="/images/team/nthabiseng-seerane-ceo-award.webp"
+              alt="The 2026 Modern CEO of the Year award presented to Nthabiseng Seerane of Bontle Ka Nthabi Beauty Academy"
+              class="object-center"
               fetchpriority="high"
             />
-          </div>
-
-          <div class="absolute -bottom-8 right-0 z-20 w-[46%] overflow-hidden rounded-[1.75rem] border-[5px] border-white/85 shadow-lift dark:border-[#1B3A2B]">
-            <div class="image-frame aspect-[3/4]">
-              <img
-                src="/images/gallery/makeup-artistry/makeup-artistry-03.webp"
-                alt="Makeup artistry by a BKN student"
-                loading="lazy"
-              />
-            </div>
-          </div>
-
-          <div class="absolute -right-2 top-8 z-20 hidden rounded-2xl bg-[linear-gradient(135deg,#1B3A2B,#2D6B4F)] px-4 py-3 text-white shadow-gloss ring-1 ring-gold/40 sm:block">
-            <p class="font-display text-lg font-bold leading-none">Est.</p>
-            <p class="mt-1 text-[9px] uppercase tracking-luxe text-white/80">Rustenburg</p>
           </div>
 
           <div class="absolute -left-4 bottom-10 z-20 hidden rounded-full border border-white/50 bg-white/85 px-4 py-2 text-[9px] font-semibold uppercase tracking-luxe text-ink shadow-soft backdrop-blur-md dark:border-white/15 dark:bg-white/10 dark:text-bone sm:block">
@@ -89,33 +74,6 @@
         </span>
       </div>
     </div>
-
-    <!-- Introduction -->
-    <section class="section">
-      <div class="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        <div>
-          <p class="eyebrow">The academy</p>
-          <h2 class="display-2 mt-6 text-ink dark:text-bone">
-            More than a course.<br />
-            <span class="italic text-champagne">A way forward.</span>
-          </h2>
-        </div>
-        <div class="lg:pt-4">
-          <p class="body-copy text-base sm:text-lg">
-            Bontle Ka Nthabi Beauty Academy was born from struggle, faith and a mother's love.
-            What began with one vision — to give young people in Rustenburg a skill, a certificate
-            and a future — has grown into a respected academy where discipline, entrepreneurship
-            and self-love are taught alongside technique.
-          </p>
-          <p class="body-copy mt-5">
-            Every student learns by doing: real tools, real clients and real standards. Whether you
-            take one short course or the complete programme, you leave ready to work — and ready to
-            build something of your own.
-          </p>
-          <NuxtLink to="/about" class="link-arrow mt-8">Read the full story</NuxtLink>
-        </div>
-      </div>
-    </section>
 
     <!-- CEO feature -->
     <section class="relative border-y border-white/50 bg-white/40 py-20 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.04] sm:py-24">
@@ -173,18 +131,25 @@
 
         <div class="order-1 lg:order-2">
           <p class="eyebrow">Meet the founder</p>
-          <h2 class="display-2 mt-6 text-ink dark:text-bone">
+          <h2 class="display-3 mt-6 text-ink dark:text-bone">
             A modern-day CEO<br />
             with a <span class="italic text-champagne">mother's heart.</span>
           </h2>
           <p class="body-copy mt-7">
-            Nthabiseng Seerane built this academy step by step — training students in beauty, nails,
-            make-up, hair and professionalism while teaching the discipline and self-belief that turn
-            a skill into a livelihood.
+            Bontle Ka Nthabi Beauty Academy began as a dream born from struggle, faith and a
+            mother's love. Nthabiseng Seerane started it with one vision: to give young women and
+            men in Rustenburg and beyond a skill, a certificate and a future. Where others saw
+            unemployment, she saw talent.
           </p>
           <p class="body-copy mt-4">
-            Today she stands as a recognised business leader and mentor, proof that a girl from our
-            community can become a teacher, a founder and a winner.
+            She built the academy step by step — training students in beauty, nails, make-up, hair
+            and professionalism while teaching the discipline, entrepreneurship and self-belief that
+            turn a skill into a livelihood. Many arrived with nothing but hope and left with a craft,
+            a business and belief in themselves.
+          </p>
+          <p class="body-copy mt-4">
+            Today she stands as a recognised business leader, a mentor and a Modern Day CEO of the
+            Year — proof that a girl from our community can become a teacher, a founder and a winner.
           </p>
           <NuxtLink to="/about" class="link-arrow mt-8">Meet the team</NuxtLink>
         </div>
@@ -192,10 +157,10 @@
     </section>
 
     <!-- Team -->
-    <section class="section">
+    <section class="section pt-16 pb-14 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20">
       <div class="wrap">
         <div class="text-center">
-          <p class="eyebrow justify-center">The people</p>
+          <p class="eyebrow justify-center">The team</p>
           <h2 class="display-2 mt-5 text-ink dark:text-bone">Learn from practitioners.</h2>
           <p class="lead mx-auto mt-5 max-w-xl">
             Working beauty professionals who teach the standards of the industry — and the heart behind them.
@@ -228,7 +193,7 @@
     </section>
 
     <!-- Full courses -->
-    <section class="section">
+    <section class="section pt-6 pb-16 sm:pt-8 sm:pb-20 lg:pt-10 lg:pb-24">
       <div class="wrap">
         <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -360,7 +325,7 @@
     </section>
 
     <!-- Visit -->
-    <section class="section">
+    <section class="section py-20 sm:py-24 lg:py-28">
       <div class="wrap grid items-center gap-10 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
         <div>
           <p class="eyebrow">Visit us</p>

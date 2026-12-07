@@ -18,7 +18,7 @@
     </section>
 
     <!-- Form + info -->
-    <section class="section">
+    <section class="section pt-16 pb-16 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
       <div class="wrap grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
         <div>
           <p class="eyebrow">Send an enquiry</p>

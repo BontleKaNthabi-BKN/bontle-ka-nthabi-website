@@ -20,7 +20,7 @@
     </section>
 
     <!-- Categories -->
-    <section class="section pt-6 sm:pt-10">
+    <section class="section pt-6 pb-16 sm:pt-10 sm:pb-20 lg:pb-24">
       <div class="wrap">
         <CategoryGallery
           v-for="(category, i) in galleryCategories"

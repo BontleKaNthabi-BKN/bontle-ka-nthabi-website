@@ -18,7 +18,7 @@
     </section>
 
     <!-- Form -->
-    <section class="section">
+    <section class="section pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
       <div class="wrap grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
         <div>
           <StudentApplicationForm />

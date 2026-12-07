@@ -17,7 +17,7 @@
     </section>
 
     <!-- Content -->
-    <section class="section pt-14 sm:pt-16 lg:pt-20">
+    <section class="section pt-14 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
       <div class="wrap-narrow">
         <article class="legal">
           <h2 class="!mt-0">1. Introduction</h2>

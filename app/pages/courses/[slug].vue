@@ -29,7 +29,7 @@
     </section>
 
     <!-- Body -->
-    <section class="section">
+    <section class="section pt-16 pb-16 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
       <div class="wrap grid gap-12 lg:grid-cols-[1fr_380px] lg:gap-16">
         <div>
           <p class="display-3 max-w-2xl text-ink dark:text-bone">{{ course.blurb }}</p>

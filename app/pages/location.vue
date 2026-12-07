@@ -18,7 +18,7 @@
     </section>
 
     <!-- Info + map -->
-    <section class="section">
+    <section class="section pt-16 pb-16 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
       <div class="wrap grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         <div>
           <p class="eyebrow">The campus</p>
@@ -111,7 +111,7 @@
     </section>
 
     <!-- Areas served -->
-    <section class="section">
+    <section class="section pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
       <div class="wrap">
         <div class="max-w-xl">
           <p class="eyebrow">Areas we serve</p>

@@ -16,7 +16,7 @@
     </section>
 
     <!-- Content -->
-    <section class="section pt-14 sm:pt-16 lg:pt-20">
+    <section class="section pt-14 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
       <div class="wrap-narrow">
         <article class="legal">
           <div class="not-prose mb-10 border-l-2 border-champagne bg-blush/40 p-5 dark:bg-cocoa/60 sm:p-6">
