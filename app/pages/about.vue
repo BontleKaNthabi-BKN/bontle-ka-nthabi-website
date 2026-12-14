@@ -159,13 +159,6 @@ const faculty = [
     field: 'Nail technician & trainer',
     image: '/images/team/shudufhadzo-rothodi-nail.webp',
     initials: 'SR'
-  },
-  {
-    name: 'Obakeng Thekisho',
-    role: 'Hair Care & Styling',
-    field: 'Hair care specialist & stylist',
-    image: '',
-    initials: 'OT'
   }
 ];
 
