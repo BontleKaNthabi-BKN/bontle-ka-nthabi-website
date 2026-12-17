@@ -69,9 +69,9 @@
           <h2 class="display-2 mt-6 text-ink dark:text-bone">The hands that teach.</h2>
         </div>
 
-        <div class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          <figure v-for="member in faculty" :key="member.name" class="group">
-            <div class="image-frame aspect-[3/4]">
+        <div class="mx-auto mt-12 grid max-w-4xl gap-10 sm:grid-cols-3">
+          <figure v-for="member in faculty" :key="member.name" class="group text-center">
+            <div class="image-frame mx-auto aspect-[3/4] max-w-[260px]">
               <img v-if="member.image" :src="member.image" :alt="`${member.name}, ${member.role}`" loading="lazy" />
               <div v-else class="flex h-full items-center justify-center bg-blush dark:bg-cocoa">
                 <span class="font-display text-5xl italic text-espresso/50 dark:text-gold/60">{{ member.initials }}</span>

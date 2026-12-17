@@ -167,7 +167,7 @@
           </p>
         </div>
 
-        <div class="mt-14 grid gap-10 sm:grid-cols-3">
+        <div class="mx-auto mt-14 grid max-w-2xl gap-10 sm:grid-cols-2">
           <figure v-for="member in team" :key="member.name" class="group text-center">
             <div class="arch-sm image-frame mx-auto aspect-[3/4] max-w-[260px] bg-sand dark:bg-cocoa">
               <img v-if="member.image" :src="member.image" :alt="`${member.name}, ${member.role}`" loading="lazy" />
