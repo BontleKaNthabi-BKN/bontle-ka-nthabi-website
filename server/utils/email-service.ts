@@ -5,8 +5,6 @@
 // providers, anti-spam and development simulation) is delegated to ./email — the
 // same sending layer used by the sibling Zero11 site.
 
-import { promises as fsPromises } from 'fs';
-import { resolve } from 'path';
 import type { FormSubmissionResult } from '../../app/types/api-types';
 import { sendEmail, type EmailAttachment } from './email';
 import { logger } from './logger';
@@ -119,33 +117,44 @@ export async function sendFormNotification(
  * @param data Data to fill into the template
  * @returns Filled template content
  */
-async function loadTemplate(templateName: string, data: Record<string, any>): Promise<{ html: string; text: string }> {
-  // Define template paths
-  const htmlTemplatePath = resolve(process.cwd(), 'server/templates', `${templateName}-html-template.html`);
-  const textTemplatePath = resolve(process.cwd(), 'server/templates', `${templateName}-text-template.txt`);
-
-  let htmlContent = '';
-  let textContent = '';
-
+/**
+ * Read a bundled email template from Nitro server assets.
+ *
+ * The templates live in server/templates and are registered as a Nitro server
+ * asset ("assets:templates") in nuxt.config. In development they are read from
+ * disk; in production (Netlify/serverless) they are bundled into the server
+ * output. This replaces reading from a process.cwd()-relative path, which does
+ * not resolve inside the deployed function and made every email fall back to a
+ * raw "Form data: {...}" dump.
+ */
+async function readTemplateAsset(fileName: string): Promise<string | null> {
   try {
-    // Load HTML template
-    htmlContent = await fsPromises.readFile(htmlTemplatePath, 'utf8');
-    // Replace placeholders in HTML template
-    htmlContent = replacePlaceholders(htmlContent, data);
+    const content = await useStorage('assets:templates').getItem(fileName);
+    if (content == null) return null;
+    return typeof content === 'string' ? content : String(content);
   } catch (error) {
-    logger.error(`Failed to load HTML template: ${templateName}`, { error });
-    // Fallback to simple HTML
+    logger.error(`Failed to read template asset: ${fileName}`, { error });
+    return null;
+  }
+}
+
+async function loadTemplate(templateName: string, data: Record<string, any>): Promise<{ html: string; text: string }> {
+  const rawHtml = await readTemplateAsset(`${templateName}-html-template.html`);
+  const rawText = await readTemplateAsset(`${templateName}-text-template.txt`);
+
+  let htmlContent: string;
+  if (rawHtml) {
+    htmlContent = replacePlaceholders(rawHtml, data);
+  } else {
+    logger.error(`Failed to load HTML template: ${templateName}`);
     htmlContent = `<p>Form data: ${JSON.stringify(data)}</p>`;
   }
 
-  try {
-    // Load text template
-    textContent = await fsPromises.readFile(textTemplatePath, 'utf8');
-    // Replace placeholders in text template
-    textContent = replacePlaceholders(textContent, data);
-  } catch (error) {
-    logger.error(`Failed to load text template: ${templateName}`, { error });
-    // Fallback to simple text
+  let textContent: string;
+  if (rawText) {
+    textContent = replacePlaceholders(rawText, data);
+  } else {
+    logger.error(`Failed to load text template: ${templateName}`);
     textContent = `Form data: ${JSON.stringify(data)}`;
   }
 

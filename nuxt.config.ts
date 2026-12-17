@@ -42,7 +42,14 @@ export default defineNuxtConfig({
   nitro: {
     experimental: {
       openAPI: true
-    }
+    },
+    // Bundle the email templates into the server output so they are readable at
+    // runtime via useStorage('assets:templates'). Reading them from a
+    // process.cwd()-relative path does not work in the deployed Netlify
+    // function, where the server/templates files are not present.
+    serverAssets: [
+      { baseName: 'templates', dir: 'server/templates' }
+    ]
   },
   routeRules: {
     // Services page was consolidated into Courses; keep old links working.
