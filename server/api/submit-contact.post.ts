@@ -54,6 +54,7 @@ export default defineEventHandler(async (event) => {
         subject: formFields.subject,
         phone: formFields.phone || undefined,
         message: formFields.message,
+        recaptchaToken: formFields.recaptchaToken,
         website: formFields.website
       };
 
