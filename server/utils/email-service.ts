@@ -213,7 +213,7 @@ async function createEmailTemplate(formData: any, formType: 'application' | 'con
  * Sends a confirmation email to the form submitter.
  * @param recipientEmail Email address of the form submitter
  * @param submissionId Unique ID of the submission
- * @param formType Type of form ('application' or 'enquiry')
+ * @param formType Type of form ('application', 'enquiry' or 'contact')
  * @param fullName Optional full name of the recipient
  * @param spamIdentifier Optional per-sender key for rate limiting (client IP)
  * @returns Promise<boolean> indicating success or failure
@@ -221,20 +221,22 @@ async function createEmailTemplate(formData: any, formType: 'application' | 'con
 export async function sendConfirmationEmail(
   recipientEmail: string,
   submissionId: string,
-  formType: 'application' | 'enquiry',
+  formType: 'application' | 'enquiry' | 'contact',
   fullName?: string,
   spamIdentifier?: string
 ): Promise<boolean> {
+  // Human-readable label shown in the confirmation subject and body.
+  const formLabel = formType === 'application' ? 'Application' : formType === 'contact' ? 'Message' : 'Enquiry';
   try {
     // Load and fill the confirmation template
     const { html, text } = await loadTemplate('confirmation', {
-      formType: formType === 'application' ? 'Application' : 'Enquiry',
+      formType: formLabel,
       submissionId,
       submissionDate: new Date().toISOString(),
       fullName: fullName || 'Valued Customer'
     });
 
-    const subject = `Your ${formType === 'application' ? 'Application' : 'Enquiry'} Has Been Received`;
+    const subject = `Your ${formLabel} Has Been Received`;
 
     const result = await sendEmail({
       to: recipientEmail,

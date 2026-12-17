@@ -207,7 +207,7 @@ export default defineEventHandler(async (event) => {
 
     // Send confirmation email to the user (best effort — never blocks success).
     try {
-      await sendConfirmationEmail(formData.email, submissionId, 'enquiry', formData.fullName, clientIP);
+      await sendConfirmationEmail(formData.email, submissionId, 'contact', formData.fullName, clientIP);
     } catch (error: any) {
       logger.error('Failed to send confirmation email', {
         error: error.message,
