@@ -1,7 +1,7 @@
 // API route for submitting enquiries
 
 import { validateEnquiry } from '../utils/form-validator';
-import { isDuplicateSubmission, recordSubmission } from '../utils/duplicate-checker';
+import { isDuplicateSubmission, recordSubmission, removeSubmission } from '../utils/duplicate-checker';
 import { logger } from '../utils/logger';
 import { verifyRecaptcha } from '../utils/recaptcha';
 import { sendFormNotification, sendConfirmationEmail } from '../utils/email-service';
@@ -95,8 +95,10 @@ export default defineEventHandler(async (event) => {
       } satisfies SubmitResponse;
     }
 
-    // Check for duplicate submission
-    const isDuplicate = await isDuplicateSubmission(body.email, clientIP);
+    // Check for duplicate submission. Keyed on the enquiry content so a visitor
+    // can still send a different, genuine enquiry straight away.
+    const dupeContent = `${body.enquiryType || ''}|${body.message || ''}`;
+    const isDuplicate = await isDuplicateSubmission(body.email, clientIP, dupeContent);
     if (isDuplicate) {
       logger.warn('Duplicate enquiry submission detected', {
         email: body.email,
@@ -113,8 +115,9 @@ export default defineEventHandler(async (event) => {
     // Generate a unique submission ID
     const submissionId = `enq_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
 
-    // Record the submission to prevent duplicates
-    await recordSubmission(submissionId, body.email, clientIP);
+    // Record the submission to prevent an immediate re-post. Rolled back below if
+    // the notification cannot be delivered, so the visitor can try again.
+    await recordSubmission(body.email, clientIP, dupeContent);
 
     // Resolve the admin recipient the notification goes to.
     const config = useRuntimeConfig();
@@ -150,6 +153,12 @@ export default defineEventHandler(async (event) => {
     // Determine overall success based on email results
     const overallSuccess = emailResult.success;
 
+    // If delivery failed, roll back the duplicate record so the visitor can retry
+    // (otherwise a failed send would lock them out with a "duplicate" error).
+    if (!overallSuccess) {
+      await removeSubmission(body.email, clientIP, dupeContent);
+    }
+
     // Log the submission
     logger.info('Enquiry submitted successfully', {
       submissionId,
@@ -158,9 +167,20 @@ export default defineEventHandler(async (event) => {
       emailSent: emailResult.success
     });
 
+    // If the enquiry could not be delivered, tell the visitor plainly instead of
+    // reporting success text with success:false (which the form would otherwise
+    // show verbatim as the error).
+    if (!overallSuccess) {
+      return {
+        success: false,
+        message: 'We could not send your enquiry right now. Please try again shortly, or email us directly.',
+        errors: [{ field: 'email', message: 'Your enquiry could not be delivered. Please try again later.' }]
+      } satisfies SubmitResponse;
+    }
+
     // Return success response
     return {
-      success: overallSuccess,
+      success: true,
       submissionId,
       message: 'Enquiry submitted successfully',
       verificationRequired: true

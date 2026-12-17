@@ -2,7 +2,7 @@
 
 import { readMultipartFormData } from 'h3';
 import { validateStudentApplication } from '../utils/form-validator';
-import { isDuplicateSubmission, recordSubmission } from '../utils/duplicate-checker';
+import { isDuplicateSubmission, recordSubmission, removeSubmission } from '../utils/duplicate-checker';
 import { logger } from '../utils/logger';
 import { verifyRecaptcha } from '../utils/recaptcha';
 import { sendFormNotification, sendConfirmationEmail } from '../utils/email-service';
@@ -148,8 +148,10 @@ export default defineEventHandler(async (event) => {
       } satisfies SubmitResponse;
     }
 
-    // Check for duplicate submission
-    const isDuplicate = await isDuplicateSubmission(formData.email, clientIP);
+    // Check for duplicate submission. Keyed on the chosen course and applicant
+    // name so a corrected re-application with real changes is not blocked.
+    const dupeContent = `${formData.courseSelection || ''}|${formData.firstName || ''}|${formData.lastName || ''}`;
+    const isDuplicate = await isDuplicateSubmission(formData.email, clientIP, dupeContent);
     if (isDuplicate) {
       logger.warn('Duplicate application submission detected', {
         email: formData.email,
@@ -166,8 +168,9 @@ export default defineEventHandler(async (event) => {
     // Generate a unique submission ID
     const submissionId = `app_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
 
-    // Record the submission to prevent duplicates
-    await recordSubmission(submissionId, formData.email, clientIP);
+    // Record the submission to prevent an immediate re-post. Rolled back below if
+    // the notification cannot be delivered, so the applicant can try again.
+    await recordSubmission(formData.email, clientIP, dupeContent);
 
     // Resolve the admin recipient the notification goes to.
     const config = useRuntimeConfig();
@@ -216,6 +219,12 @@ export default defineEventHandler(async (event) => {
     // Determine overall success based on email results
     const overallSuccess = emailResult.success;
 
+    // If delivery failed, roll back the duplicate record so the applicant can retry
+    // (otherwise a failed send would lock them out with a "duplicate" error).
+    if (!overallSuccess) {
+      await removeSubmission(formData.email, clientIP, dupeContent);
+    }
+
     // Log the submission
     logger.info('Application submitted successfully', {
       submissionId,
@@ -225,9 +234,20 @@ export default defineEventHandler(async (event) => {
       emailSent: emailResult.success
     });
 
+    // If the application could not be delivered, tell the applicant plainly instead
+    // of reporting success text with success:false (which the form would otherwise
+    // show verbatim as the error).
+    if (!overallSuccess) {
+      return {
+        success: false,
+        message: 'We could not submit your application right now. Please try again shortly, or email us directly.',
+        errors: [{ field: 'email', message: 'Your application could not be delivered. Please try again later.' }]
+      } satisfies SubmitResponse;
+    }
+
     // Return success response
     return {
-      success: overallSuccess,
+      success: true,
       submissionId,
       message: 'Application submitted successfully',
       verificationRequired: true

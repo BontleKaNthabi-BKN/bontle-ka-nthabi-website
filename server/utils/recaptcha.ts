@@ -14,8 +14,10 @@ interface RecaptchaResponse {
  * @returns Promise<boolean> indicating if the token is valid
  */
 export async function verifyRecaptcha(token: string): Promise<boolean> {
-  // Skip verification for dummy token used in development
-  if (!token || token === 'dummy-token-for-development') {
+  // Skip verification for the dummy token the forms send when no site key is
+  // configured (development). Both spellings are accepted so the client and
+  // server stay in step.
+  if (!token || token === 'dummy-token-development' || token === 'dummy-token-for-development') {
     console.warn('Using dummy reCAPTCHA token or no token provided - skipping verification (development mode)');
     return true;
   }

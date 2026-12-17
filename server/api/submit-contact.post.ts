@@ -145,9 +145,11 @@ export default defineEventHandler(async (event) => {
       } satisfies SubmitResponse;
     }
 
-    // Check for duplicate submission
-    const { isDuplicateSubmission, recordSubmission } = await import('../utils/duplicate-checker');
-    const isDuplicate = await isDuplicateSubmission(formData.email, clientIP);
+    // Check for duplicate submission. Keyed on the message content so a visitor
+    // can still send a different, genuine message straight away.
+    const { isDuplicateSubmission, recordSubmission, removeSubmission } = await import('../utils/duplicate-checker');
+    const dupeContent = `${formData.subject || ''}|${formData.message || ''}`;
+    const isDuplicate = await isDuplicateSubmission(formData.email, clientIP, dupeContent);
     if (isDuplicate) {
       logger.warn('Duplicate contact submission detected', {
         email: formData.email,
@@ -164,8 +166,9 @@ export default defineEventHandler(async (event) => {
     // Generate a unique submission ID
     const submissionId = `contact_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
 
-    // Record the submission to prevent duplicates
-    await recordSubmission(submissionId, formData.email, clientIP);
+    // Record the submission to prevent an immediate re-post. Rolled back below if
+    // the notification cannot be delivered, so the visitor can try again.
+    await recordSubmission(formData.email, clientIP, dupeContent);
 
     // Resolve the admin recipient the notification goes to.
     const config = useRuntimeConfig();
@@ -215,6 +218,12 @@ export default defineEventHandler(async (event) => {
     // Determine overall success based on email results
     const overallSuccess = emailResult.success;
 
+    // If delivery failed, roll back the duplicate record so the visitor can retry
+    // (otherwise a failed send would lock them out with a "duplicate" error).
+    if (!overallSuccess) {
+      await removeSubmission(formData.email, clientIP, dupeContent);
+    }
+
     // Log the submission
     logger.info('Contact form submitted successfully', {
       submissionId,
@@ -224,9 +233,20 @@ export default defineEventHandler(async (event) => {
       hasAttachment: !!fileBuffer
     });
 
+    // If the message could not be delivered, tell the visitor plainly instead of
+    // reporting success text with success:false (which the form would otherwise
+    // show verbatim as the error).
+    if (!overallSuccess) {
+      return {
+        success: false,
+        message: 'We could not send your message right now. Please try again shortly, or email us directly.',
+        errors: [{ field: 'email', message: 'Your message could not be delivered. Please try again later.' }]
+      } satisfies SubmitResponse;
+    }
+
     // Return success response
     return {
-      success: overallSuccess,
+      success: true,
       submissionId,
       message: 'Contact message submitted successfully',
       verificationRequired: true
